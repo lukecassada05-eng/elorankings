@@ -416,11 +416,11 @@
       {
         "team": "Edmonton Oilers",
         "rank": 1,
-        "wins": 16,
+        "wins": 17,
         "losses": 10,
-        "win_pct": 0.615,
-        "points": 35,
-        "points_pct": 0.673
+        "win_pct": 0.63,
+        "points": 37,
+        "points_pct": 0.685
       },
       {
         "team": "Vegas Golden Knights",
@@ -435,10 +435,10 @@
         "team": "Seattle Kraken",
         "rank": 3,
         "wins": 12,
-        "losses": 11,
-        "win_pct": 0.522,
-        "points": 25,
-        "points_pct": 0.543
+        "losses": 12,
+        "win_pct": 0.5,
+        "points": 26,
+        "points_pct": 0.542
       },
       {
         "team": "Los Angeles Kings",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-11-29 05:22 UTC"
+  "current_field_updated": "2026-11-29 11:48 UTC"
 }
