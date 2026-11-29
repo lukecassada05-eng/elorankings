@@ -71,14 +71,6 @@
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
     },
     {
-      "team": "Washington Wizards",
-      "conference": "Eastern",
-      "division": "Southeast",
-      "seed": null,
-      "status": "play_in",
-      "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
-    },
-    {
       "team": "Toronto Raptors",
       "conference": "Eastern",
       "division": "Atlantic",
@@ -90,6 +82,14 @@
       "team": "Chicago Bulls",
       "conference": "Eastern",
       "division": "Central",
+      "seed": null,
+      "status": "play_in",
+      "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
+    },
+    {
+      "team": "Washington Wizards",
+      "conference": "Eastern",
+      "division": "Southeast",
       "seed": null,
       "status": "outside",
       "note": null
@@ -414,16 +414,16 @@
       {
         "team": "Orlando Magic",
         "rank": 3,
-        "wins": 10,
+        "wins": 11,
         "losses": 11,
-        "win_pct": 0.476
+        "win_pct": 0.5
       },
       {
         "team": "Washington Wizards",
         "rank": 4,
         "wins": 9,
-        "losses": 14,
-        "win_pct": 0.391
+        "losses": 15,
+        "win_pct": 0.375
       },
       {
         "team": "Charlotte Hornets",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-11-29 00:53 UTC"
+  "current_field_updated": "2026-11-29 01:37 UTC"
 }
