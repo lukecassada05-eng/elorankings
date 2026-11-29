@@ -23,7 +23,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Florida Panthers",
+      "team": "Boston Bruins",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": 3,
@@ -55,7 +55,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Boston Bruins",
+      "team": "Florida Panthers",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": 4,
@@ -79,6 +79,14 @@
       "note": null
     },
     {
+      "team": "Washington Capitals",
+      "conference": "Eastern",
+      "division": "Metropolitan",
+      "seed": null,
+      "status": "outside",
+      "note": null
+    },
+    {
       "team": "Buffalo Sabres",
       "conference": "Eastern",
       "division": "Atlantic",
@@ -88,14 +96,6 @@
     },
     {
       "team": "Philadelphia Flyers",
-      "conference": "Eastern",
-      "division": "Metropolitan",
-      "seed": null,
-      "status": "outside",
-      "note": null
-    },
-    {
-      "team": "Washington Capitals",
       "conference": "Eastern",
       "division": "Metropolitan",
       "seed": null,
@@ -119,7 +119,7 @@
       "note": null
     },
     {
-      "team": "Columbus Blue Jackets",
+      "team": "Pittsburgh Penguins",
       "conference": "Eastern",
       "division": "Metropolitan",
       "seed": null,
@@ -127,7 +127,7 @@
       "note": null
     },
     {
-      "team": "Pittsburgh Penguins",
+      "team": "Columbus Blue Jackets",
       "conference": "Eastern",
       "division": "Metropolitan",
       "seed": null,
@@ -143,7 +143,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Colorado Avalanche",
+      "team": "Nashville Predators",
       "conference": "Western",
       "division": "Central",
       "seed": 2,
@@ -151,7 +151,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Nashville Predators",
+      "team": "Colorado Avalanche",
       "conference": "Western",
       "division": "Central",
       "seed": 3,
@@ -268,29 +268,29 @@
       {
         "team": "Carolina Hurricanes",
         "rank": 1,
-        "wins": 19,
+        "wins": 20,
         "losses": 5,
-        "win_pct": 0.792,
-        "points": 40,
-        "points_pct": 0.833
+        "win_pct": 0.8,
+        "points": 42,
+        "points_pct": 0.84
       },
       {
         "team": "New Jersey Devils",
         "rank": 2,
-        "wins": 18,
+        "wins": 19,
         "losses": 8,
-        "win_pct": 0.692,
-        "points": 36,
-        "points_pct": 0.692
+        "win_pct": 0.704,
+        "points": 38,
+        "points_pct": 0.704
       },
       {
         "team": "New York Islanders",
         "rank": 3,
-        "wins": 12,
+        "wins": 13,
         "losses": 12,
-        "win_pct": 0.5,
-        "points": 29,
-        "points_pct": 0.604
+        "win_pct": 0.52,
+        "points": 31,
+        "points_pct": 0.62
       },
       {
         "team": "New York Rangers",
@@ -302,40 +302,40 @@
         "points_pct": 0.565
       },
       {
-        "team": "Philadelphia Flyers",
+        "team": "Washington Capitals",
         "rank": 5,
-        "wins": 10,
-        "losses": 17,
-        "win_pct": 0.37,
-        "points": 26,
-        "points_pct": 0.481
+        "wins": 12,
+        "losses": 12,
+        "win_pct": 0.5,
+        "points": 24,
+        "points_pct": 0.5
       },
       {
-        "team": "Washington Capitals",
+        "team": "Philadelphia Flyers",
         "rank": 6,
-        "wins": 11,
-        "losses": 12,
-        "win_pct": 0.478,
-        "points": 22,
-        "points_pct": 0.478
+        "wins": 10,
+        "losses": 18,
+        "win_pct": 0.357,
+        "points": 26,
+        "points_pct": 0.464
+      },
+      {
+        "team": "Pittsburgh Penguins",
+        "rank": 7,
+        "wins": 8,
+        "losses": 16,
+        "win_pct": 0.333,
+        "points": 18,
+        "points_pct": 0.375
       },
       {
         "team": "Columbus Blue Jackets",
-        "rank": 7,
+        "rank": 8,
         "wins": 8,
         "losses": 15,
         "win_pct": 0.348,
         "points": 17,
         "points_pct": 0.37
-      },
-      {
-        "team": "Pittsburgh Penguins",
-        "rank": 8,
-        "wins": 7,
-        "losses": 16,
-        "win_pct": 0.304,
-        "points": 16,
-        "points_pct": 0.348
       }
     ],
     "Central": [
@@ -349,8 +349,17 @@
         "points_pct": 0.75
       },
       {
-        "team": "Colorado Avalanche",
+        "team": "Nashville Predators",
         "rank": 2,
+        "wins": 14,
+        "losses": 12,
+        "win_pct": 0.538,
+        "points": 34,
+        "points_pct": 0.654
+      },
+      {
+        "team": "Colorado Avalanche",
+        "rank": 3,
         "wins": 14,
         "losses": 10,
         "win_pct": 0.583,
@@ -358,49 +367,40 @@
         "points_pct": 0.646
       },
       {
-        "team": "Nashville Predators",
-        "rank": 3,
-        "wins": 13,
-        "losses": 12,
-        "win_pct": 0.52,
-        "points": 32,
-        "points_pct": 0.64
-      },
-      {
         "team": "Dallas Stars",
         "rank": 4,
-        "wins": 14,
+        "wins": 15,
         "losses": 10,
-        "win_pct": 0.583,
-        "points": 30,
-        "points_pct": 0.625
+        "win_pct": 0.6,
+        "points": 32,
+        "points_pct": 0.64
       },
       {
         "team": "Winnipeg Jets",
         "rank": 5,
         "wins": 14,
-        "losses": 13,
-        "win_pct": 0.519,
+        "losses": 14,
+        "win_pct": 0.5,
         "points": 32,
-        "points_pct": 0.593
+        "points_pct": 0.571
       },
       {
         "team": "St. Louis Blues",
         "rank": 6,
         "wins": 13,
-        "losses": 12,
-        "win_pct": 0.52,
+        "losses": 13,
+        "win_pct": 0.5,
         "points": 29,
-        "points_pct": 0.58
+        "points_pct": 0.558
       },
       {
         "team": "Utah Mammoth",
         "rank": 7,
         "wins": 14,
-        "losses": 12,
-        "win_pct": 0.538,
+        "losses": 13,
+        "win_pct": 0.519,
         "points": 30,
-        "points_pct": 0.577
+        "points_pct": 0.556
       },
       {
         "team": "Chicago Blackhawks",
@@ -410,80 +410,6 @@
         "win_pct": 0.4,
         "points": 22,
         "points_pct": 0.44
-      }
-    ],
-    "Atlantic": [
-      {
-        "team": "Ottawa Senators",
-        "rank": 1,
-        "wins": 17,
-        "losses": 10,
-        "win_pct": 0.63,
-        "points": 37,
-        "points_pct": 0.685
-      },
-      {
-        "team": "Tampa Bay Lightning",
-        "rank": 2,
-        "wins": 15,
-        "losses": 10,
-        "win_pct": 0.6,
-        "points": 32,
-        "points_pct": 0.64
-      },
-      {
-        "team": "Florida Panthers",
-        "rank": 3,
-        "wins": 14,
-        "losses": 11,
-        "win_pct": 0.56,
-        "points": 31,
-        "points_pct": 0.62
-      },
-      {
-        "team": "Boston Bruins",
-        "rank": 4,
-        "wins": 14,
-        "losses": 10,
-        "win_pct": 0.583,
-        "points": 29,
-        "points_pct": 0.604
-      },
-      {
-        "team": "Montreal Canadiens",
-        "rank": 5,
-        "wins": 12,
-        "losses": 13,
-        "win_pct": 0.48,
-        "points": 28,
-        "points_pct": 0.56
-      },
-      {
-        "team": "Buffalo Sabres",
-        "rank": 6,
-        "wins": 11,
-        "losses": 15,
-        "win_pct": 0.423,
-        "points": 26,
-        "points_pct": 0.5
-      },
-      {
-        "team": "Detroit Red Wings",
-        "rank": 7,
-        "wins": 10,
-        "losses": 14,
-        "win_pct": 0.417,
-        "points": 22,
-        "points_pct": 0.458
-      },
-      {
-        "team": "Toronto Maple Leafs",
-        "rank": 8,
-        "wins": 9,
-        "losses": 15,
-        "win_pct": 0.375,
-        "points": 21,
-        "points_pct": 0.438
       }
     ],
     "Pacific": [
@@ -559,7 +485,81 @@
         "points": 11,
         "points_pct": 0.204
       }
+    ],
+    "Atlantic": [
+      {
+        "team": "Ottawa Senators",
+        "rank": 1,
+        "wins": 17,
+        "losses": 11,
+        "win_pct": 0.607,
+        "points": 37,
+        "points_pct": 0.661
+      },
+      {
+        "team": "Tampa Bay Lightning",
+        "rank": 2,
+        "wins": 16,
+        "losses": 10,
+        "win_pct": 0.615,
+        "points": 34,
+        "points_pct": 0.654
+      },
+      {
+        "team": "Boston Bruins",
+        "rank": 3,
+        "wins": 14,
+        "losses": 10,
+        "win_pct": 0.583,
+        "points": 29,
+        "points_pct": 0.604
+      },
+      {
+        "team": "Florida Panthers",
+        "rank": 4,
+        "wins": 14,
+        "losses": 12,
+        "win_pct": 0.538,
+        "points": 31,
+        "points_pct": 0.596
+      },
+      {
+        "team": "Montreal Canadiens",
+        "rank": 5,
+        "wins": 12,
+        "losses": 13,
+        "win_pct": 0.48,
+        "points": 28,
+        "points_pct": 0.56
+      },
+      {
+        "team": "Buffalo Sabres",
+        "rank": 6,
+        "wins": 11,
+        "losses": 15,
+        "win_pct": 0.423,
+        "points": 26,
+        "points_pct": 0.5
+      },
+      {
+        "team": "Detroit Red Wings",
+        "rank": 7,
+        "wins": 10,
+        "losses": 15,
+        "win_pct": 0.4,
+        "points": 22,
+        "points_pct": 0.44
+      },
+      {
+        "team": "Toronto Maple Leafs",
+        "rank": 8,
+        "wins": 9,
+        "losses": 16,
+        "win_pct": 0.36,
+        "points": 22,
+        "points_pct": 0.44
+      }
     ]
   },
-  "current_field_updated": "2026-11-29 02:16 UTC"
+  "current_field_updated": "2026-11-29 04:32 UTC"
 }
