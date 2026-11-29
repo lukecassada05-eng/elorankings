@@ -63,17 +63,17 @@
       "note": "Conference wildcard"
     },
     {
-      "team": "Montreal Canadiens",
+      "team": "New York Rangers",
       "conference": "Eastern",
-      "division": "Atlantic",
+      "division": "Metropolitan",
       "seed": 5,
       "status": "wildcard",
       "note": "Conference wildcard"
     },
     {
-      "team": "New York Rangers",
+      "team": "Montreal Canadiens",
       "conference": "Eastern",
-      "division": "Metropolitan",
+      "division": "Atlantic",
       "seed": null,
       "status": "outside",
       "note": null
@@ -453,10 +453,10 @@
         "team": "Montreal Canadiens",
         "rank": 5,
         "wins": 12,
-        "losses": 12,
-        "win_pct": 0.5,
+        "losses": 13,
+        "win_pct": 0.48,
         "points": 28,
-        "points_pct": 0.583
+        "points_pct": 0.56
       },
       {
         "team": "Buffalo Sabres",
@@ -499,11 +499,11 @@
       {
         "team": "Vegas Golden Knights",
         "rank": 2,
-        "wins": 14,
+        "wins": 15,
         "losses": 12,
-        "win_pct": 0.538,
-        "points": 33,
-        "points_pct": 0.635
+        "win_pct": 0.556,
+        "points": 35,
+        "points_pct": 0.648
       },
       {
         "team": "Seattle Kraken",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-11-28 20:02 UTC"
+  "current_field_updated": "2026-11-29 00:53 UTC"
 }
