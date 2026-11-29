@@ -143,7 +143,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Nashville Predators",
+      "team": "Colorado Avalanche",
       "conference": "Western",
       "division": "Central",
       "seed": 2,
@@ -151,7 +151,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Colorado Avalanche",
+      "team": "Nashville Predators",
       "conference": "Western",
       "division": "Central",
       "seed": 3,
@@ -215,6 +215,14 @@
       "note": null
     },
     {
+      "team": "Los Angeles Kings",
+      "conference": "Western",
+      "division": "Pacific",
+      "seed": null,
+      "status": "outside",
+      "note": null
+    },
+    {
       "team": "San Jose Sharks",
       "conference": "Western",
       "division": "Pacific",
@@ -224,14 +232,6 @@
     },
     {
       "team": "Anaheim Ducks",
-      "conference": "Western",
-      "division": "Pacific",
-      "seed": null,
-      "status": "outside",
-      "note": null
-    },
-    {
-      "team": "Los Angeles Kings",
       "conference": "Western",
       "division": "Pacific",
       "seed": null,
@@ -349,22 +349,22 @@
         "points_pct": 0.75
       },
       {
-        "team": "Nashville Predators",
+        "team": "Colorado Avalanche",
         "rank": 2,
+        "wins": 15,
+        "losses": 10,
+        "win_pct": 0.6,
+        "points": 33,
+        "points_pct": 0.66
+      },
+      {
+        "team": "Nashville Predators",
+        "rank": 3,
         "wins": 14,
         "losses": 12,
         "win_pct": 0.538,
         "points": 34,
         "points_pct": 0.654
-      },
-      {
-        "team": "Colorado Avalanche",
-        "rank": 3,
-        "wins": 14,
-        "losses": 10,
-        "win_pct": 0.583,
-        "points": 31,
-        "points_pct": 0.646
       },
       {
         "team": "Dallas Stars",
@@ -441,31 +441,31 @@
         "points_pct": 0.543
       },
       {
-        "team": "San Jose Sharks",
+        "team": "Los Angeles Kings",
         "rank": 4,
+        "wins": 10,
+        "losses": 13,
+        "win_pct": 0.435,
+        "points": 22,
+        "points_pct": 0.478
+      },
+      {
+        "team": "San Jose Sharks",
+        "rank": 5,
         "wins": 12,
-        "losses": 16,
-        "win_pct": 0.429,
+        "losses": 17,
+        "win_pct": 0.414,
         "points": 26,
-        "points_pct": 0.464
+        "points_pct": 0.448
       },
       {
         "team": "Anaheim Ducks",
-        "rank": 5,
-        "wins": 12,
-        "losses": 15,
-        "win_pct": 0.444,
-        "points": 25,
-        "points_pct": 0.463
-      },
-      {
-        "team": "Los Angeles Kings",
         "rank": 6,
-        "wins": 9,
-        "losses": 13,
-        "win_pct": 0.409,
-        "points": 20,
-        "points_pct": 0.455
+        "wins": 12,
+        "losses": 16,
+        "win_pct": 0.429,
+        "points": 25,
+        "points_pct": 0.446
       },
       {
         "team": "Calgary Flames",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-11-29 04:32 UTC"
+  "current_field_updated": "2026-11-29 05:22 UTC"
 }
