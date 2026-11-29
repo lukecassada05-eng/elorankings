@@ -87,17 +87,17 @@
       "note": null
     },
     {
-      "team": "BAL",
+      "team": "NYJ",
       "conference": "AFC",
-      "division": "AFC North",
+      "division": "AFC East",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "NYJ",
+      "team": "BAL",
       "conference": "AFC",
-      "division": "AFC East",
+      "division": "AFC North",
       "seed": null,
       "status": "outside",
       "note": null
@@ -282,16 +282,16 @@
       {
         "team": "NYJ",
         "rank": 3,
-        "wins": 3,
+        "wins": 4,
         "losses": 8,
-        "win_pct": 0.273
+        "win_pct": 0.333
       },
       {
         "team": "MIA",
         "rank": 4,
         "wins": 1,
-        "losses": 9,
-        "win_pct": 0.1
+        "losses": 10,
+        "win_pct": 0.091
       }
     ],
     "NFC West": [
@@ -342,9 +342,9 @@
       {
         "team": "MIN",
         "rank": 3,
-        "wins": 7,
+        "wins": 8,
         "losses": 3,
-        "win_pct": 0.7
+        "win_pct": 0.727
       },
       {
         "team": "GB",
@@ -358,9 +358,9 @@
       {
         "team": "CIN",
         "rank": 1,
-        "wins": 7,
+        "wins": 8,
         "losses": 3,
-        "win_pct": 0.7
+        "win_pct": 0.727
       },
       {
         "team": "PIT",
@@ -380,8 +380,8 @@
         "team": "BAL",
         "rank": 4,
         "wins": 4,
-        "losses": 7,
-        "win_pct": 0.364
+        "losses": 8,
+        "win_pct": 0.333
       }
     ],
     "AFC West": [
@@ -418,30 +418,30 @@
       {
         "team": "JAX",
         "rank": 1,
-        "wins": 7,
+        "wins": 8,
         "losses": 3,
-        "win_pct": 0.7
+        "win_pct": 0.727
       },
       {
         "team": "HOU",
         "rank": 2,
-        "wins": 4,
+        "wins": 5,
         "losses": 6,
-        "win_pct": 0.4
+        "win_pct": 0.455
       },
       {
         "team": "IND",
         "rank": 3,
         "wins": 3,
-        "losses": 8,
-        "win_pct": 0.273
+        "losses": 9,
+        "win_pct": 0.25
       },
       {
         "team": "TEN",
         "rank": 4,
         "wins": 1,
-        "losses": 9,
-        "win_pct": 0.1
+        "losses": 10,
+        "win_pct": 0.091
       }
     ],
     "NFC South": [
@@ -463,24 +463,24 @@
         "team": "ATL",
         "rank": 3,
         "wins": 3,
-        "losses": 7,
-        "win_pct": 0.3
+        "losses": 8,
+        "win_pct": 0.273
       },
       {
         "team": "NO",
         "rank": 4,
         "wins": 3,
-        "losses": 7,
-        "win_pct": 0.3
+        "losses": 8,
+        "win_pct": 0.273
       }
     ],
     "NFC East": [
       {
         "team": "NYG",
         "rank": 1,
-        "wins": 6,
+        "wins": 7,
         "losses": 3,
-        "win_pct": 0.667
+        "win_pct": 0.7
       },
       {
         "team": "WAS",
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-11-29 20:28 UTC"
+  "current_field_updated": "2026-11-29 22:51 UTC"
 }

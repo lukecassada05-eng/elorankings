@@ -223,6 +223,14 @@
       "note": null
     },
     {
+      "team": "Chicago Blackhawks",
+      "conference": "Western",
+      "division": "Central",
+      "seed": null,
+      "status": "outside",
+      "note": null
+    },
+    {
       "team": "San Jose Sharks",
       "conference": "Western",
       "division": "Pacific",
@@ -242,14 +250,6 @@
       "team": "Calgary Flames",
       "conference": "Western",
       "division": "Pacific",
-      "seed": null,
-      "status": "outside",
-      "note": null
-    },
-    {
-      "team": "Chicago Blackhawks",
-      "conference": "Western",
-      "division": "Central",
       "seed": null,
       "status": "outside",
       "note": null
@@ -343,10 +343,10 @@
         "team": "Minnesota Wild",
         "rank": 1,
         "wins": 18,
-        "losses": 10,
-        "win_pct": 0.643,
+        "losses": 11,
+        "win_pct": 0.621,
         "points": 42,
-        "points_pct": 0.75
+        "points_pct": 0.724
       },
       {
         "team": "Colorado Avalanche",
@@ -405,11 +405,11 @@
       {
         "team": "Chicago Blackhawks",
         "rank": 8,
-        "wins": 10,
+        "wins": 11,
         "losses": 15,
-        "win_pct": 0.4,
-        "points": 22,
-        "points_pct": 0.44
+        "win_pct": 0.423,
+        "points": 24,
+        "points_pct": 0.462
       }
     ],
     "Pacific": [
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-11-29 20:28 UTC"
+  "current_field_updated": "2026-11-29 22:51 UTC"
 }
