@@ -2783,6 +2783,37 @@ window.initSportPage = function(CFG) {
           '</div></div>';
       }
 
+      // ── At-Large Bids by Conference — a conference-by-conference count
+      // of how many of the `atLarge` field (built above, same array the
+      // bracket itself is built from) came from each conference. Built
+      // straight off that array rather than recomputed independently, so
+      // this can never drift from the actual field above it — the count
+      // here always matches what's really in the bracket, not a separate
+      // guess at it. CBB-only (gated the same way as "Missed the Bracket"
+      // just above): at-large selection itself only exists as a concept
+      // for CBB in this tab (see that section's own comment).
+      var atLargeByConfHtml = '';
+      if (isCBB && atLarge.length) {
+        var atLargeByConf = {};
+        atLarge.forEach(function(r) {
+          var c = r.conference || 'Unknown';
+          atLargeByConf[c] = (atLargeByConf[c] || 0) + 1;
+        });
+        var confCounts = Object.keys(atLargeByConf)
+          .map(function(c) { return {conf: c, n: atLargeByConf[c]}; })
+          .sort(function(a, b) { return b.n - a.n || a.conf.localeCompare(b.conf); });
+        atLargeByConfHtml = '<div style="margin-top:1rem">' +
+          '<div style="font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:0.5rem">At-Large Bids by Conference</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:0.4rem">' +
+          confCounts.map(function(c) {
+            return '<div style="display:flex;align-items:center;gap:0.4rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:0.3rem 0.6rem;font-family:var(--font-mono);font-size:0.68rem">' +
+              '<span style="color:var(--text-muted)">' + c.conf + '</span>' +
+              '<span style="font-weight:700;color:var(--accent)">' + c.n + '</span>' +
+            '</div>';
+          }).join('') +
+          '</div></div>';
+      }
+
       el.innerHTML = '<div class="bracket-grid">' +
         Object.entries(bySeed).map(function(e) {
           var seed = e[0]; var teams = e[1];
@@ -2804,6 +2835,7 @@ window.initSportPage = function(CFG) {
             }).join('') + '</div>';
         }).join('') + '</div>' +
         missedHtml +
+        atLargeByConfHtml +
         '<div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-dim);margin-top:0.75rem;padding:0.5rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius)">' +
         (isCBB
           ? 'CHAMP\u00a0=\u00a0confirmed conf tournament winner\u2002\u00b7\u2002AUTO\u2605\u00a0=\u00a0projected conf-tourney winner (by Elo)\u2002\u00b7\u2002' +
