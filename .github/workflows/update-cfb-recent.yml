@@ -8,6 +8,17 @@ name: Update CFB (Recent Seasons)
 # can run every 2 hours instead of twice a day: it skips re-scanning 24+
 # already-settled seasons' full day-by-day ESPN schedule every run.
 #
+# ALSO runs R/update_cfb_playoff.R (Playoff Chance Monte Carlo sim) right
+# after update_cfb.R, in this same job, the same way updates2-all.yml's
+# "cfb" job does — update_cfb_playoff.R itself needs no RECENT_ONLY flag
+# at all (it's current-season-only by design already: it reads this
+# season's just-refreshed CFB_Elo_<yr>.csv/CFB_Games_<yr>.csv and writes
+# CFB_Playoff_<yr>.json). Without this step, the CFB tab's Resume tab
+# (which tries the Playoff Chance feature first — see sport-page.js) and
+# the Playoff Chance / CCG-projection card would only ever refresh twice
+# a day via the full-history job, instead of every 2 hours along with
+# the Rankings data it depends on.
+#
 # Git strategy deliberately differs from the other sport jobs in
 # updates2-all.yml (branch -> force-push -> external merge job): those
 # exist in a batch of parallel jobs that all need merging together
@@ -65,6 +76,9 @@ jobs:
         env:
           CFB_RECENT_ONLY: '1'
         run: Rscript R/update_cfb.R
+
+      - name: Run Playoff Chance simulation (current season only)
+        run: Rscript R/update_cfb_playoff.R
 
       - name: Commit directly to main
         run: |
