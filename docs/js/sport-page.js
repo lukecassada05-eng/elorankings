@@ -127,27 +127,43 @@ window.initSportPage = function(CFG) {
       // MLB/NHL: high variance sports need larger scale (small margins, many games)
       // CBB: strongest home court in sports (HCA 90), scale 12≈7pts/100Elo
       // Soccer: D=500 model, draw suppresses win%, scale 140≈0.7goals/100Elo
+      // `window` (hours) = how far ahead this sport/league looks for
+      // "upcoming" games. BUG FIX: this used to be one hardcoded ~14-day
+      // lookahead applied to every sport identically — fine for a weekly
+      // sport like football, but for a near-daily sport like basketball it
+      // meant "upcoming games" really meant "the next two weeks of games",
+      // far more than anyone checking tonight's lines wants to scroll
+      // through. Each entry below sets its own window based on how often
+      // that sport/league actually plays: ~daily-cadence sports (NBA, CBB,
+      // MLB, NHL — some leaguewide slate most nights of the season) get a
+      // tight 36-hour window (tonight/tomorrow only); weekly-cadence
+      // sports (NFL, CFB — one game per team a week) get a full 7 days so
+      // the next game is reliably still inside the window; sports with
+      // multi-day-but-not-weekly gaps (college baseball's weekday breaks
+      // between series, soccer's midweek/weekend fixture spacing) get
+      // something in between. See inWindow()/fetchESPN() below for how
+      // this is used.
       var cfgMap = {
-        NFL:   { path:'americanfootball/nfl',                  nf:'displayName',      hca:55,  scale:28,  unit:'pts'   },
-        NBA:   { path:'basketball/nba',                         nf:'displayName',      hca:63,  scale:11,  unit:'pts'   },
-        MLB:   { path:'baseball/mlb',                           nf:'displayName',      hca:25,  scale:180, unit:'runs'  },
-        NHL:   { path:'hockey/nhl',                             nf:'displayName',      hca:30,  scale:200, unit:'goals' },
-        CFB:   { path:'football/college-football',              nf:'shortDisplayName', hca:55,  scale:28,  unit:'pts',  extra:'&groups=80', spreadCap:35 },
-        CBB:   { path:'basketball/mens-college-basketball',     nf:'shortDisplayName', hca:90,  scale:12,  unit:'pts',  extra:'&groups=50' },
-        CBASE: { path:'baseball/college-baseball',              nf:'shortDisplayName', hca:25,  scale:160, unit:'runs' },
+        NFL:   { path:'americanfootball/nfl',                  nf:'displayName',      hca:55,  scale:28,  unit:'pts',  window:24*7  },
+        NBA:   { path:'basketball/nba',                         nf:'displayName',      hca:63,  scale:11,  unit:'pts',  window:36    },
+        MLB:   { path:'baseball/mlb',                           nf:'displayName',      hca:25,  scale:180, unit:'runs', window:36    },
+        NHL:   { path:'hockey/nhl',                             nf:'displayName',      hca:30,  scale:200, unit:'goals',window:36    },
+        CFB:   { path:'football/college-football',              nf:'shortDisplayName', hca:55,  scale:28,  unit:'pts',  extra:'&groups=80', spreadCap:35, window:24*7 },
+        CBB:   { path:'basketball/mens-college-basketball',     nf:'shortDisplayName', hca:90,  scale:12,  unit:'pts',  extra:'&groups=50', window:36 },
+        CBASE: { path:'baseball/college-baseball',              nf:'shortDisplayName', hca:25,  scale:160, unit:'runs', window:60 },
         Soccer:[
-          { league:'EPL',          path:'soccer/eng.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true },
-          { league:'La Liga',      path:'soccer/esp.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true },
-          { league:'Bundesliga',   path:'soccer/ger.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true },
-          { league:'Serie A',      path:'soccer/ita.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true },
-          { league:'Ligue 1',      path:'soccer/fra.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true },
-          { league:'MLS',          path:'soccer/usa.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true },
-          { league:'UCL',          path:'soccer/uefa.champions',   nf:'displayName', hca:0,  scale:140, unit:'goals', draw:true },
-          { league:'Eredivisie',   path:'soccer/ned.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true },
-          { league:'Primeira Liga',path:'soccer/por.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true },
-          { league:'Süper Lig',    path:'soccer/tur.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true },
-          { league:'Pro League',   path:'soccer/bel.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true },
-          { league:'Scottish Prem',path:'soccer/sco.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true },
+          { league:'EPL',          path:'soccer/eng.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true, window:24*5 },
+          { league:'La Liga',      path:'soccer/esp.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true, window:24*5 },
+          { league:'Bundesliga',   path:'soccer/ger.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true, window:24*5 },
+          { league:'Serie A',      path:'soccer/ita.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true, window:24*5 },
+          { league:'Ligue 1',      path:'soccer/fra.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true, window:24*5 },
+          { league:'MLS',          path:'soccer/usa.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true, window:24*5 },
+          { league:'UCL',          path:'soccer/uefa.champions',   nf:'displayName', hca:0,  scale:140, unit:'goals', draw:true, window:24*5 },
+          { league:'Eredivisie',   path:'soccer/ned.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true, window:24*5 },
+          { league:'Primeira Liga',path:'soccer/por.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true, window:24*5 },
+          { league:'Süper Lig',    path:'soccer/tur.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true, window:24*5 },
+          { league:'Pro League',   path:'soccer/bel.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true, window:24*5 },
+          { league:'Scottish Prem',path:'soccer/sco.1',            nf:'displayName', hca:65, scale:140, unit:'goals', draw:true, window:24*5 },
         ]
       };
 
@@ -426,16 +442,23 @@ window.initSportPage = function(CFG) {
         'Zulte-Waregem':'Waregem',
       };
 
-      var NOW    = new Date();
-      var CUTOFF = new Date(NOW.getTime() + 16*24*60*60*1000); // 16 days covers 15 fetched days
+      var NOW = new Date();
+      // Fallback only — every sport/league in cfgMap now sets its own
+      // `window` (see above), so this should never actually be hit. Kept
+      // generous on purpose: a missing config should fail open (show too
+      // much) rather than closed (silently show nothing).
+      var DEFAULT_WINDOW_HOURS = 14*24;
 
-      function inWindow(d) {
+      function inWindow(d, windowHours) {
         if (!d) return false;
-        var dt = new Date(d);
-        // Lower bound: yesterday (catches timezone differences)
-        // Upper bound: 14 days out
-        var yesterday = new Date(NOW.getTime() - 24*60*60*1000);
-        return !isNaN(dt) && dt >= yesterday && dt <= CUTOFF;
+        var dt  = new Date(d);
+        var hrs = windowHours || DEFAULT_WINDOW_HOURS;
+        // Lower bound: yesterday, regardless of window size (catches
+        // timezone differences between the viewer and ESPN's UTC dates —
+        // not part of the "how far ahead" window itself).
+        var lower = new Date(NOW.getTime() - 24*60*60*1000);
+        var upper = new Date(NOW.getTime() + hrs*60*60*1000);
+        return !isNaN(dt) && dt >= lower && dt <= upper;
       }
 
       function eloProb(eA, eB, hca) { return 1/(1+Math.pow(10,(eB-(eA+hca))/400)); }
@@ -450,9 +473,15 @@ window.initSportPage = function(CFG) {
         return p>=0.5 ? String(Math.round(-(p/(1-p))*100)) : '+'+Math.round(((1-p)/p)*100);
       }
 
-      function fetchESPN(path, extra, noPostseason) {
+      function fetchESPN(path, extra, noPostseason, windowHours) {
         var now = new Date();
-        var endD = new Date(now.getTime() + 14*24*60*60*1000);
+        // Fetch at least 2 days out (ESPN's dates= range needs a real
+        // span to return anything) and at most 14 (the old fixed fetch
+        // window, still a sane ceiling) — a 36-hour-window sport has no
+        // reason to pull two weeks of schedule just to filter nearly all
+        // of it back out in parseEvents() below.
+        var fetchHrs = Math.min(Math.max(windowHours || 14*24, 48), 14*24);
+        var endD = new Date(now.getTime() + fetchHrs*60*60*1000);
         function fmt(d) {
           return d.getFullYear() +
             String(d.getMonth()+1).padStart(2,'0') +
@@ -496,10 +525,20 @@ window.initSportPage = function(CFG) {
       function parseEvents(events, lCfg) {
         var games = [], seen = {};
         (events||[]).forEach(function(ev) {
-          if (!inWindow(ev.date)) return;
+          if (!inWindow(ev.date, lCfg.window)) return;
           var comp = (ev.competitions||[])[0];
           if (!comp) return;
           if (comp.status&&comp.status.type&&comp.status.type.completed) return;
+          // BUG FIX: a postponed or cancelled game is also "not completed"
+          // (completed stays false), so it kept showing up as an
+          // "upcoming" game indefinitely — often still carrying its
+          // original, now-past kickoff time — right alongside real
+          // scheduled games. Mirrors the status-name check
+          // R/update_cfb_playoff.R already does on this same ESPN field
+          // (grepl("postpon|cancel", ...)), just not previously applied
+          // here on the client side.
+          var statusName = (comp.status&&comp.status.type&&comp.status.type.name)||'';
+          if (/postpon|cancel/i.test(statusName)) return;
           var competitors = comp.competitors||[];
           var home=null, away=null;
           competitors.forEach(function(c){if(c.homeAway==='home')home=c;else away=c;});
@@ -533,16 +572,28 @@ window.initSportPage = function(CFG) {
         return games;
       }
 
-      function renderGameCards(games) {
+      // Human label for a sport's window, for the "N games · <label>" line
+      // and the empty-state message — so a tight-window sport (basketball,
+      // 36h) doesn't claim "next 14 days" when it only looked ahead 36
+      // hours, and a wide-window sport doesn't undersell its own range.
+      function windowLabel(hrs) {
+        if (!hrs) return 'next 14 days';
+        if (hrs <= 48) return 'next '+hrs+' hours';
+        var days = Math.round(hrs/24);
+        return 'next '+days+' day'+(days!==1?'s':'');
+      }
+
+      function renderGameCards(games, windowHours) {
+        var label = windowLabel(windowHours);
         if (!games.length) {
           return '<div class="empty-state" style="padding:1.5rem;text-align:center">'
             +'<div style="font-size:0.95rem;font-weight:600;margin-bottom:0.3rem">No upcoming games</div>'
-            +'<div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-dim)">'+CFG.sport+' is off-season or no games in the next 2 weeks</div>'
+            +'<div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-dim)">'+CFG.sport+' is off-season or no games in the '+label+'</div>'
             +'</div>';
         }
 
         var html = '<div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-dim);margin-bottom:0.75rem">'
-          +games.length+' game'+(games.length!==1?'s':'')+' · next 14 days</div>';
+          +games.length+' game'+(games.length!==1?'s':'')+' · '+label+'</div>';
 
         games.forEach(function(g) {
           var d = new Date(g.date);
@@ -624,7 +675,7 @@ window.initSportPage = function(CFG) {
             var filtered = activeSoccerLeague==='All' ? allLinesGames
               : allLinesGames.filter(function(g){ return g.league===activeSoccerLeague; });
             var gameArea = document.getElementById('linesGames');
-            if (gameArea) gameArea.innerHTML = renderGameCards(filtered);
+            if (gameArea) gameArea.innerHTML = renderGameCards(filtered, sportCfg[0] && sportCfg[0].window);
           });
         });
       }
@@ -634,16 +685,17 @@ window.initSportPage = function(CFG) {
         // Soccer: fetch all leagues
         var leagues = sportCfg.map(function(l){return l.league;});
         Promise.all(sportCfg.map(function(lc){
-          return fetchESPN(lc.path, '', true).then(function(data){ return parseEvents(data.events, lc); });
+          return fetchESPN(lc.path, '', true, lc.window).then(function(data){ return parseEvents(data.events, lc); });
         })).then(function(results) {
           allLinesGames = [];
           results.forEach(function(games){allLinesGames = allLinesGames.concat(games);});
           allLinesGames.sort(function(a,b){return new Date(a.date)-new Date(b.date);});
-          panel.innerHTML = renderLeagueFilter(leagues)+'<div id="linesGames">'+renderGameCards(allLinesGames)+'</div>';
+          var soccerWindow = sportCfg[0] && sportCfg[0].window;
+          panel.innerHTML = renderLeagueFilter(leagues)+'<div id="linesGames">'+renderGameCards(allLinesGames, soccerWindow)+'</div>';
           bindLeagueFilter();
         });
       } else {
-        fetchESPN(sportCfg.path, sportCfg.extra).then(function(resp) {
+        fetchESPN(sportCfg.path, sportCfg.extra, false, sportCfg.window).then(function(resp) {
           var games = parseEvents(resp.events, sportCfg);
           var isCollege = (CFG.sport === 'CFB' || CFG.sport === 'CBB' || CFG.sport === 'CBASE');
           if (isCollege && games.length) {
@@ -677,7 +729,7 @@ window.initSportPage = function(CFG) {
                     var ar = data.find(function(r){ return r.team===g.awayTeam; });
                     return (hr&&hr.conference===activeConf)||(ar&&ar.conference===activeConf);
                   });
-              panel.innerHTML = renderConfFilter()+'<div id="linesGames">'+renderGameCards(filtered)+'</div>';
+              panel.innerHTML = renderConfFilter()+'<div id="linesGames">'+renderGameCards(filtered, sportCfg.window)+'</div>';
               document.querySelectorAll('#confFilterBar .lines-sub-btn').forEach(function(btn){
                 btn.addEventListener('click', function(){
                   activeConf = btn.getAttribute('data-conf');
@@ -687,7 +739,7 @@ window.initSportPage = function(CFG) {
             }
             renderWithConfFilter();
           } else {
-            panel.innerHTML = '<div id="linesGames">'+renderGameCards(games)+'</div>';
+            panel.innerHTML = '<div id="linesGames">'+renderGameCards(games, sportCfg.window)+'</div>';
           }
         });
       }
@@ -1044,7 +1096,6 @@ window.initSportPage = function(CFG) {
           : `<td class="num" data-val="${r.win_pct||0}">${r.win_pct!=null?(r.win_pct*100).toFixed(1)+'%':'—'}</td>`}
         <td class="num" data-val="${r.sos||0}">${r.sos!=null?Number(r.sos).toFixed(1):'—'}</td>
         ${CFG.sport==='CBB'?momentumCell(r):''}
-        ${CFG.sport==='CBB'?luckCell(r):''}
         <td class="num" data-val="${r.best_win_elo||0}">${bwn?('<span style="font-size:0.78rem">'+bwn+' <span style="color:var(--text-dim);font-family:var(--font-mono);font-size:0.68rem">('+bw+')</span></span>'):'—'}</td>
         ${extra}
       </tr>`;
@@ -1058,7 +1109,6 @@ window.initSportPage = function(CFG) {
         <th data-type="num">Record</th>
         ${CFG.sport==='CBB'?resumeScoreHeader():'<th data-type="num">Win%</th>'}<th data-type="num">SOS</th>
         ${CFG.sport==='CBB'?momentumHeader():''}
-        ${CFG.sport==='CBB'?luckHeader():''}
         <th data-type="num">Best Win</th>${extraHeaders}
       </tr></thead><tbody>${rows}</tbody>
     </table></div>`;
@@ -2824,22 +2874,6 @@ window.initSportPage = function(CFG) {
   function momentumCell(r) {
     if (r.momentum == null) return '<td class="num" data-val="0">—</td>';
     const v = r.momentum;
-    const clr = v > 0.5 ? 'var(--green-hi)' : v < -0.5 ? 'var(--red-hi)' : 'var(--text-dim)';
-    const txt = (v > 0 ? '+' : '') + v.toFixed(1);
-    return `<td class="num" data-val="${v}"><span style="color:${clr};font-weight:600">${txt}</span></td>`;
-  }
-
-  // Luck header — CBB-only, Rankings tab only (not Resume/Bracketology),
-  // sits right after Momentum. See R/update_cbb.R for the backend
-  // computation; this is just the tooltip/label.
-  function luckHeader() {
-    return `<th data-type="num" title="Luck = raw wins above/below what this team's scoring-margin profile predicts, once adjusted for schedule strength — built the same way KenPom's Luck rating is: from a SEPARATE opponent-adjusted margin rating (never win/loss-driven, unlike Elo) run through a win-probability curve fit to this season's games. Positive means the team has won more games than its margin profile says it should have (winning close games it 'shouldn't'); negative means fewer. Only ever uses regular-season/conference-tournament games, never the NCAA Tournament itself, even for a completed season.">Luck ⓘ</th>`;
-  }
-
-  // Luck cell — same color-coded signed style as Momentum, 1 decimal.
-  function luckCell(r) {
-    if (r.luck == null) return '<td class="num" data-val="0">—</td>';
-    const v = r.luck;
     const clr = v > 0.5 ? 'var(--green-hi)' : v < -0.5 ? 'var(--red-hi)' : 'var(--text-dim)';
     const txt = (v > 0 ? '+' : '') + v.toFixed(1);
     return `<td class="num" data-val="${v}"><span style="color:${clr};font-weight:600">${txt}</span></td>`;
