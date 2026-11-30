@@ -111,17 +111,17 @@
       "note": null
     },
     {
-      "team": "LAC",
+      "team": "MIA",
       "conference": "AFC",
-      "division": "AFC West",
+      "division": "AFC East",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "MIA",
+      "team": "LAC",
       "conference": "AFC",
-      "division": "AFC East",
+      "division": "AFC West",
       "seed": null,
       "status": "outside",
       "note": null
@@ -191,17 +191,17 @@
       "note": "Wildcard"
     },
     {
-      "team": "SEA",
+      "team": "GB",
       "conference": "NFC",
-      "division": "NFC West",
+      "division": "NFC North",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "GB",
+      "team": "SEA",
       "conference": "NFC",
-      "division": "NFC North",
+      "division": "NFC West",
       "seed": null,
       "status": "outside",
       "note": null
@@ -275,9 +275,9 @@
       {
         "team": "NE",
         "rank": 2,
-        "wins": 5,
+        "wins": 6,
         "losses": 5,
-        "win_pct": 0.5
+        "win_pct": 0.545
       },
       {
         "team": "NYJ",
@@ -298,9 +298,9 @@
       {
         "team": "SF",
         "rank": 1,
-        "wins": 9,
+        "wins": 10,
         "losses": 1,
-        "win_pct": 0.9
+        "win_pct": 0.909
       },
       {
         "team": "LA",
@@ -313,15 +313,15 @@
         "team": "SEA",
         "rank": 3,
         "wins": 6,
-        "losses": 4,
-        "win_pct": 0.6
+        "losses": 5,
+        "win_pct": 0.545
       },
       {
         "team": "ARI",
         "rank": 4,
         "wins": 3,
-        "losses": 8,
-        "win_pct": 0.273
+        "losses": 9,
+        "win_pct": 0.25
       }
     ],
     "NFC North": [
@@ -410,8 +410,8 @@
         "team": "LAC",
         "rank": 4,
         "wins": 1,
-        "losses": 9,
-        "win_pct": 0.1
+        "losses": 10,
+        "win_pct": 0.091
       }
     ],
     "AFC South": [
@@ -485,9 +485,9 @@
       {
         "team": "WAS",
         "rank": 2,
-        "wins": 4,
+        "wins": 5,
         "losses": 5,
-        "win_pct": 0.444
+        "win_pct": 0.5
       },
       {
         "team": "DAL",
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-11-29 22:51 UTC"
+  "current_field_updated": "2026-11-30 02:59 UTC"
 }

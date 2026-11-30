@@ -480,10 +480,10 @@
         "team": "Vancouver Canucks",
         "rank": 8,
         "wins": 5,
-        "losses": 22,
-        "win_pct": 0.185,
-        "points": 11,
-        "points_pct": 0.204
+        "losses": 23,
+        "win_pct": 0.179,
+        "points": 12,
+        "points_pct": 0.214
       }
     ],
     "Atlantic": [
@@ -508,11 +508,11 @@
       {
         "team": "Boston Bruins",
         "rank": 3,
-        "wins": 14,
+        "wins": 15,
         "losses": 10,
-        "win_pct": 0.583,
-        "points": 29,
-        "points_pct": 0.604
+        "win_pct": 0.6,
+        "points": 31,
+        "points_pct": 0.62
       },
       {
         "team": "Florida Panthers",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-11-29 22:51 UTC"
+  "current_field_updated": "2026-11-30 02:59 UTC"
 }
