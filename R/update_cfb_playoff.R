@@ -70,8 +70,21 @@ SUN_BELT_DIVS <- list(
 # Mirrors pkFcsTransitionIneligible() in sport-page.js — North Dakota
 # State is in its mandatory FBS transition window and can't win a
 # conference title or make the CFP until it lapses.
+#
+# BUG FIX: this used to compare `team` against only "North Dakota State".
+# That's the name cfb_aliases.R's ALIASES table canonicalizes ESPN's
+# "N Dakota St" shortDisplayName to, but teams_df$team (and therefore
+# every downstream `all_teams`/`conf_teams` identity in THIS script) is
+# actually keyed on the unmapped "N Dakota St" form the live CFB_Elo_<yr>
+# CSV uses for this team (confirmed directly off the live data: its row
+# reads "N Dakota St", not "North Dakota State") — so the old check never
+# matched, this team was never actually excluded, and it was showing up
+# as a fully eligible Mountain West CCG participant (reach_ccg_pct: 1,
+# win_ccg_pct > 0) in the published JSON despite being barred from
+# winning the conference title. Matching both spellings makes this
+# resilient to whichever form is in play.
 fcs_transition_ineligible <- function(team, yr) {
-  team == "North Dakota State" && yr < 2028
+  team %in% c("North Dakota State", "N Dakota St") && yr < 2028
 }
 
 message("CFB Playoff Chance sim — season ", CURRENT_YEAR)
@@ -177,10 +190,19 @@ fetch_future_date <- function(d) {
 # gets ingested as a real remaining regular-season game. The CCG
 # matchup itself is determined by this script's own simulation, not
 # fetched from ESPN.
+#
+# BUG FIX: the boundary check used to be `today > end`, which is only
+# false (i.e. doesn't bail out) when today <= end — including when
+# today == end (Nov 30). On that exact day, seq(today + 1, end, ...)
+# becomes seq(Dec 1, Nov 30, by = "1 day"): a descending range with a
+# positive step, which errors with "wrong sign in 'by' argument" and
+# halts the whole script (this is the crash from the Nov 30 run). Using
+# `>=` bails out a day earlier instead, once there's truly nothing left
+# in [today+1, end] to scan.
 future_dates <- function(yr) {
   today <- Sys.Date()
   end   <- as.Date(paste0(yr, "-11-30"))
-  if (today > end) return(as.Date(character(0)))
+  if (today >= end) return(as.Date(character(0)))
   seq(today + 1, end, by = "1 day")
 }
 
