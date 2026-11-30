@@ -13,6 +13,23 @@ source("R/elo_engine.R")
 CURRENT_YEAR <- as.integer(format(Sys.Date(), "%Y"))
 if (as.integer(format(Sys.Date(), "%m")) < 8) CURRENT_YEAR <- CURRENT_YEAR - 1
 SEASONS <- 2001:(CURRENT_YEAR + 1L)  # +1 catches next season if started
+
+# ── Recent-seasons-only mode ─────────────────────────────────────
+# CFB re-fetches EVERY calendar day of EVERY season back to 2001 (see
+# cfb_game_dates()/fetch_date() below) on every single run — ~150 game
+# days x 26 seasons = ~3,900 ESPN API calls, even though 25 of those
+# seasons are long over and their CSVs never change. Same wasteful
+# pattern CBB had (see CBB_RECENT_ONLY in R/update_cbb.R), same fix: a
+# standalone, more-frequent workflow sets CFB_RECENT_ONLY=1 to restrict
+# this run to just the previous + current season (the only two that can
+# actually change), while the existing twice-daily full-history job
+# keeps covering 2001-current as the source of truth for everything else.
+if (identical(Sys.getenv("CFB_RECENT_ONLY"), "1")) {
+  SEASONS <- (CURRENT_YEAR - 1L):CURRENT_YEAR
+  message("CFB_RECENT_ONLY=1 — restricting this run to seasons ",
+          paste(SEASONS, collapse = ", "), " only.")
+}
+
 OUT_DIR  <- "docs/CFB/data"
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 

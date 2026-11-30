@@ -76,6 +76,32 @@ today          <- Sys.Date()
 CURRENT_SEASON <- as.integer(format(today, "%Y")) +
                   (if (as.integer(format(today, "%m")) >= 7) 1L else 0L)
 SEASONS        <- 2003:(CURRENT_SEASON + 1L)  # +1 catches next season if started
+
+# ── Recent-seasons-only mode ─────────────────────────────────────
+# By default this processes EVERY season from 2003 through next season,
+# which means re-scanning 20+ already-settled seasons' full Nov-Apr,
+# day-by-day ESPN schedule on every single run even though their data
+# never changes (see cbb_game_dates()/get_cbb_season() above — each
+# season is ~165 individual ESPN API calls). That's fine for the main
+# twice-daily job, which is the one source of truth for historical data,
+# but too slow to run more often than that.
+#
+# Setting CBB_RECENT_ONLY=1 restricts this run to just the two seasons
+# that can actually change day to day — CURRENT_SEASON and the one
+# before it (kept as a safety margin in case a late correction lands
+# for a season that only just ended; CURRENT_SEASON is the one that
+# matters most and is always included) — for a separate, much faster,
+# more-frequent job (.github/workflows/update-cbb-recent.yml, every 2
+# hours) that layers on top of the twice-daily full-history run rather
+# than replacing it. Every other season's CSV, and every other part of
+# this script, is completely untouched by this — get_cbb_season() just
+# never gets called for them on a recent-only run.
+if (identical(Sys.getenv("CBB_RECENT_ONLY"), "1")) {
+  SEASONS <- (CURRENT_SEASON - 1L):CURRENT_SEASON
+  message("CBB_RECENT_ONLY=1 — restricting this run to seasons ",
+          paste(SEASONS, collapse = ", "), " only.")
+}
+
 OUT_DIR        <- "docs/CBB/data"
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 

@@ -24,6 +24,23 @@ NEXT_SEASON    <- CURRENT_SEASON + 1L
 # This fixes any historical inaccuracies and keeps current season fresh
 SEASONS <- 2014:CURRENT_SEASON
 message("NHL: updating seasons 2014-", CURRENT_SEASON)
+
+# ── Recent-seasons-only mode ─────────────────────────────────────
+# NHL re-fetches EVERY calendar day of EVERY season back to 2014 (see
+# fetch_nhl_season()/fetch_day() below) on every single run — ~260 days
+# x 13 seasons = ~3,200+ ESPN API calls, even though 12 of those seasons
+# are long over and their CSVs never change. Same wasteful pattern CBB
+# had (see CBB_RECENT_ONLY in R/update_cbb.R), same fix: a standalone,
+# more-frequent workflow sets NHL_RECENT_ONLY=1 to restrict this run to
+# just the previous + current season (the only two that can actually
+# change), while the existing twice-daily full-history job keeps
+# covering 2014-current as the source of truth for everything else.
+if (identical(Sys.getenv("NHL_RECENT_ONLY"), "1")) {
+  SEASONS <- (CURRENT_SEASON - 1L):CURRENT_SEASON
+  message("NHL_RECENT_ONLY=1 — restricting this run to seasons ",
+          paste(SEASONS, collapse = ", "), " only.")
+}
+
 OUT_DIR  <- "docs/NHL/data"
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 
