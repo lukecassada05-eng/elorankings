@@ -352,92 +352,118 @@ if (nrow(remaining) > 0) {
 #
 # 3+-way ties: real bylaws start with a "mini round-robin" — re-rank
 # just the tied teams using only games played among themselves — then
-# fall through the same 2-team cascade for any sub-ties that remain.
-# See rank_tied_block().
+# fall through the same 2-team cascade for any sub-ties that remain,
+# recursively, until every team is separated or the cascade runs out.
+# See resolve_tied_group().
 # ================================================================
 
-h2h_winner_v <- function(t1, t2, w_vec, l_vec) {
-  hit <- (w_vec == t1 & l_vec == t2) | (w_vec == t2 & l_vec == t1)
-  if (!any(hit)) return(NA_character_)
-  w1 <- sum(w_vec[hit] == t1); w2 <- sum(w_vec[hit] == t2)
-  if (w1 > w2) t1 else if (w2 > w1) t2 else NA_character_
-}
+# Resolves a tied group of ANY size (2, 3, or more) by walking this
+# conference's real step order (TIEBREAK_STEPS[[conf]]) and, whenever a
+# step produces a real (non-trivial) split — some teams ahead of others,
+# but not a full separation — recursively restarting the WHOLE cascade
+# independently on each side. This is what real conference bylaws
+# actually say ("if a step leaves a team or teams tied for a spot,
+# restart the tiebreaker among just those still tied") and is not the
+# same thing as running a single 2-team step and bailing to Playoff
+# Rating the moment it doesn't finish the job outright.
+#
+# BUG FIX: the old implementation (two_team_tiebreak + rank_tied_block)
+# only ever ran these steps on PAIRS — a 3+-way tie skipped straight to
+# raw Playoff Rating with no common-opponents/next-common-opponent logic
+# at all, and "next common opponent" was itself ordered by Playoff
+# Rating instead of the opponent's own conference record ("place in the
+# standings," which is what real bylaws compare by). Confirmed directly
+# against a live 3-way-tied Big Ten CCG race (real 2026 data): the old
+# code's Playoff-Rating fallback picked Iowa over UCLA for the spot
+# opposite Indiana; re-running the Big Ten's own real, published
+# procedure (head-to-head, then common conference opponents, then next
+# common opponent ordered by THAT opponent's own conference win%) on the
+# same data correctly separates UCLA into that spot instead — which is
+# also the real-world result. Big Ten's TIEBREAK_STEPS gained the
+# missing "next_common_opp" step below as part of this same fix (it was
+# simply absent before, even though it's part of the Big Ten's real
+# bylaws).
+resolve_tied_group <- function(teams, w_vec, l_vec, conf) {
+  n <- length(teams)
+  if (n <= 1) return(teams)
+  steps <- TIEBREAK_STEPS[[conf]]
+  if (is.null(steps)) steps <- "h2h"
 
-common_opp_winner_v <- function(t1, t2, w_vec, l_vec) {
-  opp1 <- unique(c(l_vec[w_vec == t1], w_vec[l_vec == t1]))
-  opp2 <- unique(c(l_vec[w_vec == t2], w_vec[l_vec == t2]))
-  common <- setdiff(intersect(opp1, opp2), c(t1, t2))
-  if (!length(common)) return(NA_character_)
-  rec <- function(t) {
-    hitw <- w_vec == t & l_vec %in% common
-    hitl <- l_vec == t & w_vec %in% common
-    n <- sum(hitw) + sum(hitl)
-    if (n == 0) return(NA_real_)
-    sum(hitw) / n
+  # Win pct of every team in `teams` against the opponent set `opps`
+  # (mini round-robin when opps == teams itself; common-opponent record
+  # when opps is some other set).
+  record_pct <- function(opps) {
+    vapply(teams, function(t) {
+      hitw <- w_vec == t & l_vec %in% opps
+      hitl <- l_vec == t & w_vec %in% opps
+      n2 <- sum(hitw) + sum(hitl)
+      if (n2 == 0) return(NA_real_)
+      sum(hitw) / n2
+    }, numeric(1))
   }
-  p1 <- rec(t1); p2 <- rec(t2)
-  if (is.na(p1) || is.na(p2)) return(NA_character_)
-  if (p1 > p2) t1 else if (p2 > p1) t2 else NA_character_
-}
 
-# Win pct of `team` specifically against `opp` (not the combined-common-
-# opponents record common_opp_winner_v uses) — the building block for
-# "results against the highest-ranked common opponent" style rules.
-record_vs <- function(team, opp, w_vec, l_vec) {
-  hitw <- w_vec == team & l_vec == opp
-  hitl <- l_vec == team & w_vec == opp
-  n <- sum(hitw) + sum(hitl)
-  if (n == 0) return(NA_real_)
-  sum(hitw) / n
-}
-
-# "Next common opponent" tiebreak: several conferences (Big 12, Pac-12)
-# don't lump all common opponents' results together — they check the
-# single highest-ranked common opponent first, and only move to the
-# next-highest if that one alone doesn't settle it. This project has no
-# independent power ranking to order "highest-ranked" by other than its
-# own Playoff Rating, so pr0 is used as that ordering proxy here (a
-# genuine approximation, unlike the head-to-head/common-opponent steps
-# which are exact).
-next_common_opp_winner_v <- function(t1, t2, w_vec, l_vec) {
-  opp1 <- unique(c(l_vec[w_vec == t1], w_vec[l_vec == t1]))
-  opp2 <- unique(c(l_vec[w_vec == t2], w_vec[l_vec == t2]))
-  common <- setdiff(intersect(opp1, opp2), c(t1, t2))
-  if (!length(common)) return(NA_character_)
-  common <- common[order(-pr0[common])]
-  for (opp in common) {
-    r1 <- record_vs(t1, opp, w_vec, l_vec)
-    r2 <- record_vs(t2, opp, w_vec, l_vec)
-    if (is.na(r1) || is.na(r2)) next
-    if (r1 > r2) return(t1)
-    if (r2 > r1) return(t2)
+  # Given a win-pct vector over `teams`, split into a clear-best-group vs
+  # everyone else and recurse on BOTH sides — this is the "restart the
+  # cascade among just those still tied" behavior real bylaws describe.
+  # Returns NULL (no real split: step gave no info, or left everyone
+  # tied together) so the caller moves on to the next step.
+  split_on <- function(pct) {
+    if (all(is.na(pct))) return(NULL)
+    best <- max(pct, na.rm = TRUE)
+    winners <- teams[!is.na(pct) & pct == best]
+    if (length(winners) >= n) return(NULL)
+    losers <- setdiff(teams, winners)
+    c(resolve_tied_group(winners, w_vec, l_vec, conf),
+      resolve_tied_group(losers,  w_vec, l_vec, conf))
   }
-  NA_character_
-}
 
-# Combined win pct of each team's OWN opponents (a schedule-strength
-# comparison) — available as a tiebreak step for conferences whose real
-# procedure includes one; not currently wired to any conference below,
-# kept available for future per-conference tuning.
-sched_strength_winner_v <- function(t1, t2, w_vec, l_vec) {
-  opp_win_pct <- function(team) {
-    opps <- setdiff(unique(c(l_vec[w_vec == team], w_vec[l_vec == team])), team)
-    if (!length(opps)) return(NA_real_)
-    ow <- sum(w_vec %in% opps); ol <- sum(l_vec %in% opps)
-    if ((ow + ol) == 0) return(NA_real_)
-    ow / (ow + ol)
+  common_cache <- NULL
+  get_common <- function() {
+    if (is.null(common_cache)) {
+      opp_sets <- lapply(teams, function(t)
+        setdiff(unique(c(l_vec[w_vec == t], w_vec[l_vec == t])), teams))
+      common_cache <<- Reduce(intersect, opp_sets)
+    }
+    common_cache
   }
-  s1 <- opp_win_pct(t1); s2 <- opp_win_pct(t2)
-  if (is.na(s1) || is.na(s2)) return(NA_character_)
-  if (s1 > s2) t1 else if (s2 > s1) t2 else NA_character_
-}
 
-TIEBREAK_FN <- list(
-  h2h              = h2h_winner_v,
-  common_opp       = common_opp_winner_v,
-  next_common_opp  = next_common_opp_winner_v,
-  sched_strength   = sched_strength_winner_v
-)
+  for (step in steps) {
+    if (step == "h2h") {
+      res <- split_on(record_pct(teams))
+      if (!is.null(res)) return(res)
+    } else if (step == "common_opp") {
+      co <- get_common()
+      if (length(co)) {
+        res <- split_on(record_pct(co))
+        if (!is.null(res)) return(res)
+      }
+    } else if (step == "next_common_opp") {
+      co <- get_common()
+      if (length(co)) {
+        # Ordered by the common opponent's OWN conference win% — "place
+        # in the standings," which is what real bylaws compare by — not
+        # by this project's Playoff Rating (that was the old code's
+        # mistake; see the BUG FIX note above).
+        opp_win_pct <- vapply(co, function(o) {
+          ow <- sum(w_vec == o); ol <- sum(l_vec == o)
+          if ((ow + ol) == 0) NA_real_ else ow / (ow + ol)
+        }, numeric(1))
+        ordered_common <- co[order(-opp_win_pct, -pr0[co])]
+        for (opp in ordered_common) {
+          res <- split_on(record_pct(opp))
+          if (!is.null(res)) return(res)
+        }
+      }
+    }
+  }
+
+  # Every conference-internal step exhausted without a full separation —
+  # fall back to raw Playoff Rating ordering (this project's stand-in for
+  # whatever real, non-reproducible step — committee rankings, a
+  # proprietary rating service, literal randomness — comes next in real
+  # life; see the section header above).
+  teams[order(-pr0[teams])]
+}
 
 # Per-conference 2-team tiebreak step order, reflecting each conference's
 # own real, officially-published procedure — deliberately NOT the same
@@ -449,7 +475,14 @@ TIEBREAK_FN <- list(
 # are intentional, not omissions).
 TIEBREAK_STEPS <- list(
   "SEC"            = c("h2h", "common_opp"),
-  "Big Ten"        = c("h2h", "common_opp"),
+  # BUG FIX: this conference's real bylaws go on to compare results
+  # against the next common opponent (ordered by that opponent's own
+  # place in the conference standings) once head-to-head and common-
+  # opponent record don't fully separate a tie — that step was simply
+  # missing here before, which let 3+-way ties fall straight to Playoff
+  # Rating instead. See the BUG FIX note on resolve_tied_group() above
+  # for the real-data case (Big Ten CCG, Iowa/UCLA/Indiana) this fixed.
+  "Big Ten"        = c("h2h", "common_opp", "next_common_opp"),
   "Big 12"         = c("h2h", "next_common_opp", "common_opp"),
   "ACC"            = c("h2h"),
   "Pac-12"         = c("h2h", "next_common_opp", "common_opp"),
@@ -469,9 +502,9 @@ TIEBREAK_NOTES <- list(
   "SEC" = paste0("Head-to-head result, then record vs common conference opponents. The SEC's real next ",
                  "step is the CFP Selection Committee's rankings, which this site can't reproduce — ",
                  "Playoff Rating is this site's approximation for that step."),
-  "Big Ten" = paste0("Head-to-head result, then record vs common conference opponents. Playoff Rating is ",
-                 "this site's approximation for any step beyond that (the Big Ten's real procedure goes on ",
-                 "to compare results against the rest of the standings in order)."),
+  "Big Ten" = paste0("Head-to-head result, then record vs common conference opponents, then results against ",
+                 "the next common opponent (ordered by that opponent's own place in the conference standings). ",
+                 "Playoff Rating is this site's approximation for any step beyond that."),
   "Big 12" = paste0("Head-to-head result, then results against the highest-ranked common opponent, then ",
                  "combined record vs all common opponents. Playoff Rating is this site's approximation for ",
                  "any step beyond that."),
@@ -498,62 +531,13 @@ TIEBREAK_NOTES <- list(
                  "no access to. Playoff Rating is this site's approximation for that step.")
 )
 
-# Resolves a single 2-team tie by walking this conference's real step
-# order; falls back to NA (caller uses Playoff Rating) once the steps
-# run out without a decision.
-two_team_tiebreak <- function(t1, t2, w_vec, l_vec, conf) {
-  steps <- TIEBREAK_STEPS[[conf]]
-  if (is.null(steps)) steps <- "h2h"
-  for (step in steps) {
-    fn <- TIEBREAK_FN[[step]]
-    w <- fn(t1, t2, w_vec, l_vec)
-    if (!is.na(w)) return(w)
-  }
-  NA_character_
-}
-
-# Resolves a 3+-team tie: mini round-robin among just the tied teams
-# first (every real conference's bylaws start here), then the normal
-# per-conference 2-team cascade for any sub-ties the round-robin
-# doesn't fully separate, then Playoff Rating for whatever's left.
-rank_tied_block <- function(block, w_vec, l_vec, conf) {
-  n <- length(block)
-  hit <- (w_vec %in% block) & (l_vec %in% block)
-  mw <- w_vec[hit]; ml <- l_vec[hit]
-  cw <- setNames(integer(n), block); cl <- setNames(integer(n), block)
-  if (length(mw)) {
-    tw <- table(mw); tl <- table(ml)
-    hw <- intersect(names(tw), block); hl <- intersect(names(tl), block)
-    cw[hw] <- as.integer(tw[hw]); cl[hl] <- as.integer(tl[hl])
-  }
-  pct <- ifelse((cw + cl) > 0, cw / (cw + cl), NA_real_)
-  ord <- order(ifelse(is.na(pct), -1, pct), decreasing = TRUE)
-  st <- block[ord]; sp <- pct[ord]
-  out <- character(0); i <- 1
-  while (i <= n) {
-    j <- i
-    while (j < n && !is.na(sp[i]) && !is.na(sp[j + 1]) && abs(sp[j + 1] - sp[i]) < 1e-9) j <- j + 1
-    sub <- st[i:j]
-    if (length(sub) == 1) {
-      out <- c(out, sub)
-    } else if (length(sub) == 2) {
-      w <- two_team_tiebreak(sub[1], sub[2], w_vec, l_vec, conf)
-      if (is.na(w)) w <- sub[which.max(pr0[sub])]
-      out <- c(out, w, setdiff(sub, w))
-    } else {
-      out <- c(out, sub[order(-pr0[sub])])
-    }
-    i <- j + 1
-  }
-  out
-}
-
-# Ranks `teams` best-to-worst by conference record, resolving ties per
-# this conference's own cascade above. `w_vec`/`l_vec` = ALL conference
-# games this trial (winner/loser character vectors) relevant to this
-# ranking (the whole conference, or — for a Sun Belt division — just
-# that division's games) so common-opponent / cross-division results
-# still count where the real rules say they should.
+# Ranks `teams` best-to-worst by conference record, resolving ties of
+# ANY size (2, 3, or more) via resolve_tied_group()'s recursive cascade
+# above. `w_vec`/`l_vec` = ALL conference games this trial (winner/loser
+# character vectors) relevant to this ranking (the whole conference, or
+# — for a Sun Belt division — just that division's games) so common-
+# opponent / cross-division results still count where the real rules
+# say they should.
 rank_conf_teams <- function(teams, w_vec, l_vec, conf) {
   n <- length(teams)
   if (n == 0) return(character(0))
@@ -575,12 +559,8 @@ rank_conf_teams <- function(teams, w_vec, l_vec, conf) {
     block <- st[i:j]
     if (length(block) == 1) {
       out <- c(out, block)
-    } else if (length(block) == 2) {
-      w <- two_team_tiebreak(block[1], block[2], w_vec, l_vec, conf)
-      if (is.na(w)) w <- block[which.max(pr0[block])]
-      out <- c(out, w, setdiff(block, w))
     } else {
-      out <- c(out, rank_tied_block(block, w_vec, l_vec, conf))
+      out <- c(out, resolve_tied_group(block, w_vec, l_vec, conf))
     }
     i <- j + 1
   }
