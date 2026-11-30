@@ -55,17 +55,17 @@
       "note": "Wildcard"
     },
     {
-      "team": "CLE",
+      "team": "NE",
       "conference": "AFC",
-      "division": "AFC North",
+      "division": "AFC East",
       "seed": 7,
       "status": "wildcard",
       "note": "Wildcard"
     },
     {
-      "team": "NE",
+      "team": "CLE",
       "conference": "AFC",
-      "division": "AFC East",
+      "division": "AFC North",
       "seed": null,
       "status": "outside",
       "note": null
@@ -373,8 +373,8 @@
         "team": "CLE",
         "rank": 3,
         "wins": 6,
-        "losses": 4,
-        "win_pct": 0.6
+        "losses": 5,
+        "win_pct": 0.545
       },
       {
         "team": "BAL",
@@ -402,9 +402,9 @@
       {
         "team": "LV",
         "rank": 3,
-        "wins": 4,
+        "wins": 5,
         "losses": 7,
-        "win_pct": 0.364
+        "win_pct": 0.417
       },
       {
         "team": "LAC",
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-11-30 02:59 UTC"
+  "current_field_updated": "2026-11-30 13:27 UTC"
 }
