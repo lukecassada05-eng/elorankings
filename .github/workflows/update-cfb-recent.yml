@@ -1,0 +1,80 @@
+name: Update CFB (Recent Seasons)
+
+# Runs ALONGSIDE the twice-daily full-history CFB job in updates2-all.yml
+# (which covers every season, 2001-current, and stays the source of truth
+# for historical data) — this job only ever touches the two seasons that
+# can actually change day to day: the current season and the one before
+# it (CFB_RECENT_ONLY=1, see R/update_cfb.R). That's the whole reason it
+# can run every 2 hours instead of twice a day: it skips re-scanning 24+
+# already-settled seasons' full day-by-day ESPN schedule every run.
+#
+# Git strategy deliberately differs from the other sport jobs in
+# updates2-all.yml (branch -> force-push -> external merge job): those
+# exist in a batch of parallel jobs that all need merging together
+# afterward. This workflow has no siblings to merge with, so it commits
+# straight to main with a pull --rebase retry loop (same pattern as the
+# "backfill" job there, and the same pattern used by update-cbb-recent.yml)
+# — that also naturally resolves it rebasing on top of whatever the
+# twice-daily workflow already pushed if the two ever overlap.
+
+on:
+  schedule:
+    # Every 2 hours, offset a few minutes past the hour — different offset
+    # from update-cbb-recent.yml's :17 so the two recent-only jobs don't
+    # pile up against each other either.
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  R_VERSION: '4.4.2'
+
+jobs:
+  cfb-recent:
+    name: "CFB (current + previous season only)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System deps
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libcurl4-openssl-dev libssl-dev libxml2-dev
+
+      - uses: r-lib/actions/setup-r@v2
+        with: { r-version: '${{ env.R_VERSION }}' }
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.R_LIBS_USER }}
+          # Same cache key as the full-history CFB job in updates2-all.yml
+          # on purpose — both jobs install the exact same R packages, so
+          # they can share one cache instead of each keeping their own.
+          key: r-cfb-${{ runner.os }}-${{ env.R_VERSION }}-v4
+          restore-keys: r-cfb-${{ runner.os }}-
+
+      - name: Install R packages
+        run: |
+          Rscript -e "
+            install.packages(c('dplyr','readr','httr','jsonlite'),
+              repos='https://cloud.r-project.org', quiet=TRUE)
+            message('packages OK')
+          "
+
+      - name: Run update (current + previous season only)
+        env:
+          CFB_RECENT_ONLY: '1'
+        run: Rscript R/update_cfb.R
+
+      - name: Commit directly to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/CFB/data/
+          git diff --staged --quiet && echo "No CFB changes" && exit 0
+          git commit -m "data(cfb-recent): $(date -u '+%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin main && break
+            echo "Push attempt $i failed, retrying..."
+            sleep $((i * 3))
+          done
