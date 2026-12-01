@@ -47,18 +47,35 @@ jobs:
         with:
           path: ${{ env.R_LIBS_USER }}
           # Same cache key as the full-history CBB job in updates2-all.yml
-          # on purpose — both jobs install the exact same R packages, so
-          # they can share one cache instead of each keeping their own.
+          # on purpose — sharing one cache is harmless even though the two
+          # jobs' install lists now differ (see BUG FIX below): a cache
+          # that also has hoopR/dplyr/lubridate in it still satisfies this
+          # job's narrower readr/httr/jsonlite need just fine.
           key: r-cbb-${{ runner.os }}-${{ env.R_VERSION }}-v4
           restore-keys: r-cbb-${{ runner.os }}-
 
       - name: Install R packages
+        # BUG FIX: this used to install hoopR (plus dplyr/lubridate) from
+        # sportsdataverse's r-universe mirror, mirroring the full-history
+        # CBB job's install list — but R/update_cbb.R hasn't actually
+        # needed hoopR at runtime since the ESPN-direct rewrite (see that
+        # file's own "DATA SOURCE SWITCH" comment): its one hoopR call,
+        # inside write_cbb_tournament_json(), is dead code that's never
+        # invoked (that function is defined but has no call site in the
+        # script — CBB's tournament_<yr>.json is written by
+        # R/backfill_playoff_data.R instead, not by update_cbb.R). hoopR's
+        # r-universe build started failing to install here
+        # ("installation of package 'hoopR' had non-zero exit status"),
+        # which then hit requireNamespace('hoopR')'s stopifnot() and
+        # halted the whole run — for a package the script was never
+        # actually going to call. Installing only what update_cbb.R's own
+        # library() calls need (readr, httr, jsonlite — all plain CRAN,
+        # no r-universe mirror needed) removes this whole failure mode
+        # rather than chasing why hoopR's build broke.
         run: |
           Rscript -e "
-            install.packages(c('hoopR','dplyr','readr','lubridate'),
-              repos=c(sportsdataverse='https://sportsdataverse.r-universe.dev', CRAN='https://cloud.r-project.org'),
-              quiet=TRUE)
-            stopifnot(requireNamespace('hoopR',quietly=TRUE))
+            install.packages(c('readr','httr','jsonlite'),
+              repos='https://cloud.r-project.org', quiet=TRUE)
             message('packages OK')
           "
 
