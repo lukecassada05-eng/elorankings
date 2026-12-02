@@ -15,7 +15,7 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Philadelphia 76ers",
+      "team": "Boston Celtics",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": 2,
@@ -23,7 +23,7 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Boston Celtics",
+      "team": "Philadelphia 76ers",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": 3,
@@ -135,7 +135,7 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "San Antonio Spurs",
+      "team": "Memphis Grizzlies",
       "conference": "Western",
       "division": "Southwest",
       "seed": 2,
@@ -143,18 +143,10 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Los Angeles Lakers",
-      "conference": "Western",
-      "division": "Pacific",
-      "seed": 3,
-      "status": "clinched_top6",
-      "note": "Top 6 — direct playoff seed"
-    },
-    {
-      "team": "Memphis Grizzlies",
+      "team": "San Antonio Spurs",
       "conference": "Western",
       "division": "Southwest",
-      "seed": 4,
+      "seed": 3,
       "status": "clinched_top6",
       "note": "Top 6 — direct playoff seed"
     },
@@ -162,6 +154,14 @@
       "team": "Portland Trail Blazers",
       "conference": "Western",
       "division": "Northwest",
+      "seed": 4,
+      "status": "clinched_top6",
+      "note": "Top 6 — direct playoff seed"
+    },
+    {
+      "team": "Los Angeles Lakers",
+      "conference": "Western",
+      "division": "Pacific",
       "seed": 5,
       "status": "clinched_top6",
       "note": "Top 6 — direct playoff seed"
@@ -252,37 +252,37 @@
       {
         "team": "Houston Rockets",
         "rank": 1,
-        "wins": 17,
+        "wins": 18,
         "losses": 6,
-        "win_pct": 0.739
-      },
-      {
-        "team": "San Antonio Spurs",
-        "rank": 2,
-        "wins": 19,
-        "losses": 7,
-        "win_pct": 0.731
+        "win_pct": 0.75
       },
       {
         "team": "Memphis Grizzlies",
-        "rank": 3,
+        "rank": 2,
         "wins": 18,
         "losses": 7,
         "win_pct": 0.72
       },
       {
+        "team": "San Antonio Spurs",
+        "rank": 3,
+        "wins": 19,
+        "losses": 8,
+        "win_pct": 0.704
+      },
+      {
         "team": "Dallas Mavericks",
         "rank": 4,
         "wins": 13,
-        "losses": 10,
-        "win_pct": 0.565
+        "losses": 11,
+        "win_pct": 0.542
       },
       {
         "team": "New Orleans Pelicans",
         "rank": 5,
-        "wins": 9,
+        "wins": 10,
         "losses": 16,
-        "win_pct": 0.36
+        "win_pct": 0.385
       }
     ],
     "Northwest": [
@@ -304,15 +304,15 @@
         "team": "Denver Nuggets",
         "rank": 3,
         "wins": 14,
-        "losses": 9,
-        "win_pct": 0.609
+        "losses": 10,
+        "win_pct": 0.583
       },
       {
         "team": "Oklahoma City Thunder",
         "rank": 4,
-        "wins": 11,
+        "wins": 12,
         "losses": 14,
-        "win_pct": 0.44
+        "win_pct": 0.462
       },
       {
         "team": "Utah Jazz",
@@ -322,13 +322,50 @@
         "win_pct": 0.28
       }
     ],
+    "Atlantic": [
+      {
+        "team": "Boston Celtics",
+        "rank": 1,
+        "wins": 17,
+        "losses": 8,
+        "win_pct": 0.68
+      },
+      {
+        "team": "Philadelphia 76ers",
+        "rank": 2,
+        "wins": 17,
+        "losses": 8,
+        "win_pct": 0.68
+      },
+      {
+        "team": "New York Knicks",
+        "rank": 3,
+        "wins": 13,
+        "losses": 12,
+        "win_pct": 0.52
+      },
+      {
+        "team": "Toronto Raptors",
+        "rank": 4,
+        "wins": 10,
+        "losses": 14,
+        "win_pct": 0.417
+      },
+      {
+        "team": "Brooklyn Nets",
+        "rank": 5,
+        "wins": 8,
+        "losses": 16,
+        "win_pct": 0.333
+      }
+    ],
     "Pacific": [
       {
         "team": "Los Angeles Lakers",
         "rank": 1,
         "wins": 18,
-        "losses": 7,
-        "win_pct": 0.72
+        "losses": 8,
+        "win_pct": 0.692
       },
       {
         "team": "Golden State Warriors",
@@ -355,8 +392,8 @@
         "team": "Sacramento Kings",
         "rank": 5,
         "wins": 2,
-        "losses": 22,
-        "win_pct": 0.083
+        "losses": 23,
+        "win_pct": 0.08
       }
     ],
     "Southeast": [
@@ -385,61 +422,24 @@
         "team": "Washington Wizards",
         "rank": 4,
         "wins": 9,
-        "losses": 15,
-        "win_pct": 0.375
+        "losses": 16,
+        "win_pct": 0.36
       },
       {
         "team": "Charlotte Hornets",
         "rank": 5,
-        "wins": 5,
+        "wins": 6,
         "losses": 17,
-        "win_pct": 0.227
-      }
-    ],
-    "Atlantic": [
-      {
-        "team": "Philadelphia 76ers",
-        "rank": 1,
-        "wins": 17,
-        "losses": 8,
-        "win_pct": 0.68
-      },
-      {
-        "team": "Boston Celtics",
-        "rank": 2,
-        "wins": 16,
-        "losses": 8,
-        "win_pct": 0.667
-      },
-      {
-        "team": "New York Knicks",
-        "rank": 3,
-        "wins": 13,
-        "losses": 12,
-        "win_pct": 0.52
-      },
-      {
-        "team": "Toronto Raptors",
-        "rank": 4,
-        "wins": 10,
-        "losses": 14,
-        "win_pct": 0.417
-      },
-      {
-        "team": "Brooklyn Nets",
-        "rank": 5,
-        "wins": 8,
-        "losses": 15,
-        "win_pct": 0.348
+        "win_pct": 0.261
       }
     ],
     "Central": [
       {
         "team": "Detroit Pistons",
         "rank": 1,
-        "wins": 15,
+        "wins": 16,
         "losses": 8,
-        "win_pct": 0.652
+        "win_pct": 0.667
       },
       {
         "team": "Cleveland Cavaliers",
@@ -465,11 +465,11 @@
       {
         "team": "Milwaukee Bucks",
         "rank": 5,
-        "wins": 5,
+        "wins": 6,
         "losses": 21,
-        "win_pct": 0.192
+        "win_pct": 0.222
       }
     ]
   },
-  "current_field_updated": "2026-12-01 05:55 UTC"
+  "current_field_updated": "2026-12-02 01:23 UTC"
 }

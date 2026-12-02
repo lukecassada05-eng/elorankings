@@ -448,16 +448,16 @@
       {
         "team": "CAR",
         "rank": 1,
-        "wins": 5,
+        "wins": 6,
         "losses": 5,
-        "win_pct": 0.5
+        "win_pct": 0.545
       },
       {
         "team": "TB",
         "rank": 2,
         "wins": 3,
-        "losses": 7,
-        "win_pct": 0.3
+        "losses": 8,
+        "win_pct": 0.273
       },
       {
         "team": "ATL",
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-01 05:55 UTC"
+  "current_field_updated": "2026-12-02 01:23 UTC"
 }
