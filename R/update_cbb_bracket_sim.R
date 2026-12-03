@@ -3,13 +3,25 @@
 #
 # Runs AFTER update_cbb.R in the same job (needs this season's
 # CBB_Elo_<yr>.csv). Only ever touches the CURRENT (active, in-progress)
-# season, and only during the window where "projecting the field" is a
-# meaningful question at all: after enough of the regular season/
-# conference play has happened to have real signal, and before Selection
-# Sunday actually happens (at which point the real bracket exists and
-# there's nothing left to project). Outside that window this is a clean
-# no-op that leaves the last published JSON in place — same pattern as
-# R/update_cfb_playoff.R uses for its CCG_WEEK_START cutoff.
+# season, and only while "projecting the field" is a meaningful question
+# at all — checked against the ACTUAL DATA each run, not a fixed calendar
+# window (see "ACTIVE-SEASON CHECK" below): the season needs to have
+# started in earnest (real games on the board, not just a handful), and
+# the real field can't already be decided (most conference tournaments
+# already producing a confirmed champion means Selection Sunday is
+# imminent or past, so there's nothing left to hypothetically project).
+# Outside that window this is a clean no-op that leaves the last
+# published JSON in place.
+#
+# ACTIVE-SEASON CHECK — data-driven, not calendar-based: an earlier
+# version of this gate used fixed dates (roughly Dec 1 - Mar 10), the
+# same style as R/update_cfb_playoff.R's CCG_WEEK_START cutoff. That's
+# fine for CFB, where the regular season reliably runs Aug-Nov every
+# year — but hand-picked dates can simply be wrong for a given CBB season
+# (games starting later than usual, a Selection Sunday that lands outside
+# the assumed window) and stay wrong silently until someone notices. This
+# checks the season's own data instead, every run: see the "STARTED" and
+# "UNFINISHED" checks further down, right after this season's CSV loads.
 #
 # What it does, mirroring update_cfb_playoff.R's architecture one-for-one
 # where the two sports' selection processes actually match, and departing
@@ -128,36 +140,9 @@ CBB_NAME_ALIASES <- c(
   "St Thomas"      = "St Thomas (MN)"
 )
 
-# ── Active window ────────────────────────────────────────────────────
-# Mirrors the spirit of update_cfb_playoff.R's CCG_WEEK_START cutoff, with
-# a start-of-window gate too (CFB's sim only ever runs Aug-Nov, which is
-# naturally "after the season has data" — CBB's equivalent needs an
-# explicit early gate since this script could otherwise be invoked from
-# the very first week of November with almost no games played yet, where
-# "remaining schedule" is nearly the entire season and simulating it is
-# both slow and nearly meaningless).
-#
-# SIM_START: conference play is reasonably underway and most teams have a
-# real non-conference resume built up. SIM_END: a few days before the
-# real Selection Sunday (second Sunday of March) — past this point the
-# real committee's selection process is happening for real, so a
-# hypothetical field projection is moot, same reasoning as CFB stopping
-# at conference championship week.
-SIM_START <- as.Date(paste0(CURRENT_SEASON - 1L, "-12-01"))
-SIM_END   <- as.Date(paste0(CURRENT_SEASON,       "-03-10"))
-REG_SEASON_END <- as.Date(paste0(CURRENT_SEASON, "-02-24"))  # day before conf tourney week
-
-if (today < SIM_START) {
-  message("CBB Bracket Sim — season ", CURRENT_SEASON, " hasn't reached conference play yet (before ",
-          SIM_START, "). Skipping this run.")
-  quit(save = "no", status = 0)
-}
-if (today > SIM_END) {
-  message("CBB Bracket Sim — season ", CURRENT_SEASON, " is past the projection window (after ",
-          SIM_END, ", close to Selection Sunday). Leaving the last published CBB_BracketSim_",
-          CURRENT_SEASON, ".json in place.")
-  quit(save = "no", status = 0)
-}
+REG_SEASON_END <- as.Date(paste0(CURRENT_SEASON, "-02-24"))  # day before conf tourney week —
+                                                              # bounds the ESPN remaining-schedule
+                                                              # fetch below; not a season-active gate.
 
 message("CBB Bracket Sim — season ", CURRENT_SEASON)
 
@@ -182,6 +167,8 @@ conf0   <- setNames(teams_df$conference, teams_df$team)
 resume0 <- setNames(teams_df$resume_score, teams_df$team); resume0[is.na(resume0)] <- 0
 wins0   <- if ("wins" %in% names(teams_df))   setNames(teams_df$wins,   teams_df$team) else setNames(rep(NA_integer_, NT), all_teams)
 losses0 <- if ("losses" %in% names(teams_df)) setNames(teams_df$losses, teams_df$team) else setNames(rep(NA_integer_, NT), all_teams)
+games_played0 <- if ("games_played" %in% names(teams_df)) setNames(teams_df$games_played, teams_df$team) else setNames(rep(NA_integer_, NT), all_teams)
+conf_champ0   <- if ("conf_champ"   %in% names(teams_df)) setNames(teams_df$conf_champ,   teams_df$team) else setNames(rep(NA, NT), all_teams)
 
 # Reconstruct each team's pre-simulation resume "net" (the sign-preserving
 # 4th-root in update_cbb.R's resume_score is a monotonic, invertible
@@ -206,6 +193,57 @@ conf_names_all      <- names(conf_teams)
 conf_names_auto_bid  <- conf_names_all[lengths(conf_teams) >= 2]  # mirrors sport-page.js's `teams.length < 2` skip
 message("  ", length(conf_names_auto_bid), " conferences eligible for an auto bid, ",
         length(eligible_teams), " teams total in the at-large/auto-bid universe.")
+
+# ── Active-season check — data-driven, not calendar-based ────────────
+# Whether this script's hypothetical "project the field" question is
+# meaningful right now depends on the ACTUAL state of the season, not a
+# fixed calendar window — a window built from hand-picked dates can be
+# wrong in either direction (a season that starts its real games later
+# than usual, a Selection Sunday that isn't on the date assumed), and
+# silently stays wrong until someone notices. Checking the data this run
+# already loaded instead means it's automatically right every season.
+#
+# STARTED: is there enough real signal yet to make a resume-based field
+# projection meaningful at all? Early in the season (or if this file
+# were ever read before the first games post), most teams have played
+# only a handful of games (or none), and both Resume Score and the
+# remaining-schedule simulation are mostly noise at that point. Using
+# the median across ALL tracked teams (not just `eligible_teams`) keeps
+# this robust to a few programs' openers being delayed.
+MIN_GAMES_PLAYED <- 3
+games_played_med <- median(games_played0, na.rm = TRUE)
+if (is.na(games_played_med) || games_played_med < MIN_GAMES_PLAYED) {
+  message("  Season ", CURRENT_SEASON, " hasn't started in earnest yet (median games played = ",
+          round(games_played_med, 1), ", need >= ", MIN_GAMES_PLAYED, "). Skipping this run.")
+  quit(save = "no", status = 0)
+}
+
+# UNFINISHED: has the real field basically already been decided? Each
+# conference's `conf_champ` column (see R/update_cbb.R's own
+# fetch_conf_champs()) only turns TRUE once ESPN confirms that
+# conference's real tournament final has been played — so once most
+# auto-bid conferences already have a confirmed champion, conference
+# tournament week is essentially over, Selection Sunday is imminent or
+# already past, and this script's hypothetical projection has nothing
+# left to add. Using a high-but-not-literal-100% threshold (rather than
+# requiring every single conference) tolerates one straggler conference
+# whose own tournament runs a day later, or a transient ESPN-fetch miss
+# for a single league, without either stopping prematurely in a close
+# season or (the safer failure mode if this ever misfires) running a
+# little past the real Selection Sunday for a few extra updates.
+DECIDED_THRESHOLD <- 0.8
+conf_decided <- vapply(conf_names_auto_bid, function(cf) {
+  isTRUE(any(conf_champ0[conf_teams[[cf]]] %in% TRUE))
+}, logical(1))
+frac_decided <- if (length(conf_decided)) mean(conf_decided) else 0
+if (frac_decided >= DECIDED_THRESHOLD) {
+  message("  Season ", CURRENT_SEASON, "'s field looks essentially decided already (",
+          round(frac_decided * 100), "% of auto-bid conferences have a confirmed champion). ",
+          "Leaving the last published CBB_BracketSim_", CURRENT_SEASON, ".json in place.")
+  quit(save = "no", status = 0)
+}
+message("  Season is active: median games played = ", round(games_played_med, 1),
+        ", ", round(frac_decided * 100), "% of conferences decided so far.")
 
 # ── Bracket-relevant candidates — see SCOPE note at top of file ───────
 BRACKET_RELEVANT_N <- 150L
@@ -527,13 +565,28 @@ MIN_COND_TRIALS <- max(30, round(N_TRIALS * 0.02))
 
 team_rooting_games <- function(team) {
   if (n_rem_games == 0) return(list())
-  eligible <- which(remaining$home != team & remaining$away != team &
+  # unname() right away: `!is.na(conf_of_team[remaining$home])` looks up a
+  # NAMED vector (conf_of_team) by `remaining$home`, so R attaches those
+  # team names onto that whole logical expression — which which() then
+  # carries onto `eligible`'s own names, and (crucially) names can repeat
+  # here, since the same team is `remaining$home` in many different games.
+  # Left alone, those names ride all the way through to the lapply() below
+  # and jsonlite's toJSON() sees a NAMED list and writes it as a JSON
+  # OBJECT instead of an array — which is exactly what shipped at first
+  # here (confirmed against the live CBB_BracketSim_<yr>.json: team names
+  # as object keys, duplicates even getting R's ".1"-style disambiguation
+  # suffix) and silently broke the frontend's rooting_games.map() call.
+  # R/update_cfb_playoff.R's own team_rooting_games() never hits this: it
+  # builds its candidate list with a plain for-loop + explicit `[[length+1]]`
+  # append, which drops names as a side effect — ported here as a direct
+  # lapply() over the (named) vector instead, which doesn't.
+  eligible <- unname(which(remaining$home != team & remaining$away != team &
                      !is.na(conf_of_team[remaining$home]) & !is.na(conf_of_team[remaining$away]) &
-                     cnt_home >= MIN_COND_TRIALS & cnt_away >= MIN_COND_TRIALS)
+                     cnt_home >= MIN_COND_TRIALS & cnt_away >= MIN_COND_TRIALS))
   if (!length(eligible)) return(list())
   swing <- abs(prob_if_home_wins[eligible, team] - prob_if_away_wins[eligible, team])
-  keep <- eligible[order(swing, decreasing = TRUE)][seq_len(min(5L, length(eligible)))]
-  lapply(keep, function(i) {
+  keep <- unname(eligible[order(swing, decreasing = TRUE)][seq_len(min(5L, length(eligible)))])
+  unname(lapply(keep, function(i) {
     pa <- unname(prob_if_home_wins[i, team]); pb <- unname(prob_if_away_wins[i, team])
     home_helps <- pa >= pb
     list(team_to_win = if (home_helps) remaining$home[i] else remaining$away[i],
@@ -541,7 +594,7 @@ team_rooting_games <- function(team) {
          date = remaining$date[i],
          field_pct_if_happens = round(if (home_helps) pa else pb, 4),
          field_pct_if_not     = round(if (home_helps) pb else pa, 4))
-  })
+  }))
 }
 
 team_remaining_games <- function(team) {
