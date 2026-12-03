@@ -8,6 +8,15 @@ name: Update CBB (Recent Seasons)
 # can run every 2 hours instead of twice a day: it skips re-scanning 20+
 # already-settled seasons' full day-by-day ESPN schedule every run.
 #
+# ALSO runs R/update_cbb_bracket_sim.R (Bracketology seed-range/rooting-
+# interest Monte Carlo) right after update_cbb.R, in this same job, the
+# same way update-cfb-recent.yml runs update_cfb_playoff.R after
+# update_cfb.R. update_cbb_bracket_sim.R is its own no-op outside its
+# active window (roughly early December through the week before
+# Selection Sunday — see that file's own SIM_START/SIM_END comment), so
+# it's safe to just always call it here rather than trying to gate this
+# step itself to a narrower schedule.
+#
 # Git strategy deliberately differs from the other sport jobs in
 # updates2-all.yml (branch -> force-push -> external merge job): those
 # exist in a batch of parallel jobs that all need merging together
@@ -83,6 +92,9 @@ jobs:
         env:
           CBB_RECENT_ONLY: '1'
         run: Rscript R/update_cbb.R
+
+      - name: Run Bracket Sim (seed range / rooting interest)
+        run: Rscript R/update_cbb_bracket_sim.R
 
       - name: Commit directly to main
         run: |
