@@ -2841,7 +2841,199 @@ window.initSportPage = function(CFG) {
           ? 'CHAMP\u00a0=\u00a0confirmed conf tournament winner\u2002\u00b7\u2002AUTO\u2605\u00a0=\u00a0projected conf-tourney winner (by Elo)\u2002\u00b7\u2002' +
             'RS\u00a0=\u00a0Resume Score \u2014 at-large selection and seeding are ranked by Resume Score, not Elo, matching how the real selection committee weighs r\u00e9sum\u00e9 over a predictive rating (falls back to Elo for seasons before this metric existed). Both Elo and RS shown here are the PRE-Tournament snapshot (through conference tournaments, before the NCAA Tournament itself) for a completed season \u2014 the Rankings/Resume tabs show the final, whole-season numbers instead.'
           : 'CHAMP\u00a0=\u00a0confirmed conf tournament winner\u2002\u00b7\u2002AUTO\u2605\u00a0=\u00a0projected (highest Elo)\u2002\u00b7\u2002At-large by Elo') +
+        '</div>' +
+        '<div id="bracketSimSection"></div>';
+
+      // Seed Range & What-Ifs (CBB only) \u2014 a server-side Monte Carlo
+      // projection (R/update_cbb_bracket_sim.R), loaded separately and
+      // appended below the deterministic bracket above rather than
+      // blocking it: that bracket is already correct and complete without
+      // this, so a missing/failed fetch (historical season, season too
+      // early in the year for the sim to have run yet, or simply a season
+      // this feature predates) just leaves the placeholder div empty
+      // instead of being treated as an error \u2014 same "degrade gracefully"
+      // precedent as CFB's Resume tab trying Playoff Chance first.
+      if (isCBB) renderBracketSim(season);
+    });
+  }
+
+  // \u2500\u2500 Seed Range & What-Ifs (CBB Bracketology, server-side sim) \u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  // Mirrors the CFB Playoff Chance UI (pcTeamTable/pcScenarioRowHtml/
+  // pcRootingGames etc. above) one-for-one, reusing its CSS classes and
+  // small helpers (pcEsc/pcPct/pcChanceCell) rather than inventing a
+  // parallel set \u2014 the data shapes are deliberately analogous (see
+  // R/update_cbb_bracket_sim.R's own header comment), so the UI should
+  // look and behave like a sibling feature, not a bolted-on one.
+  async function renderBracketSim(season) {
+    var sec = document.getElementById('bracketSimSection');
+    if (!sec) return;
+    try {
+      var url = CFG.dataPath.replace('CBB_Elo_', 'CBB_BracketSim_') + season + '.json';
+      var resp = await fetch(url, { cache: 'no-store' });
+      if (!resp.ok) return;
+      var bj = await resp.json();
+      if (!bj || !bj.teams || !bj.teams.length) return;
+      sec.innerHTML = bsSectionHtml(bj);
+      makeSortable(document.getElementById('bsTable'));
+      bsWireInteractions(bj);
+    } catch (e) { /* no sim data published for this season \u2014 leave it empty */ }
+  }
+
+  // Best-case/worst-case seed shown as a compact range (e.g. "Seed 4-7"),
+  // trimming seed lines with negligible probability (<0.5%) so a single
+  // fluke trial at seed 16 doesn't widen every bubble team's range out to
+  // "1-16"-style noise.
+  function bsSeedRangeCell(t) {
+    var present = (t.seed_probs || []).filter(function(p) { return (p.pct || 0) >= 0.005; });
+    if (!present.length) return '<span style="color:var(--text-dim)">\u2014</span>';
+    var lo = present[0].seed, hi = present[present.length - 1].seed;
+    return lo === hi ? ('Seed ' + lo) : ('Seed ' + lo + '\u2013' + hi);
+  }
+
+  function bsSectionHtml(bj) {
+    var teams = (bj.teams || []).slice().sort(function(a, b) { return (b.field_pct || 0) - (a.field_pct || 0); });
+    var rows = teams.map(function(t, i) {
+      return '<tr class="pc-selectable" data-bs-team="' + pcEsc(t.team).replace(/"/g, '&quot;') + '">' +
+        '<td class="rank">' + (i + 1) + '</td>' +
+        '<td class="team-name"><div class="pc-team-expand-lbl"><svg class="pc-team-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>' + pcEsc(t.team) + '</div></td>' +
+        '<td class="conf">' + pcEsc(t.conference) + '</td>' +
+        '<td class="record">' + pcEsc(t.record || '\u2014') + '</td>' +
+        '<td class="num" data-val="' + (t.auto_bid_pct || 0) + '">' + pcPct(t.auto_bid_pct) + '</td>' +
+        '<td>' + bsSeedRangeCell(t) + '</td>' +
+        '<td class="num" data-val="' + (t.field_pct || 0) + '">' + pcChanceCell(t.field_pct) + '</td>' +
+      '</tr>';
+    }).join('');
+    return '<div style="margin-top:1.5rem">' +
+      '<div class="pc-sec-row"><div class="pc-sec-title" style="font-size:1.05rem">Seed Range &amp; What-Ifs</div>' +
+      '<div class="pc-sec-cap">Click a row for what needs to happen and rooting interest</div></div>' +
+      '<div class="table-wrap"><table class="tbl" id="bsTable"><thead><tr>' +
+      '<th data-type="num">Rank</th><th>Team</th><th>Conf</th><th>Record</th>' +
+      '<th data-type="num">Auto-Bid Chance</th><th>Seed Range</th><th data-type="num">Field Chance</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="pc-foot-cap">' + bj.n_trials.toLocaleString() + ' simulations \u00b7 updated ' + new Date(bj.updated_at).toLocaleString() + '</div>' +
+      '<div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-dim);margin-top:0.5rem;padding:0.5rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius)">' + pcEsc(bj.methodology) + '</div>' +
+      '</div>';
+  }
+
+  function bsScenarioText(t) {
+    var buckets = t.scenario.buckets || [];
+    var nRem = t.scenario.games_remaining;
+    var winOutPct = t.scenario.win_out_pct;
+    var needed = null;
+    for (var i = 0; i < buckets.length; i++) {
+      if (buckets[i].field_pct != null && buckets[i].field_pct >= 0.5) { needed = buckets[i].wins; break; }
+    }
+    var lines = [];
+    if ((t.field_pct || 0) >= 0.97) {
+      lines.push('Very likely in \u2014 makes the field in <b>' + pcPct(t.field_pct) + '</b> of simulations already.');
+    } else if (nRem === 0) {
+      lines.push('No remaining regular-season games tracked \u2014 sits at <b>' + pcPct(t.field_pct) + '</b> to make the field from here (conference tournament still to play).');
+    } else if (needed != null) {
+      lines.push('Needs to go at least <b>' + needed + '-' + (nRem - needed) + '</b> the rest of the regular season to be a better-than-even bet (currently <b>' + pcPct(t.field_pct) + '</b> overall).');
+      if (winOutPct != null) lines.push('Win out (' + nRem + '-0) and it jumps to <b>' + pcPct(winOutPct) + '</b>.');
+    } else {
+      lines.push('Even winning out (' + nRem + '-0 the rest of the way) only gets ' + pcEsc(t.team) + ' to <b>' + pcPct(winOutPct) + '</b> \u2014 it needs its conference tournament (or help from other results) too.');
+    }
+    if ((t.auto_bid_pct || 0) >= 0.03) {
+      lines.push('Wins its own conference\u2019s automatic bid in <b>' + pcPct(t.auto_bid_pct) + '</b> of simulations.');
+    }
+    return '<div class="pc-scenario-text">' + lines.join(' ') + '</div>';
+  }
+
+  function bsScenarioGames(t) {
+    var games = (t.remaining_games || []).map(function(g) {
+      return '<div class="pc-scenario-game"><span class="pc-scenario-game-opp">' + (g.home ? 'vs ' : '@ ') + pcEsc(g.opponent) + (g.neutral ? ' (neutral)' : '') + '</span>' +
+        '<span class="pc-scenario-game-prob">' + pcPct(g.win_prob) + ' to win</span></div>';
+    }).join('');
+    return '<div class="pc-scenario-games">' + (games || '<div style="color:var(--text-dim);font-size:0.78rem">No remaining regular-season games tracked (conference tournament still to come).</div>') + '</div>';
+  }
+
+  // Horizontal bar per seed line (1-16), trimmed to seeds with any real
+  // probability \u2014 the full seed_probs array from the R side always has
+  // all 16 entries (many at exactly 0 for a team that's either a clear
+  // lock for a top line or has no realistic path to a bad one), and
+  // rendering 16 near-empty bars would bury the handful that matter.
+  function bsSeedChart(t) {
+    var probs = (t.seed_probs || []).filter(function(p) { return (p.pct || 0) > 0; });
+    if (!probs.length) return '<div style="color:var(--text-dim);font-size:0.78rem">No seed data.</div>';
+    var max = Math.max.apply(null, probs.map(function(p) { return p.pct || 0; }).concat([0.01]));
+    return '<div style="display:flex;flex-direction:column;gap:0.25rem">' +
+      probs.map(function(p) {
+        var w = Math.max(2, Math.round((p.pct || 0) / max * 100));
+        return '<div style="display:flex;align-items:center;gap:0.4rem;font-family:var(--font-mono);font-size:0.65rem">' +
+          '<div style="width:1.6rem;text-align:right;color:var(--text-muted)">' + p.seed + '</div>' +
+          '<div style="flex:1;background:var(--bg3);border-radius:2px;overflow:hidden;height:0.6rem"><div style="height:100%;width:' + w + '%;background:var(--accent)"></div></div>' +
+          '<div style="width:2.6rem;color:var(--text-dim)">' + pcPct(p.pct) + '</div>' +
         '</div>';
+      }).join('') + '</div>';
+  }
+
+  // Top 5 remaining regular-season games NOT involving this team, each
+  // showing whichever side winning helps its field chances most \u2014 same
+  // Monte Carlo matrix-multiply trick as CFB's rooting-interest cards
+  // (see team_rooting_games() in R/update_cbb_bracket_sim.R), restricted
+  // there to games where BOTH branches have a real sample of trials so a
+  // near-lock team's rare off-chance loss can't produce a noisy, spurious
+  // top-ranked "swing". Doesn't cover projected conference-tournament
+  // matchups (see that file's own ROOTING INTEREST note for why).
+  function bsRootingGames(t) {
+    var games = t.rooting_games || [];
+    if (!games.length) return '';
+    var fmtDate = function(d) {
+      if (!d) return '';
+      var dt = new Date(d + 'T12:00:00');
+      if (isNaN(dt.getTime())) return '';
+      return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    };
+    var cards = games.map(function(g) {
+      var tag = fmtDate(g.date);
+      return '<div class="pc-rooting-card">' +
+        '<div class="pc-rooting-desc"><b>' + pcEsc(g.team_to_win) + '</b> beats <b>' + pcEsc(g.team_to_lose) + '</b>' + (tag ? '<span class="pc-rooting-date">' + pcEsc(tag) + '</span>' : '') + '</div>' +
+        '<div class="pc-rooting-odds">' +
+          '<div class="pc-branch"><div class="pc-branch-lbl">If it doesn\u2019t happen</div><div class="pc-branch-pct">' + pcPct(g.field_pct_if_not) + '</div></div>' +
+          '<div class="pc-branch"><div class="pc-branch-lbl">If it happens</div><div class="pc-branch-pct hi">' + pcPct(g.field_pct_if_happens) + '</div></div>' +
+        '</div></div>';
+    }).join('');
+    return '<div class="pc-scenario-full">' +
+      '<div class="pc-scenario-ccg-note">Results <b>' + pcEsc(t.team) + '</b> doesn\u2019t control, ranked by how much each would swing its field chances (top 5):</div>' +
+      '<div class="pc-rooting-list">' + cards + '</div></div>';
+  }
+
+  function bsScenarioRowHtml(t) {
+    // Note: .pc-scenario-wrap is a fixed 2-column grid (see its CSS) —
+    // used here for the two genuinely paired panels (text + remaining
+    // games), while the seed chart gets its own full-width block below
+    // rather than being forced into that same 2-column shape.
+    return '<div class="pc-scenario-wrap">' +
+      '<div><div class="pc-scenario-lbl">What needs to happen</div>' + bsScenarioText(t) + '</div>' +
+      '<div><div class="pc-scenario-lbl">Remaining regular-season games</div>' + bsScenarioGames(t) + '</div>' +
+      '</div>' +
+      '<div style="margin-top:0.85rem;padding-top:0.85rem;border-top:1px solid var(--border)">' +
+      '<div class="pc-scenario-lbl">Seed range</div>' + bsSeedChart(t) +
+      '</div>' +
+      bsRootingGames(t);
+  }
+
+  function bsWireInteractions(bj) {
+    var byTeam = {};
+    (bj.teams || []).forEach(function(t) { byTeam[t.team] = t; });
+    document.querySelectorAll('#bsTable tbody tr.pc-selectable').forEach(function(row) {
+      row.addEventListener('click', function() {
+        var already = row.nextElementSibling && row.nextElementSibling.classList.contains('pc-scenario-row');
+        document.querySelectorAll('#bsTable tr.pc-scenario-row').forEach(function(r) { r.remove(); });
+        document.querySelectorAll('#bsTable tr.pc-selected').forEach(function(r) { r.classList.remove('pc-selected'); });
+        if (already) return;
+        var t = byTeam[row.dataset.bsTeam];
+        if (!t) return;
+        row.classList.add('pc-selected');
+        var tr = document.createElement('tr');
+        tr.className = 'pc-scenario-row';
+        var td = document.createElement('td');
+        td.colSpan = row.children.length;
+        td.innerHTML = bsScenarioRowHtml(t);
+        tr.appendChild(td);
+        row.parentNode.insertBefore(tr, row.nextSibling);
+      });
     });
   }
 
