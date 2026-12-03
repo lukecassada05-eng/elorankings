@@ -93,13 +93,19 @@
 # conference and aren't modeled here beyond the generic seed_order()
 # shape).
 #
-# ROOTING INTEREST — only covers remaining REGULAR-SEASON games (not
-# projected conference-tournament matchups): unlike the CFB sim's CCG,
-# which is a single two-team game that can become "locked in" once both
-# participants are decided, a conference tournament is a multi-round
-# bracket with no single fixed matchup to condition on in the same way.
-# Extending this to projected tournament games is a plausible future
-# enhancement, not attempted here.
+# ROOTING INTEREST — ranked by average seed spots gained, not field-chance
+# swing: for a team that's a reasonably safe bet to make the field
+# already, "would this game move the needle on making the field at all"
+# is the wrong question — what actually matters to them is seeding (a 2
+# line instead of a 3), so each candidate game is scored by how many seed
+# lines, on average across the trials where this team is in the field
+# either way, that result is worth. Only covers remaining REGULAR-SEASON
+# games (not projected conference-tournament matchups): unlike the CFB
+# sim's CCG, which is a single two-team game that can become "locked in"
+# once both participants are decided, a conference tournament is a
+# multi-round bracket with no single fixed matchup to condition on in the
+# same way. Extending this to projected tournament games is a plausible
+# future enhancement, not attempted here.
 # ================================================================
 suppressPackageStartupMessages({
   library(readr); library(httr); library(jsonlite)
@@ -443,6 +449,12 @@ assign_seeds <- function(auto_teams, at_large_sorted_desc, rs) {
 
 # ── Preallocated accumulators (candidates only — see SCOPE) ─────────
 field_mat    <- matrix(0, nrow = N_TRIALS, ncol = NC, dimnames = list(NULL, candidates))
+# Per-trial seed line for each candidate (0 for a trial where it missed
+# the field — seed is undefined there, and 0 is a safe placeholder since
+# every sum below that uses seed_mat is always weighted by field_mat, so
+# a missed trial's 0 never contributes to a "seed among in-field trials"
+# average; see the rooting-interest section further down).
+seed_mat     <- matrix(0, nrow = N_TRIALS, ncol = NC, dimnames = list(NULL, candidates))
 auto_count   <- setNames(integer(NC), candidates)
 atlarge_count<- setNames(integer(NC), candidates)
 seed_sum     <- setNames(numeric(NC), candidates)
@@ -519,6 +531,7 @@ for (t in seq_len(N_TRIALS)) {
     if (in_field) {
       field_mat[t, tm] <- 1
       sd <- seeds[[tm]]
+      seed_mat[t, tm] <- sd
       seed_sum[[tm]] <- seed_sum[[tm]] + sd
       seed_bucket[tm, sd] <- seed_bucket[tm, sd] + 1L
       if (tm %in% auto_set) auto_count[[tm]] <- auto_count[[tm]] + 1L
@@ -535,33 +548,54 @@ for (t in seq_len(N_TRIALS)) {
 message("  Simulation done in ", round(as.numeric(Sys.time() - t0, units = "secs")), "s.")
 
 # ================================================================
-# Per-team "what would help" rooting-interest computation — identical
-# matrix-multiply trick to update_cfb_playoff.R's team_rooting_games():
-# `outcomes` (games x trials) already records which side won each
-# remaining game in every trial; `field_mat` (trials x candidates)
-# records whether each candidate made the field that trial. Two matrix
-# multiplications turn that into, for every (game, candidate) pair, that
-# team's field rate across trials where the home team won vs. trials
-# where the away team won.
+# Per-team "what would help" rooting-interest computation — ranked by
+# AVERAGE SEED SPOTS GAINED, not by field-chance swing: e.g. a game whose
+# outcome is worth 1.0 here means that, averaged across the simulated
+# seasons where this team makes the field at all, winning it is worth
+# about one full seed line (a 2 seed instead of a 3, on average) rather
+# than some fractional improvement. This is deliberately conditioned on
+# ALREADY being in the field — a team that sometimes misses the field
+# entirely has no seed in those trials to average in, so (same spirit as
+# field_mat elsewhere) this only ever averages over trials where the team
+# made the field, for either side of the conditioning game. A team whose
+# own field chances actually swing on a given game is better read from
+# its own field_pct/scenario numbers elsewhere in this JSON, not from
+# this seed-based list.
+#
+# Mechanics: `outcomes` (games x trials) records which side won each
+# remaining game; `field_mat`/`seed_mat` (trials x candidates) record
+# whether, and at what seed, each candidate made the field that trial —
+# `seed_mat` is 0 for a missed-field trial, so summing it is always safe
+# as long as it's divided by the matching field_mat-based in-field count,
+# not by the raw trial count. Same matrix-multiply trick as
+# update_cfb_playoff.R's team_rooting_games(), extended with a second
+# pair of multiplications for the seed sums themselves.
 # ================================================================
 if (n_rem_games > 0) {
   O <- outcomes * 1
-  cnt_home <- rowSums(O); cnt_away <- N_TRIALS - cnt_home
-  prob_if_home_wins <- (O %*% field_mat) / pmax(1, cnt_home)
-  prob_if_away_wins <- ((1 - O) %*% field_mat) / pmax(1, cnt_away)
+  cnt_home_infield <- O %*% field_mat          # games x candidates
+  cnt_away_infield <- (1 - O) %*% field_mat
+  sum_seed_home    <- O %*% seed_mat
+  sum_seed_away    <- (1 - O) %*% seed_mat
+  avg_seed_if_home_wins <- sum_seed_home / pmax(1, cnt_home_infield)
+  avg_seed_if_away_wins <- sum_seed_away / pmax(1, cnt_away_infield)
 } else {
-  prob_if_home_wins <- matrix(numeric(0), nrow = 0, ncol = NC, dimnames = list(NULL, candidates))
-  prob_if_away_wins <- matrix(numeric(0), nrow = 0, ncol = NC, dimnames = list(NULL, candidates))
-  cnt_home <- numeric(0); cnt_away <- numeric(0)
+  avg_seed_if_home_wins <- matrix(numeric(0), nrow = 0, ncol = NC, dimnames = list(NULL, candidates))
+  avg_seed_if_away_wins <- matrix(numeric(0), nrow = 0, ncol = NC, dimnames = list(NULL, candidates))
+  cnt_home_infield <- matrix(numeric(0), nrow = 0, ncol = NC, dimnames = list(NULL, candidates))
+  cnt_away_infield <- matrix(numeric(0), nrow = 0, ncol = NC, dimnames = list(NULL, candidates))
 }
 
 # A near-lock-vs-near-lock game (either side winning >97%+ of the time)
 # has a thin, noisy "if the favorite actually lost" branch — averaging
-# field_pct over a handful of fluke trials produces a huge-looking but
-# spurious swing, not a real conditional effect. Requiring both branches
-# to have a real sample floors this out while leaving genuinely close
-# games (where both branches are naturally well-populated) untouched.
-MIN_COND_TRIALS <- max(30, round(N_TRIALS * 0.02))
+# seed over a handful of fluke in-field trials produces a huge-looking
+# but spurious "spots gained" number, not a real conditional effect.
+# Requiring a real in-field sample on BOTH sides of the conditioning game
+# floors this out while leaving genuinely close games untouched. Applied
+# to the in-field counts specifically (not the raw home/away trial
+# counts), since that in-field subset is always the smaller, binding
+# constraint — it's what the seed average actually divides by.
+MIN_SEED_TRIALS <- max(20, round(N_TRIALS * 0.01))
 
 team_rooting_games <- function(team) {
   if (n_rem_games == 0) return(list())
@@ -582,18 +616,19 @@ team_rooting_games <- function(team) {
   # lapply() over the (named) vector instead, which doesn't.
   eligible <- unname(which(remaining$home != team & remaining$away != team &
                      !is.na(conf_of_team[remaining$home]) & !is.na(conf_of_team[remaining$away]) &
-                     cnt_home >= MIN_COND_TRIALS & cnt_away >= MIN_COND_TRIALS))
+                     cnt_home_infield[, team] >= MIN_SEED_TRIALS & cnt_away_infield[, team] >= MIN_SEED_TRIALS))
   if (!length(eligible)) return(list())
-  swing <- abs(prob_if_home_wins[eligible, team] - prob_if_away_wins[eligible, team])
-  keep <- unname(eligible[order(swing, decreasing = TRUE)][seq_len(min(5L, length(eligible)))])
+  spots <- abs(avg_seed_if_home_wins[eligible, team] - avg_seed_if_away_wins[eligible, team])
+  keep <- unname(eligible[order(spots, decreasing = TRUE)][seq_len(min(5L, length(eligible)))])
   unname(lapply(keep, function(i) {
-    pa <- unname(prob_if_home_wins[i, team]); pb <- unname(prob_if_away_wins[i, team])
-    home_helps <- pa >= pb
+    sa <- unname(avg_seed_if_home_wins[i, team]); sb <- unname(avg_seed_if_away_wins[i, team])
+    home_helps <- sa <= sb  # lower seed number is better
     list(team_to_win = if (home_helps) remaining$home[i] else remaining$away[i],
          team_to_lose = if (home_helps) remaining$away[i] else remaining$home[i],
          date = remaining$date[i],
-         field_pct_if_happens = round(if (home_helps) pa else pb, 4),
-         field_pct_if_not     = round(if (home_helps) pb else pa, 4))
+         seed_if_happens = round(if (home_helps) sa else sb, 2),
+         seed_if_not      = round(if (home_helps) sb else sa, 2),
+         spots_gained     = round(abs(sa - sb), 2))
   }))
 }
 
@@ -666,7 +701,10 @@ out_json <- list(
     "neutral-site Elo win probabilities each round), seeded by that trial's simulated end-of-regular-season ",
     "Resume Score — an approximation, since this pipeline doesn't retain a conference-only game log to seed ",
     "by true conference standings instead. At-large selection and seeding both use Resume Score, with the same ",
-    "First Four slotting logic as the deterministic bracket shown elsewhere on this tab."
+    "First Four slotting logic as the deterministic bracket shown elsewhere on this tab. Rooting-interest games ",
+    "are ranked by average seed spots gained — e.g. a value of 1.0 means that result is worth about one full ",
+    "seed line (a 2 seed instead of a 3, on average), computed only across simulated seasons where the team ",
+    "makes the field either way."
   ),
   teams = teams_json
 )
