@@ -2976,6 +2976,15 @@ window.initSportPage = function(CFG) {
   // near-lock team's rare off-chance loss can't produce a noisy, spurious
   // top-ranked "swing". Doesn't cover projected conference-tournament
   // matchups (see that file's own ROOTING INTEREST note for why).
+  // Ranked by average SEED SPOTS GAINED (R/update_cbb_bracket_sim.R's
+  // team_rooting_games()) rather than field-chance swing: e.g. 1.0 means
+  // that result is worth about one full seed line (a 2 seed instead of a
+  // 3, on average), averaged only across simulated seasons where this
+  // team makes the field either way \u2014 so this stays meaningful even for
+  // a team that's already a near-lock, where "does this change whether
+  // it makes the field" would almost always just show a flat 100%/100%.
+  function bsSeedFmt(v) { return (v == null || isNaN(v)) ? '\u2014' : v.toFixed(1); }
+
   function bsRootingGames(t) {
     var games = t.rooting_games || [];
     if (!games.length) return '';
@@ -2987,15 +2996,17 @@ window.initSportPage = function(CFG) {
     };
     var cards = games.map(function(g) {
       var tag = fmtDate(g.date);
+      var gained = (g.spots_gained == null) ? '' :
+        '<span class="pc-rooting-date" style="color:var(--accent)">+' + g.spots_gained.toFixed(1) + ' seed spot' + (g.spots_gained === 1 ? '' : 's') + '</span>';
       return '<div class="pc-rooting-card">' +
-        '<div class="pc-rooting-desc"><b>' + pcEsc(g.team_to_win) + '</b> beats <b>' + pcEsc(g.team_to_lose) + '</b>' + (tag ? '<span class="pc-rooting-date">' + pcEsc(tag) + '</span>' : '') + '</div>' +
+        '<div class="pc-rooting-desc"><b>' + pcEsc(g.team_to_win) + '</b> beats <b>' + pcEsc(g.team_to_lose) + '</b>' + (tag ? '<span class="pc-rooting-date">' + pcEsc(tag) + '</span>' : '') + gained + '</div>' +
         '<div class="pc-rooting-odds">' +
-          '<div class="pc-branch"><div class="pc-branch-lbl">If it doesn\u2019t happen</div><div class="pc-branch-pct">' + pcPct(g.field_pct_if_not) + '</div></div>' +
-          '<div class="pc-branch"><div class="pc-branch-lbl">If it happens</div><div class="pc-branch-pct hi">' + pcPct(g.field_pct_if_happens) + '</div></div>' +
+          '<div class="pc-branch"><div class="pc-branch-lbl">If it doesn\u2019t happen</div><div class="pc-branch-pct">Seed ' + bsSeedFmt(g.seed_if_not) + '</div></div>' +
+          '<div class="pc-branch"><div class="pc-branch-lbl">If it happens</div><div class="pc-branch-pct hi">Seed ' + bsSeedFmt(g.seed_if_happens) + '</div></div>' +
         '</div></div>';
     }).join('');
     return '<div class="pc-scenario-full">' +
-      '<div class="pc-scenario-ccg-note">Results <b>' + pcEsc(t.team) + '</b> doesn\u2019t control, ranked by how much each would swing its field chances (top 5):</div>' +
+      '<div class="pc-scenario-ccg-note">Results <b>' + pcEsc(t.team) + '</b> doesn\u2019t control, ranked by average seed spots gained \u2014 among simulations where it makes the field either way (top 5):</div>' +
       '<div class="pc-rooting-list">' + cards + '</div></div>';
   }
 
