@@ -151,7 +151,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Dallas Stars",
+      "team": "Nashville Predators",
       "conference": "Western",
       "division": "Central",
       "seed": 3,
@@ -183,7 +183,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Nashville Predators",
+      "team": "Dallas Stars",
       "conference": "Western",
       "division": "Central",
       "seed": 4,
@@ -342,11 +342,11 @@
       {
         "team": "Minnesota Wild",
         "rank": 1,
-        "wins": 19,
+        "wins": 20,
         "losses": 11,
-        "win_pct": 0.633,
-        "points": 44,
-        "points_pct": 0.733
+        "win_pct": 0.645,
+        "points": 46,
+        "points_pct": 0.742
       },
       {
         "team": "Colorado Avalanche",
@@ -358,17 +358,8 @@
         "points_pct": 0.685
       },
       {
-        "team": "Dallas Stars",
-        "rank": 3,
-        "wins": 16,
-        "losses": 10,
-        "win_pct": 0.615,
-        "points": 34,
-        "points_pct": 0.654
-      },
-      {
         "team": "Nashville Predators",
-        "rank": 4,
+        "rank": 3,
         "wins": 15,
         "losses": 13,
         "win_pct": 0.536,
@@ -376,13 +367,22 @@
         "points_pct": 0.643
       },
       {
+        "team": "Dallas Stars",
+        "rank": 4,
+        "wins": 16,
+        "losses": 11,
+        "win_pct": 0.593,
+        "points": 34,
+        "points_pct": 0.63
+      },
+      {
         "team": "Utah Mammoth",
         "rank": 5,
         "wins": 15,
-        "losses": 13,
-        "win_pct": 0.536,
+        "losses": 14,
+        "win_pct": 0.517,
         "points": 32,
-        "points_pct": 0.571
+        "points_pct": 0.552
       },
       {
         "team": "Winnipeg Jets",
@@ -425,29 +425,29 @@
       {
         "team": "Vegas Golden Knights",
         "rank": 2,
-        "wins": 15,
+        "wins": 16,
         "losses": 13,
-        "win_pct": 0.536,
-        "points": 36,
-        "points_pct": 0.643
+        "win_pct": 0.552,
+        "points": 38,
+        "points_pct": 0.655
       },
       {
         "team": "Seattle Kraken",
         "rank": 3,
-        "wins": 12,
+        "wins": 13,
         "losses": 13,
-        "win_pct": 0.48,
-        "points": 26,
-        "points_pct": 0.52
+        "win_pct": 0.5,
+        "points": 28,
+        "points_pct": 0.538
       },
       {
         "team": "Los Angeles Kings",
         "rank": 4,
         "wins": 11,
-        "losses": 13,
-        "win_pct": 0.458,
+        "losses": 14,
+        "win_pct": 0.44,
         "points": 24,
-        "points_pct": 0.5
+        "points_pct": 0.48
       },
       {
         "team": "Anaheim Ducks",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-04 04:29 UTC"
+  "current_field_updated": "2026-12-04 14:55 UTC"
 }

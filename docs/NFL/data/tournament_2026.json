@@ -15,7 +15,7 @@
       "note": "Division winner"
     },
     {
-      "team": "DEN",
+      "team": "KC",
       "conference": "AFC",
       "division": "AFC West",
       "seed": 2,
@@ -39,7 +39,7 @@
       "note": "Division winner"
     },
     {
-      "team": "KC",
+      "team": "DEN",
       "conference": "AFC",
       "division": "AFC West",
       "seed": 5,
@@ -306,8 +306,8 @@
         "team": "LA",
         "rank": 2,
         "wins": 7,
-        "losses": 4,
-        "win_pct": 0.636
+        "losses": 5,
+        "win_pct": 0.583
       },
       {
         "team": "SEA",
@@ -354,6 +354,36 @@
         "win_pct": 0.545
       }
     ],
+    "AFC West": [
+      {
+        "team": "KC",
+        "rank": 1,
+        "wins": 9,
+        "losses": 3,
+        "win_pct": 0.75
+      },
+      {
+        "team": "DEN",
+        "rank": 2,
+        "wins": 8,
+        "losses": 3,
+        "win_pct": 0.727
+      },
+      {
+        "team": "LV",
+        "rank": 3,
+        "wins": 5,
+        "losses": 7,
+        "win_pct": 0.417
+      },
+      {
+        "team": "LAC",
+        "rank": 4,
+        "wins": 1,
+        "losses": 10,
+        "win_pct": 0.091
+      }
+    ],
     "AFC North": [
       {
         "team": "CIN",
@@ -382,36 +412,6 @@
         "wins": 4,
         "losses": 8,
         "win_pct": 0.333
-      }
-    ],
-    "AFC West": [
-      {
-        "team": "DEN",
-        "rank": 1,
-        "wins": 8,
-        "losses": 3,
-        "win_pct": 0.727
-      },
-      {
-        "team": "KC",
-        "rank": 2,
-        "wins": 8,
-        "losses": 3,
-        "win_pct": 0.727
-      },
-      {
-        "team": "LV",
-        "rank": 3,
-        "wins": 5,
-        "losses": 7,
-        "win_pct": 0.417
-      },
-      {
-        "team": "LAC",
-        "rank": 4,
-        "wins": 1,
-        "losses": 10,
-        "win_pct": 0.091
       }
     ],
     "AFC South": [
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-04 04:29 UTC"
+  "current_field_updated": "2026-12-04 14:55 UTC"
 }

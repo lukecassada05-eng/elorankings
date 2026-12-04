@@ -159,17 +159,17 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Memphis Grizzlies",
+      "team": "Portland Trail Blazers",
       "conference": "Western",
-      "division": "Southwest",
+      "division": "Northwest",
       "seed": 5,
       "status": "clinched_top6",
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Portland Trail Blazers",
+      "team": "Memphis Grizzlies",
       "conference": "Western",
-      "division": "Northwest",
+      "division": "Southwest",
       "seed": 6,
       "status": "clinched_top6",
       "note": "Top 6 — direct playoff seed"
@@ -296,9 +296,9 @@
       {
         "team": "Portland Trail Blazers",
         "rank": 2,
-        "wins": 16,
+        "wins": 17,
         "losses": 8,
-        "win_pct": 0.667
+        "win_pct": 0.68
       },
       {
         "team": "Denver Nuggets",
@@ -318,8 +318,8 @@
         "team": "Utah Jazz",
         "rank": 5,
         "wins": 8,
-        "losses": 18,
-        "win_pct": 0.308
+        "losses": 19,
+        "win_pct": 0.296
       }
     ],
     "Southeast": [
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-04 04:29 UTC"
+  "current_field_updated": "2026-12-04 14:55 UTC"
 }
