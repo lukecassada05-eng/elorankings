@@ -1054,6 +1054,21 @@ for (conf in names(conf_teams)) {
     if (length(pair) == 2) {
       a <- pair[1]; b <- pair[2]
       a_wins <- ccg_champion_mat[, conf] == a
+      # A real, already-played CCG (see "real CCG override" above) is
+      # decided with certainty: champ_prob = 1 every trial, so
+      # ccg_champion_mat[, conf] is the SAME winner in all N_TRIALS
+      # trials and a_wins comes back all-TRUE or all-FALSE — the losing
+      # side's playoff_mat slice is then zero rows, and colMeans() of
+      # zero rows is NaN for every team. That NaN later made
+      # team_rooting_games()'s `home_helps <- pa >= pb` evaluate to NA,
+      # crashing on `if (NA)` ("missing value where TRUE/FALSE needed" —
+      # confirmed from a live run once this script started actually
+      # reaching this far during real CCG week instead of quitting
+      # early). There's also no real "what if the other team wins
+      # instead" left to condition on once a game has actually been
+      # played, so skipping it here is correct either way, not just a
+      # crash workaround.
+      if (!any(a_wins) || all(a_wins)) next
       locked_ccg[[conf]] <- list(
         a = a, b = b,
         prob_a = colMeans(playoff_mat[a_wins, , drop = FALSE]),
