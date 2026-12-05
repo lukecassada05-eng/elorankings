@@ -223,17 +223,17 @@
       "note": null
     },
     {
-      "team": "Chicago Blackhawks",
+      "team": "Anaheim Ducks",
       "conference": "Western",
-      "division": "Central",
+      "division": "Pacific",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "Anaheim Ducks",
+      "team": "Chicago Blackhawks",
       "conference": "Western",
-      "division": "Pacific",
+      "division": "Central",
       "seed": null,
       "status": "outside",
       "note": null
@@ -435,10 +435,10 @@
         "team": "Seattle Kraken",
         "rank": 3,
         "wins": 13,
-        "losses": 13,
-        "win_pct": 0.5,
+        "losses": 14,
+        "win_pct": 0.481,
         "points": 28,
-        "points_pct": 0.538
+        "points_pct": 0.519
       },
       {
         "team": "Los Angeles Kings",
@@ -452,11 +452,11 @@
       {
         "team": "Anaheim Ducks",
         "rank": 5,
-        "wins": 12,
+        "wins": 13,
         "losses": 17,
-        "win_pct": 0.414,
-        "points": 26,
-        "points_pct": 0.448
+        "win_pct": 0.433,
+        "points": 28,
+        "points_pct": 0.467
       },
       {
         "team": "Calgary Flames",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-05 06:08 UTC"
+  "current_field_updated": "2026-12-05 15:40 UTC"
 }
