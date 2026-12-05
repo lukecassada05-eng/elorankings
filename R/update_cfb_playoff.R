@@ -51,6 +51,20 @@ dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 N_TRIALS <- 100000
 HCA <- 55  # must match CFG.hca in docs/sports/cfb.html
 
+# Whether conferences in this season still play a conference championship
+# game at all. 2026 (and every season before it) does; starting with the
+# 2027 season, conference title games go away league-wide. When this is
+# FALSE, resolve_conf_champion() below skips the whole CCG apparatus (no
+# participant pool, no simulated title game, no real-result override) and
+# just hands back the top of that conference's regular-season standings
+# as its champion outright — the same tiebreaker cascade used everywhere
+# else in this file (head-to-head -> conf win% -> common opponents -> PR),
+# just with no extra game layered on top of it. This is a reasonable,
+# easy-to-revisit modeling choice for 2027+ until a more specific future
+# format is confirmed (e.g. whether divisions survive in any conference);
+# it does not change 2026 behavior at all.
+HAS_CCG <- CURRENT_YEAR < 2027L
+
 # ── Conference structure (hand-kept in sync with PK_CONFS_FALLBACK /
 #    CFP_AUTO_CONF_FALLBACK / PK_DIVS_FALLBACK in docs/js/sport-page.js
 #    — same underlying 2025-26 alignment facts, just consumed here on
@@ -87,24 +101,28 @@ fcs_transition_ineligible <- function(team, yr) {
   team %in% c("North Dakota State", "N Dakota St") && yr < 2028
 }
 
-message("CFB Playoff Chance sim — season ", CURRENT_YEAR)
+message("CFB Playoff Chance sim — season ", CURRENT_YEAR,
+        if (!HAS_CCG) " (no conference championship games this format)" else "")
 
-# Stop once conference championship week is plausibly underway. Past
-# this point, real CCG results start landing in CFB_Games_<yr>.csv as
-# ordinary completed conference games (they're still "same conference"
-# match-ups), which would make resolve_conf_champion() count that CCG
-# toward each team's conference record AND THEN simulate ANOTHER
-# hypothetical CCG on top of it — double-counting the title game. The
-# hypothetical-season premise this whole script runs on is moot by then
-# anyway (the real committee selection is happening), so it's simpler
-# and safer to just stop publishing new numbers for the season here.
-CCG_WEEK_START <- as.Date(paste0(CURRENT_YEAR, "-12-04"))
-if (Sys.Date() >= CCG_WEEK_START) {
-  message("  Conference championship week has started (or later) — the ",
-          "regular-season-plus-hypothetical-CCG model no longer applies. ",
-          "Leaving the last published CFB_Playoff_", CURRENT_YEAR, ".json in place.")
-  quit(save = "no", status = 0)
-}
+# Once a conference's real CCG has actually been played, it lands in
+# CFB_Games_<yr>.csv as an ordinary completed conference game (same-
+# conference match-up, indistinguishable in that file from any other
+# conference game — see R/update_cfb.R, which writes that file with no
+# date or "is this the title game" column at all). This script used to
+# just stop publishing entirely once championship week was plausibly
+# underway (the old CCG_WEEK_START calendar gate, removed here),
+# specifically to avoid resolve_conf_champion() counting that real result
+# toward a team's conference record AND THEN simulating ANOTHER
+# hypothetical CCG on top of it — double-counting the title game.
+#
+# Instead of stopping, this now detects a real, already-played CCG per
+# conference once championship week could plausibly have started (see
+# the "real CCG override" block right after resolve_conf_champion() is
+# defined below) and has that real result override the simulation for
+# that conference only — every other still-undecided conference keeps
+# simulating normally, and the script keeps publishing fresh numbers
+# straight through bowl season instead of freezing.
+CCG_OVERRIDE_START <- as.Date(paste0(CURRENT_YEAR, "-11-28"))
 
 # ── Load this run's already-computed current-season data ───────────
 elo_csv_path   <- file.path(OUT_DIR, paste0("CFB_Elo_",   CURRENT_YEAR, ".csv"))
@@ -600,6 +618,27 @@ base_conf_of <- games_df$winner_conf[base_conf_hit]  # which conf each base game
 # list(champion, participant1, participant2) — participant1/2 are the two
 # CCG teams (or a single division-restricted winner-take-all for Sun Belt).
 resolve_conf_champion <- function(conf, sim_w, sim_l, deterministic = FALSE) {
+  # Real-result override: once this conference's actual CCG has been
+  # played (detected once, before the trial loop — see "real CCG
+  # override" below), every trial uses that real result instead of
+  # simulating a hypothetical title game. champ_prob = 1 since there's
+  # nothing left to draw a random outcome for.
+  if (!is.null(real_ccg[[conf]])) {
+    rc <- real_ccg[[conf]]
+    return(list(champion = rc$champion, p1 = rc$p1, p2 = rc$p2, champ_prob = 1))
+  }
+  # No conference championship games at all in this season's format
+  # (HAS_CCG FALSE, 2027+) — champion is simply the top of the regular-
+  # season standings, no title game to simulate or layer on top.
+  if (!HAS_CCG) {
+    base_hit <- base_conf_of == conf
+    w_vec <- c(base_conf_w[base_hit], sim_w)
+    l_vec <- c(base_conf_l[base_hit], sim_l)
+    pool <- conf_champion_pool(conf)
+    if (length(pool) < 1) return(list(champion = NA_character_, p1 = NA_character_, p2 = NA_character_))
+    champ <- rank_conf_teams(pool, w_vec, l_vec, conf)[1]
+    return(list(champion = champ, p1 = champ, p2 = NA_character_, champ_prob = if (is.na(champ)) NA_real_ else 1))
+  }
   base_hit <- base_conf_of == conf
   w_vec <- c(base_conf_w[base_hit], sim_w)
   l_vec <- c(base_conf_l[base_hit], sim_l)
@@ -638,6 +677,65 @@ resolve_conf_champion <- function(conf, sim_w, sim_l, deterministic = FALSE) {
 }
 
 SUN_BELT_DIVS_FOR <- function(conf) if (conf == "Sun Belt") SUN_BELT_DIVS else NULL
+
+# ── Real CCG override ───────────────────────────────────────────────
+# CFB_Games_<yr>.csv carries no date column and no "is this the title
+# game" flag (see R/update_cfb.R — it's just winner/loser/pts), so a
+# played CCG is otherwise indistinguishable in that file from any other
+# completed conference game. Rather than guess from ESPN event text
+# (fragile — headline wording for a single championship game, unlike a
+# multi-round tournament, can't be told apart from an ordinary late-
+# season conference game the same way R/elo_engine.R's fetch_conf_champs()
+# tells a tournament FINAL from a semifinal), this uses a signal that's
+# already exactly right: compute each conference's current top-2 by
+# regular-season standings (same pool + tiebreaker cascade
+# resolve_conf_champion() already uses, with zero simulated games added —
+# by championship week nothing regular-season is left to simulate
+# anyway), then check whether those exact two teams have already played
+# each other this season. A real, single CCG is its own answer to that
+# question: the only reason a conference's current top-2 would already
+# share a head-to-head meeting on the books, this late, in most
+# divisional/pool structures, is that it already happened. If they've
+# met more than once (a rare double round-robin), or haven't played at
+# all yet, this deliberately does NOT override — it falls back to
+# simulating that conference normally rather than guess.
+real_ccg <- list()
+CCG_OVERRIDE_START_CHECK <- HAS_CCG && Sys.Date() >= CCG_OVERRIDE_START
+if (CCG_OVERRIDE_START_CHECK) {
+  for (conf in names(conf_teams)) {
+    pool <- conf_champion_pool(conf)
+    if (length(pool) < 2) next
+    base_hit <- base_conf_of == conf
+    w_vec <- base_conf_w[base_hit]; l_vec <- base_conf_l[base_hit]
+
+    divs <- SUN_BELT_DIVS_FOR(conf)
+    if (!is.null(divs)) {
+      leaders <- vapply(divs, function(dteams) {
+        dteams <- intersect(dteams, pool)
+        if (!length(dteams)) return(NA_character_)
+        div_hit <- w_vec %in% dteams & l_vec %in% dteams
+        rank_conf_teams(dteams, w_vec[div_hit], l_vec[div_hit], conf)[1]
+      }, character(1))
+      leaders <- leaders[!is.na(leaders)]
+      if (length(leaders) < 2) next
+      p1 <- leaders[1]; p2 <- leaders[2]
+    } else {
+      top2 <- rank_conf_teams(pool, w_vec, l_vec, conf)[1:2]
+      p1 <- top2[1]; p2 <- top2[2]
+    }
+    if (is.na(p1) || is.na(p2)) next
+
+    h2h <- base_hit & ((base_conf_w == p1 & base_conf_l == p2) |
+                        (base_conf_w == p2 & base_conf_l == p1))
+    if (sum(h2h) != 1) next  # 0 = not played yet; >1 = ambiguous, don't guess
+
+    winner <- base_conf_w[h2h][1]
+    loser  <- base_conf_l[h2h][1]
+    real_ccg[[conf]] <- list(champion = winner, p1 = winner, p2 = loser)
+    message("  Real CCG detected for ", conf, ": ", winner, " beat ", loser,
+            " — overriding simulation for this conference.")
+  }
+}
 
 message("  Conference structure ready: ", paste(names(conf_teams), collapse=", "))
 
@@ -753,6 +851,13 @@ simulate_season <- function(winner_vec, loser_vec, deterministic = FALSE) {
   ccg_game_bonus <- setNames(integer(NT), all_teams)
   ccg_resume_bonus <- setNames(numeric(NT), all_teams)
   for (conf in names(conf_results)) {
+    # Real-result conferences (see "real CCG override" above): that game
+    # already happened and is already fully counted in every participant's
+    # actual season wins/losses/resume (it came in through the normal
+    # games table, same as any other completed game) — layering another
+    # bonus win/loss/resume credit on top here would double-count it,
+    # exactly the bug this override exists to avoid.
+    if (!is.null(real_ccg[[conf]])) next
     r <- conf_results[[conf]]
     if (is.na(r$p1) || is.na(r$p2)) next
     ccg_game_bonus[r$p1] <- ccg_game_bonus[r$p1] + 1L

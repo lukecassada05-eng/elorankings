@@ -774,6 +774,28 @@ for (yr in SEASONS) {
     else x
   }), stringsAsFactors=FALSE)
 
+  # ── Non-conference record: wins/losses from games where the two teams
+  # do NOT share a conference by our own final `out$conference` map —
+  # i.e. exactly one of the two teams belongs to the conference being
+  # credited. An opponent with no resolvable conference (FCS buy game,
+  # independent, etc.) always counts as non-conference too, since by
+  # definition it can't be a conference game. Used by the "By Conference"
+  # tab so a team's record there reflects how it did OUTSIDE its own
+  # conference, not its whole-season record (shown elsewhere already).
+  # Plain table() counts — no Elo weighting needed here.
+  conf_lookup   <- setNames(out$conference, out$team)
+  winner_conf   <- unname(conf_lookup[g$winner])
+  loser_conf    <- unname(conf_lookup[g$loser])
+  is_conf_game  <- !is.na(winner_conf) & !is.na(loser_conf) & winner_conf == loser_conf
+  nc_games      <- g[!is_conf_game, ]
+  nc_win_tbl    <- table(nc_games$winner)
+  nc_loss_tbl   <- table(nc_games$loser)
+  nc_win_n      <- as.numeric(ifelse(is.na(nc_win_tbl[out$team]), 0, nc_win_tbl[out$team]))
+  nc_loss_n     <- as.numeric(ifelse(is.na(nc_loss_tbl[out$team]), 0, nc_loss_tbl[out$team]))
+  out$nonconf_wins    <- nc_win_n
+  out$nonconf_losses  <- nc_loss_n
+  out$nonconf_record  <- paste0(nc_win_n, "-", nc_loss_n)
+
   out_path <- file.path(OUT_DIR, paste0("CFB_Elo_", yr, ".csv"))
   out <- attach_movers(out, out_path)
 
