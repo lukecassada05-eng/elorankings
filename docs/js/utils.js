@@ -239,6 +239,18 @@ window.coerceRow = function(r) {
   // just won't have the column, parseFloat(undefined) is NaN, and callers
   // treat it as unavailable (null) rather than a real 0.
   const luck_csv = parseFloat(r.luck);
+  // Non-conference record (added by R/update_cbb.R and R/update_cfb.R):
+  // wins/losses from games where the two teams don't share a conference —
+  // used by the "By Conference" tab so a team's record there reflects how
+  // it did outside its own conference, not its whole-season record. Same
+  // graceful-degradation pattern as elo_change/pre_tourney_elo above: a
+  // CSV written before this shipped (or any sport whose R script doesn't
+  // write it) just won't have the column, parseInt(undefined) is NaN, and
+  // callers fall back to the whole-season wins/losses/record instead.
+  // nonconf_record itself needs no numeric coercion — it's already a
+  // "W-L" string, passed through unchanged via the ...r spread below.
+  const nonconf_wins_csv   = parseInt(r.nonconf_wins);
+  const nonconf_losses_csv = parseInt(r.nonconf_losses);
   return {
     ...r,
     rank:         parseInt(r.rank)          || 0,
@@ -258,6 +270,8 @@ window.coerceRow = function(r) {
     pre_tourney_resume_score: isNaN(pre_tourney_rs_csv)  ? null : pre_tourney_rs_csv,
     momentum:                 isNaN(momentum_csv)        ? null : momentum_csv,
     luck:                     isNaN(luck_csv)            ? null : luck_csv,
+    nonconf_wins:             isNaN(nonconf_wins_csv)    ? null : nonconf_wins_csv,
+    nonconf_losses:           isNaN(nonconf_losses_csv)  ? null : nonconf_losses_csv,
   };
 };
 

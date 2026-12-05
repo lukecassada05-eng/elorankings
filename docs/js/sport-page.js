@@ -1206,26 +1206,40 @@ window.initSportPage = function(CFG) {
   function renderByConf() {
     const el = document.getElementById('panel-byconf');
     if (!el || !data.length) return;
+    // Non-conference record (CBB/CFB only — R backend writes nonconf_wins/
+    // nonconf_losses/nonconf_record per team: wins & losses from games where
+    // the two teams don't share a conference, i.e. true out-of-conference
+    // results, excluding every game against a fellow conference member).
+    // Older seasons' CSVs and sports without this column (CBASE, Soccer,
+    // etc.) simply won't have it, so this falls back to the whole-season
+    // `record`/`wins`/`losses` exactly as before whenever it's missing —
+    // checked once across the whole season's data, not per row, so the
+    // column header/label stays consistent down the page.
+    const hasNonConf = data.some(r => r.nonconf_wins != null && r.nonconf_losses != null);
+    function ncWins(r)  { return hasNonConf && r.nonconf_wins   != null ? r.nonconf_wins   : r.wins; }
+    function ncLoss(r)  { return hasNonConf && r.nonconf_losses != null ? r.nonconf_losses : r.losses; }
+    function ncRecord(r){ return hasNonConf && r.nonconf_record != null ? r.nonconf_record : r.record; }
     const confMap = {};
     data.forEach(r => { const c=r.conference||'Other'; if(!confMap[c])confMap[c]=[]; confMap[c].push(r); });
     const sorted = Object.entries(confMap).sort(([,a],[,b])=>
       b.reduce((s,r)=>s+r.elo,0)/b.length - a.reduce((s,r)=>s+r.elo,0)/a.length);
+    const recordLbl = hasNonConf ? 'Non-Conf Record' : 'Record';
     el.innerHTML = sorted.map(([conf, teams]) => {
       const avg  = (teams.reduce((s,r)=>s+r.elo,0)/teams.length).toFixed(1);
-      const wins = teams.reduce((s,r)=>s+r.wins,0);
-      const loss = teams.reduce((s,r)=>s+r.losses,0);
+      const wins = teams.reduce((s,r)=>s+ncWins(r),0);
+      const loss = teams.reduce((s,r)=>s+ncLoss(r),0);
       const rows = [...teams].sort((a,b)=>b.elo-a.elo).map((r,i) => `<tr>
         <td class="rank">${i+1}</td><td class="team-name">${r.team}</td>
         <td class="elo" data-val="${r.elo}">${r.elo.toFixed(1)}</td>
-        <td class="record">${r.record}</td>
+        <td class="record" title="${hasNonConf ? 'Non-conference record' : 'Record'}">${ncRecord(r)}</td>
         <td class="num">${fmt.pct(r.win_pct)}</td>
         <td class="num">${r.sos>0?r.sos.toFixed(1):'—'}</td>
         <td class="num" title="${r.best_win_team||''}">${r.best_win_team?r.best_win_team.substring(0,16):'—'}</td>
       </tr>`).join('');
       return `<div class="conf-block">
-        <div class="conf-block-header">${conf} · avg Elo ${avg} · ${wins}–${loss}</div>
+        <div class="conf-block-header">${conf} · avg Elo ${avg} · ${wins}–${loss}${hasNonConf ? ' non-conf' : ''}</div>
         <table class="tbl"><thead><tr><th>#</th><th>Team</th><th data-type="num">Elo</th>
-          <th>Record</th><th data-type="num">Win%</th><th data-type="num">SOS</th><th>Best Win</th>
+          <th>${recordLbl}</th><th data-type="num">Win%</th><th data-type="num">SOS</th><th>Best Win</th>
         </tr></thead><tbody>${rows}</tbody></table>
       </div>`;
     }).join('');
