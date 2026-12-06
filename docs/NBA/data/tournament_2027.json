@@ -15,18 +15,10 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Detroit Pistons",
-      "conference": "Eastern",
-      "division": "Central",
-      "seed": 2,
-      "status": "clinched_top6",
-      "note": "Top 6 — direct playoff seed"
-    },
-    {
       "team": "Philadelphia 76ers",
       "conference": "Eastern",
       "division": "Atlantic",
-      "seed": 3,
+      "seed": 2,
       "status": "clinched_top6",
       "note": "Top 6 — direct playoff seed"
     },
@@ -34,6 +26,14 @@
       "team": "Atlanta Hawks",
       "conference": "Eastern",
       "division": "Southeast",
+      "seed": 3,
+      "status": "clinched_top6",
+      "note": "Top 6 — direct playoff seed"
+    },
+    {
+      "team": "Detroit Pistons",
+      "conference": "Eastern",
+      "division": "Central",
       "seed": 4,
       "status": "clinched_top6",
       "note": "Top 6 — direct playoff seed"
@@ -322,6 +322,43 @@
         "win_pct": 0.296
       }
     ],
+    "Atlantic": [
+      {
+        "team": "Boston Celtics",
+        "rank": 1,
+        "wins": 19,
+        "losses": 8,
+        "win_pct": 0.704
+      },
+      {
+        "team": "Philadelphia 76ers",
+        "rank": 2,
+        "wins": 19,
+        "losses": 9,
+        "win_pct": 0.679
+      },
+      {
+        "team": "New York Knicks",
+        "rank": 3,
+        "wins": 13,
+        "losses": 14,
+        "win_pct": 0.481
+      },
+      {
+        "team": "Toronto Raptors",
+        "rank": 4,
+        "wins": 10,
+        "losses": 16,
+        "win_pct": 0.385
+      },
+      {
+        "team": "Brooklyn Nets",
+        "rank": 5,
+        "wins": 9,
+        "losses": 16,
+        "win_pct": 0.36
+      }
+    ],
     "Southeast": [
       {
         "team": "Atlanta Hawks",
@@ -357,43 +394,6 @@
         "wins": 6,
         "losses": 18,
         "win_pct": 0.25
-      }
-    ],
-    "Atlantic": [
-      {
-        "team": "Boston Celtics",
-        "rank": 1,
-        "wins": 18,
-        "losses": 8,
-        "win_pct": 0.692
-      },
-      {
-        "team": "Philadelphia 76ers",
-        "rank": 2,
-        "wins": 19,
-        "losses": 9,
-        "win_pct": 0.679
-      },
-      {
-        "team": "New York Knicks",
-        "rank": 3,
-        "wins": 13,
-        "losses": 14,
-        "win_pct": 0.481
-      },
-      {
-        "team": "Toronto Raptors",
-        "rank": 4,
-        "wins": 10,
-        "losses": 16,
-        "win_pct": 0.385
-      },
-      {
-        "team": "Brooklyn Nets",
-        "rank": 5,
-        "wins": 9,
-        "losses": 16,
-        "win_pct": 0.36
       }
     ],
     "Pacific": [
@@ -438,8 +438,8 @@
         "team": "Detroit Pistons",
         "rank": 1,
         "wins": 17,
-        "losses": 8,
-        "win_pct": 0.68
+        "losses": 9,
+        "win_pct": 0.654
       },
       {
         "team": "Cleveland Cavaliers",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-05 22:48 UTC"
+  "current_field_updated": "2026-12-06 05:38 UTC"
 }
