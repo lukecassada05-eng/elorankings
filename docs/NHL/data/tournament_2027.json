@@ -360,11 +360,11 @@
       {
         "team": "Dallas Stars",
         "rank": 3,
-        "wins": 16,
+        "wins": 17,
         "losses": 11,
-        "win_pct": 0.593,
-        "points": 34,
-        "points_pct": 0.63
+        "win_pct": 0.607,
+        "points": 36,
+        "points_pct": 0.643
       },
       {
         "team": "Nashville Predators",
@@ -388,10 +388,10 @@
         "team": "Utah Mammoth",
         "rank": 6,
         "wins": 15,
-        "losses": 14,
-        "win_pct": 0.517,
+        "losses": 15,
+        "win_pct": 0.5,
         "points": 32,
-        "points_pct": 0.552
+        "points_pct": 0.533
       },
       {
         "team": "Winnipeg Jets",
@@ -443,11 +443,11 @@
       {
         "team": "Los Angeles Kings",
         "rank": 4,
-        "wins": 11,
+        "wins": 12,
         "losses": 14,
-        "win_pct": 0.44,
-        "points": 24,
-        "points_pct": 0.48
+        "win_pct": 0.462,
+        "points": 26,
+        "points_pct": 0.5
       },
       {
         "team": "Anaheim Ducks",
@@ -480,10 +480,10 @@
         "team": "Vancouver Canucks",
         "rank": 8,
         "wins": 5,
-        "losses": 25,
-        "win_pct": 0.167,
+        "losses": 26,
+        "win_pct": 0.161,
         "points": 12,
-        "points_pct": 0.2
+        "points_pct": 0.194
       }
     ],
     "Atlantic": [
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-06 05:38 UTC"
+  "current_field_updated": "2026-12-06 15:36 UTC"
 }
