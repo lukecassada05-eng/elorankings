@@ -3024,6 +3024,33 @@ window.initSportPage = function(CFG) {
       '<div class="pc-rooting-list">' + cards + '</div></div>';
   }
 
+  // "Teams to root against" — a TEAM-level complement to bsRootingGames()
+  // above, not a replacement for it (see R/update_cbb_bracket_sim.R's own
+  // comment on team_root_against() for the full reasoning): instead of
+  // one specific remaining game, each card here names another candidate
+  // team whose simply MAKING the NCAA Tournament field at all — however
+  // that happens, regular season or its own conference tournament run —
+  // correlates with a worse average seed for this team. Degrades
+  // gracefully (renders nothing) for a JSON written before this shipped,
+  // same pattern as every other optional field on this tab.
+  function bsRootAgainst(t) {
+    var items = t.root_against || [];
+    if (!items.length) return '';
+    var cards = items.map(function(g) {
+      var gained = (g.spots_gained == null) ? '' :
+        '<span class="pc-rooting-date" style="color:var(--accent)">+' + g.spots_gained.toFixed(1) + ' seed spot' + (g.spots_gained === 1 ? '' : 's') + '</span>';
+      return '<div class="pc-rooting-card">' +
+        '<div class="pc-rooting-desc">Root against <b>' + pcEsc(g.team) + '</b> making the field' + gained + '</div>' +
+        '<div class="pc-rooting-odds">' +
+          '<div class="pc-branch"><div class="pc-branch-lbl">If ' + pcEsc(g.team) + ' misses</div><div class="pc-branch-pct hi">Seed ' + bsSeedFmt(g.seed_if_misses_field) + '</div></div>' +
+          '<div class="pc-branch"><div class="pc-branch-lbl">If ' + pcEsc(g.team) + ' makes it</div><div class="pc-branch-pct">Seed ' + bsSeedFmt(g.seed_if_makes_field) + '</div></div>' +
+        '</div></div>';
+    }).join('');
+    return '<div class="pc-scenario-full">' +
+      '<div class="pc-scenario-ccg-note">Other teams whose own tournament fate most affects <b>' + pcEsc(t.team) + '</b> — covers conference-tournament runs too, ranked by average seed spots gained (top 5):</div>' +
+      '<div class="pc-rooting-list">' + cards + '</div></div>';
+  }
+
   function bsScenarioRowHtml(t) {
     // Note: .pc-scenario-wrap is a fixed 2-column grid (see its CSS) —
     // used here for the two genuinely paired panels (text + remaining
@@ -3036,7 +3063,8 @@ window.initSportPage = function(CFG) {
       '<div style="margin-top:0.85rem;padding-top:0.85rem;border-top:1px solid var(--border)">' +
       '<div class="pc-scenario-lbl">Seed range</div>' + bsSeedChart(t) +
       '</div>' +
-      bsRootingGames(t);
+      bsRootingGames(t) +
+      bsRootAgainst(t);
   }
 
   function bsWireInteractions(bj) {
