@@ -586,6 +586,52 @@ if (n_rem_games > 0) {
   cnt_away_infield <- matrix(numeric(0), nrow = 0, ncol = NC, dimnames = list(NULL, candidates))
 }
 
+# ── "Teams to root against" — a TEAM-level complement to the per-game
+# rooting cards above, not a replacement for them. The per-game cards
+# only cover a team's own remaining REGULAR-SEASON schedule — they can't
+# say anything about another bubble team's upcoming conference
+# tournament run, since who that team will even play in its own
+# tournament isn't known yet (and is itself being simulated, trial by
+# trial, inside this same script). "Root against Team X" sidesteps that
+# entirely: instead of conditioning on one specific game's outcome, this
+# conditions on whether candidate X makes the field AT ALL that trial —
+# which already reflects X's ENTIRE remaining run, regular season and
+# conference tournament combined, however many games that turns out to
+# be, win or lose. The question answered is "across every simulated
+# season, when Team X is the one that makes the NCAA Tournament field
+# (vs. when it isn't), how does MY OWN average seed change?" — same
+# seed-spots-gained framing as the per-game cards, just conditioned on
+# an opponent's field status instead of one game's winner.
+#
+# Same matrix-multiply trick as the per-game version above, just run
+# against field_mat/seed_mat directly instead of against `outcomes`:
+# t(field_mat) %*% field_mat gives, for every (X, team) pair, the trial
+# count where BOTH made the field — exactly the "X in" denominator team_
+# rooting_games() gets from `O %*% field_mat` for a single game. The
+# complementary "X missed the field" sums/counts fall out for free by
+# subtracting from each team's own column total (fc_vec/seed_sum), since
+# summing over ALL trials and summing over "X made the field" trials
+# differ by exactly "X missed the field" trials — no second matrix
+# multiply needed.
+field_mat_num <- field_mat * 1
+cnt_both_in       <- t(field_mat_num) %*% field_mat_num   # [X, team]: trials where X and team both made the field
+sum_seed_if_X_in  <- t(field_mat_num) %*% seed_mat        # [X, team]: team's seed-sum over trials where X made the field
+fc_vec        <- colSums(field_mat_num)                   # trials each team made the field (== `fc` in teams_json below)
+total_seed_vec<- colSums(seed_mat)                        # each team's seed-sum over ALL trials (== seed_sum)
+
+cnt_X_out_team_in <- matrix(fc_vec, nrow = NC, ncol = NC, byrow = TRUE,
+                             dimnames = list(candidates, candidates)) - cnt_both_in
+sum_seed_if_X_out <- matrix(total_seed_vec, nrow = NC, ncol = NC, byrow = TRUE,
+                             dimnames = list(candidates, candidates)) - sum_seed_if_X_in
+
+avg_seed_if_X_in  <- sum_seed_if_X_in  / pmax(1, cnt_both_in)
+avg_seed_if_X_out <- sum_seed_if_X_out / pmax(1, cnt_X_out_team_in)
+
+# Same thin-sample guard as MIN_SEED_TRIALS below, applied here too (used
+# before that constant is defined, so repeated rather than shared — both
+# equal the same 1%-of-trials floor).
+MIN_ROOT_AGAINST_TRIALS <- max(20, round(N_TRIALS * 0.01))
+
 # A near-lock-vs-near-lock game (either side winning >97%+ of the time)
 # has a thin, noisy "if the favorite actually lost" branch — averaging
 # seed over a handful of fluke in-field trials produces a huge-looking
@@ -632,6 +678,40 @@ team_rooting_games <- function(team) {
   }))
 }
 
+# "Teams to root against" — see the big comment above avg_seed_if_X_in/
+# avg_seed_if_X_out for the full mechanics. Only ever surfaces a team X
+# whose making the field is correlated with a WORSE average seed for
+# `team` (never the reverse — if X missing the field would hurt `team`,
+# that's "root FOR X", a different list this doesn't build, since the
+# ask here was specifically for who to root against). Same top-5-by-
+# magnitude cutoff and thin-sample floor as team_rooting_games() above.
+team_root_against <- function(team) {
+  others <- setdiff(candidates, team)
+  if (!length(others)) return(list())
+  cnt_in  <- cnt_both_in[others, team]
+  cnt_out <- cnt_X_out_team_in[others, team]
+  eligible <- others[cnt_in >= MIN_ROOT_AGAINST_TRIALS & cnt_out >= MIN_ROOT_AGAINST_TRIALS]
+  if (!length(eligible)) return(list())
+  seed_if_in  <- avg_seed_if_X_in[eligible, team]
+  seed_if_out <- avg_seed_if_X_out[eligible, team]
+  # Positive spots_gained means `team`'s average seed is WORSE (higher
+  # seed number) in trials where X made the field than in trials where
+  # it didn't — i.e. rooting against X (wanting it OUT of the field)
+  # helps `team`. Negative means the opposite (X missing would hurt
+  # `team`) — excluded here on purpose, see comment above.
+  spots_gained <- seed_if_in - seed_if_out
+  helps_vec <- setNames(spots_gained, eligible)
+  helps_vec <- helps_vec[helps_vec > 0]
+  if (!length(helps_vec)) return(list())
+  keep <- names(sort(helps_vec, decreasing = TRUE))[seq_len(min(5L, length(helps_vec)))]
+  unname(lapply(keep, function(x) {
+    list(team = x,
+         seed_if_misses_field = round(unname(avg_seed_if_X_out[x, team]), 2),
+         seed_if_makes_field  = round(unname(avg_seed_if_X_in[x, team]), 2),
+         spots_gained         = round(unname(helps_vec[x]), 2))
+  }))
+}
+
 team_remaining_games <- function(team) {
   n <- team_n_remaining[[team]]
   if (n == 0) return(list())
@@ -672,6 +752,7 @@ teams_json <- lapply(candidates, function(tm) {
     seed_probs = lapply(1:16, function(s) list(seed = s, pct = round(seed_bucket[tm, s] / N_TRIALS, 4))),
     remaining_games = team_remaining_games(tm),
     rooting_games = team_rooting_games(tm),
+    root_against = team_root_against(tm),
     scenario = list(
       games_remaining = team_n_remaining[[tm]],
       win_out_pct = {
@@ -704,7 +785,11 @@ out_json <- list(
     "First Four slotting logic as the deterministic bracket shown elsewhere on this tab. Rooting-interest games ",
     "are ranked by average seed spots gained — e.g. a value of 1.0 means that result is worth about one full ",
     "seed line (a 2 seed instead of a 3, on average), computed only across simulated seasons where the team ",
-    "makes the field either way."
+    "makes the field either way. 'Teams to root against' extends the same idea from one specific game to ",
+    "another team's entire remaining season (regular season and conference tournament combined): it compares, ",
+    "across every simulated season, this team's average seed when that other team DOES make the field against ",
+    "its average seed when that other team DOESN'T — so it covers a bubble rival's conference tournament run ",
+    "even though no specific future matchup for it can be pinned down yet."
   ),
   teams = teams_json
 )

@@ -805,6 +805,46 @@ for (s in SEASONS) {
     # than its margin-based schedule-adjusted profile predicted") — NOT a
     # per-game rate the way KenPom displays his own version.
     out$luck <- round(ifelse(is.na(luck_vec[out$team]), NA_real_, luck_vec[out$team]), 1)
+
+    # ── Volatility (CSV-only — not surfaced on the site) ──────────────
+    # How "up and down" a team's performance is, night to night — a
+    # genuinely different question from both Luck and Momentum above,
+    # which are both about whether results deviate from expectation ON
+    # AVERAGE (and in which direction, positive or negative). A team can
+    # have zero luck and zero momentum — performing exactly at its
+    # expected level, recently and all season — while still blowing good
+    # teams out one night and getting blown out by bad teams the next, if
+    # those swings cancel out on average. Volatility is the SPREAD of
+    # that game-to-game surprise, not its sign or its mean.
+    #
+    # Reuses margin_rating (already fully converged above for Luck) as
+    # the "true level" baseline — no new iterative fit needed. For any
+    # single game, margin_rating[team] - margin_rating[opponent] IS the
+    # model's predicted point margin for that exact matchup (literally
+    # what the fixed-point iteration above converges every team's rating
+    # toward, on average, across its games — see the "step"/"new_rating"
+    # loop a few lines up). The residual — that game's actual margin
+    # minus its predicted margin — is how much a single game over- or
+    # under-performed the team's own true level. Volatility is just the
+    # standard deviation of those residuals across a team's season:
+    # small = plays to its level every night (whatever that level is);
+    # large = live-by-the-sword, genuinely live-by-the-sword inconsistent.
+    #
+    # Needs at least VOLATILITY_MIN_GAMES games before a spread estimate
+    # means anything. This is deliberately a lower bar than Momentum's
+    # 12-game window — that figure is a RECENT-form requirement (needs
+    # enough games left over to call the window "recent" vs. "the whole
+    # season"), which doesn't apply here: this is a season-long spread,
+    # not a last-N-games trend, so it only needs enough games for a
+    # stdev to be a reasonable estimate at all.
+    VOLATILITY_MIN_GAMES <- 8
+    margin_residual <- margin_edge_val -
+      (margin_rating[margin_edge_team] - margin_rating[margin_edge_opp])
+    volatility_vec_raw <- tapply(margin_residual, margin_edge_team, function(r) {
+      if (length(r) >= VOLATILITY_MIN_GAMES) sd(r) else NA_real_
+    })
+    volatility_vec <- setNames(as.numeric(volatility_vec_raw), names(volatility_vec_raw))
+    out$volatility <- round(ifelse(is.na(volatility_vec[out$team]), NA_real_, volatility_vec[out$team]), 1)
   } else {
     # No games at all before the cutoff (e.g. a data gap) — fall back to
     # the live numbers rather than writing NA into a brand-new column.
@@ -815,9 +855,11 @@ for (s in SEASONS) {
     out$pre_tourney_losses       <- out$losses
     out$pre_tourney_games_played <- out$games_played
     out$pre_tourney_record       <- out$record
-    # No pre-cutoff games means no "recent form"/"luck" to compute either.
-    out$momentum <- NA_real_
-    out$luck     <- NA_real_
+    # No pre-cutoff games means no "recent form"/"luck"/"volatility" to
+    # compute either.
+    out$momentum   <- NA_real_
+    out$luck       <- NA_real_
+    out$volatility <- NA_real_
   }
 
   # ── Conference fallback: carry forward last season's conference ───────
