@@ -273,18 +273,18 @@
         "win_pct": 0.917
       },
       {
-        "team": "LA",
+        "team": "SEA",
         "rank": 2,
         "wins": 7,
         "losses": 5,
         "win_pct": 0.583
       },
       {
-        "team": "SEA",
+        "team": "LA",
         "rank": 3,
-        "wins": 6,
+        "wins": 7,
         "losses": 5,
-        "win_pct": 0.545
+        "win_pct": 0.583
       },
       {
         "team": "ARI",
@@ -493,8 +493,8 @@
         "team": "DAL",
         "rank": 3,
         "wins": 5,
-        "losses": 7,
-        "win_pct": 0.417
+        "losses": 8,
+        "win_pct": 0.385
       },
       {
         "team": "PHI",
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-07 18:42 UTC"
+  "current_field_updated": "2026-12-08 06:41 UTC"
 }

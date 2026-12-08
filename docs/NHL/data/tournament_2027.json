@@ -71,17 +71,17 @@
       "note": "Conference wildcard"
     },
     {
-      "team": "Montreal Canadiens",
+      "team": "Washington Capitals",
       "conference": "Eastern",
-      "division": "Atlantic",
+      "division": "Metropolitan",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "Washington Capitals",
+      "team": "Montreal Canadiens",
       "conference": "Eastern",
-      "division": "Metropolitan",
+      "division": "Atlantic",
       "seed": null,
       "status": "outside",
       "note": null
@@ -95,17 +95,17 @@
       "note": null
     },
     {
-      "team": "Toronto Maple Leafs",
+      "team": "Columbus Blue Jackets",
       "conference": "Eastern",
-      "division": "Atlantic",
+      "division": "Metropolitan",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "Columbus Blue Jackets",
+      "team": "Toronto Maple Leafs",
       "conference": "Eastern",
-      "division": "Metropolitan",
+      "division": "Atlantic",
       "seed": null,
       "status": "outside",
       "note": null
@@ -277,47 +277,47 @@
       {
         "team": "New Jersey Devils",
         "rank": 2,
-        "wins": 22,
+        "wins": 23,
         "losses": 8,
-        "win_pct": 0.733,
-        "points": 44,
-        "points_pct": 0.733
+        "win_pct": 0.742,
+        "points": 46,
+        "points_pct": 0.742
       },
       {
         "team": "New York Islanders",
         "rank": 3,
         "wins": 14,
-        "losses": 14,
-        "win_pct": 0.5,
-        "points": 33,
-        "points_pct": 0.589
+        "losses": 15,
+        "win_pct": 0.483,
+        "points": 34,
+        "points_pct": 0.586
       },
       {
         "team": "New York Rangers",
         "rank": 4,
         "wins": 14,
-        "losses": 12,
-        "win_pct": 0.538,
+        "losses": 13,
+        "win_pct": 0.519,
         "points": 29,
-        "points_pct": 0.558
+        "points_pct": 0.537
       },
       {
         "team": "Washington Capitals",
         "rank": 5,
-        "wins": 14,
+        "wins": 15,
         "losses": 13,
-        "win_pct": 0.519,
-        "points": 28,
-        "points_pct": 0.519
+        "win_pct": 0.536,
+        "points": 30,
+        "points_pct": 0.536
       },
       {
         "team": "Columbus Blue Jackets",
         "rank": 6,
-        "wins": 11,
+        "wins": 12,
         "losses": 15,
-        "win_pct": 0.423,
-        "points": 23,
-        "points_pct": 0.442
+        "win_pct": 0.444,
+        "points": 25,
+        "points_pct": 0.463
       },
       {
         "team": "Philadelphia Flyers",
@@ -351,11 +351,11 @@
       {
         "team": "Colorado Avalanche",
         "rank": 2,
-        "wins": 18,
+        "wins": 19,
         "losses": 10,
-        "win_pct": 0.643,
-        "points": 39,
-        "points_pct": 0.696
+        "win_pct": 0.655,
+        "points": 41,
+        "points_pct": 0.707
       },
       {
         "team": "Dallas Stars",
@@ -480,10 +480,10 @@
         "team": "Vancouver Canucks",
         "rank": 8,
         "wins": 5,
-        "losses": 26,
-        "win_pct": 0.161,
+        "losses": 27,
+        "win_pct": 0.156,
         "points": 12,
-        "points_pct": 0.194
+        "points_pct": 0.188
       }
     ],
     "Atlantic": [
@@ -500,10 +500,10 @@
         "team": "Tampa Bay Lightning",
         "rank": 2,
         "wins": 17,
-        "losses": 11,
-        "win_pct": 0.607,
-        "points": 36,
-        "points_pct": 0.643
+        "losses": 12,
+        "win_pct": 0.586,
+        "points": 37,
+        "points_pct": 0.638
       },
       {
         "team": "Boston Bruins",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-07 18:42 UTC"
+  "current_field_updated": "2026-12-08 06:41 UTC"
 }
