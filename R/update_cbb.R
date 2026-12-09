@@ -845,6 +845,48 @@ for (s in SEASONS) {
     })
     volatility_vec <- setNames(as.numeric(volatility_vec_raw), names(volatility_vec_raw))
     out$volatility <- round(ifelse(is.na(volatility_vec[out$team]), NA_real_, volatility_vec[out$team]), 1)
+
+    # volatility_pos / volatility_neg split the single volatility number
+    # above by which DIRECTION a game's surprise ran, using the exact same
+    # per-game residuals (no new model, no re-fit). "Positive" here means
+    # the team outplayed margin_rating's prediction for that game (not
+    # necessarily a win — a 2-point win when the model expected a 15-point
+    # blowout is still a NEGATIVE residual); "negative" means it underplayed
+    # its own level that night (not necessarily a loss). Each is the RMS
+    # (root-mean-square) size of the residuals on that side only — the
+    # typical size of an overperformance, and the typical size of an
+    # underperformance, measured separately instead of collapsed into one
+    # symmetric stdev:
+    #   high volatility_pos, low volatility_neg  = explosive upside, rarely
+    #                                               falls far below its level
+    #   low volatility_pos, high volatility_neg   = steady on good nights,
+    #                                               occasional bad collapse
+    #   both high                                 = the original volatility
+    #                                               picture, genuinely wild
+    #                                               both ways
+    # VOLATILITY_MIN_GAMES still gates whether a team gets a split at all
+    # (same as plain volatility, since splitting needs at least as much
+    # data as the whole did); VOLATILITY_MIN_GAMES_PER_SIDE additionally
+    # requires enough games ON THAT SIDE specifically, since a team that
+    # rarely (or never) underperforms will have very few negative
+    # residuals even with a long, well-sampled season, and an RMS over 1-2
+    # games isn't a real estimate of "typical size."
+    VOLATILITY_MIN_GAMES_PER_SIDE <- 4
+    rms <- function(x) sqrt(mean(x^2))
+    volatility_pos_raw <- tapply(margin_residual, margin_edge_team, function(r) {
+      if (length(r) < VOLATILITY_MIN_GAMES) return(NA_real_)
+      pos <- r[r > 0]
+      if (length(pos) >= VOLATILITY_MIN_GAMES_PER_SIDE) rms(pos) else NA_real_
+    })
+    volatility_neg_raw <- tapply(margin_residual, margin_edge_team, function(r) {
+      if (length(r) < VOLATILITY_MIN_GAMES) return(NA_real_)
+      neg <- r[r < 0]
+      if (length(neg) >= VOLATILITY_MIN_GAMES_PER_SIDE) rms(neg) else NA_real_
+    })
+    volatility_pos_vec <- setNames(as.numeric(volatility_pos_raw), names(volatility_pos_raw))
+    volatility_neg_vec <- setNames(as.numeric(volatility_neg_raw), names(volatility_neg_raw))
+    out$volatility_pos <- round(ifelse(is.na(volatility_pos_vec[out$team]), NA_real_, volatility_pos_vec[out$team]), 1)
+    out$volatility_neg <- round(ifelse(is.na(volatility_neg_vec[out$team]), NA_real_, volatility_neg_vec[out$team]), 1)
   } else {
     # No games at all before the cutoff (e.g. a data gap) — fall back to
     # the live numbers rather than writing NA into a brand-new column.
@@ -860,6 +902,8 @@ for (s in SEASONS) {
     out$momentum   <- NA_real_
     out$luck       <- NA_real_
     out$volatility <- NA_real_
+    out$volatility_pos <- NA_real_
+    out$volatility_neg <- NA_real_
   }
 
   # ── Conference fallback: carry forward last season's conference ───────
