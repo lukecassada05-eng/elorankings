@@ -231,7 +231,7 @@
       "note": null
     },
     {
-      "team": "San Jose Sharks",
+      "team": "Calgary Flames",
       "conference": "Western",
       "division": "Pacific",
       "seed": null,
@@ -239,7 +239,7 @@
       "note": null
     },
     {
-      "team": "Calgary Flames",
+      "team": "San Jose Sharks",
       "conference": "Western",
       "division": "Pacific",
       "seed": null,
@@ -277,11 +277,11 @@
       {
         "team": "New Jersey Devils",
         "rank": 2,
-        "wins": 23,
+        "wins": 24,
         "losses": 8,
-        "win_pct": 0.742,
-        "points": 46,
-        "points_pct": 0.742
+        "win_pct": 0.75,
+        "points": 48,
+        "points_pct": 0.75
       },
       {
         "team": "New York Islanders",
@@ -369,11 +369,11 @@
       {
         "team": "Los Angeles Kings",
         "rank": 4,
-        "wins": 12,
+        "wins": 13,
         "losses": 14,
-        "win_pct": 0.462,
-        "points": 26,
-        "points_pct": 0.5
+        "win_pct": 0.481,
+        "points": 28,
+        "points_pct": 0.519
       },
       {
         "team": "Anaheim Ducks",
@@ -385,22 +385,22 @@
         "points_pct": 0.469
       },
       {
-        "team": "San Jose Sharks",
-        "rank": 6,
-        "wins": 14,
-        "losses": 20,
-        "win_pct": 0.412,
-        "points": 31,
-        "points_pct": 0.456
-      },
-      {
         "team": "Calgary Flames",
-        "rank": 7,
+        "rank": 6,
         "wins": 13,
         "losses": 18,
         "win_pct": 0.419,
         "points": 28,
         "points_pct": 0.452
+      },
+      {
+        "team": "San Jose Sharks",
+        "rank": 7,
+        "wins": 14,
+        "losses": 21,
+        "win_pct": 0.4,
+        "points": 31,
+        "points_pct": 0.443
       },
       {
         "team": "Vancouver Canucks",
@@ -434,11 +434,11 @@
       {
         "team": "Dallas Stars",
         "rank": 3,
-        "wins": 17,
+        "wins": 18,
         "losses": 11,
-        "win_pct": 0.607,
-        "points": 36,
-        "points_pct": 0.643
+        "win_pct": 0.621,
+        "points": 38,
+        "points_pct": 0.655
       },
       {
         "team": "Nashville Predators",
@@ -545,21 +545,21 @@
         "team": "Toronto Maple Leafs",
         "rank": 7,
         "wins": 10,
-        "losses": 18,
-        "win_pct": 0.357,
+        "losses": 19,
+        "win_pct": 0.345,
         "points": 25,
-        "points_pct": 0.446
+        "points_pct": 0.431
       },
       {
         "team": "Detroit Red Wings",
         "rank": 8,
         "wins": 10,
-        "losses": 18,
-        "win_pct": 0.357,
+        "losses": 19,
+        "win_pct": 0.345,
         "points": 22,
-        "points_pct": 0.393
+        "points_pct": 0.379
       }
     ]
   },
-  "current_field_updated": "2026-12-10 00:24 UTC"
+  "current_field_updated": "2026-12-10 12:59 UTC"
 }
