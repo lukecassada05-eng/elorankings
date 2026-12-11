@@ -55,17 +55,17 @@
       "note": "Wildcard"
     },
     {
-      "team": "NE",
+      "team": "CLE",
       "conference": "AFC",
-      "division": "AFC East",
+      "division": "AFC North",
       "seed": 7,
       "status": "wildcard",
       "note": "Wildcard"
     },
     {
-      "team": "CLE",
+      "team": "NE",
       "conference": "AFC",
-      "division": "AFC North",
+      "division": "AFC East",
       "seed": null,
       "status": "outside",
       "note": null
@@ -167,7 +167,7 @@
       "note": "Division winner"
     },
     {
-      "team": "DET",
+      "team": "MIN",
       "conference": "NFC",
       "division": "NFC North",
       "seed": 5,
@@ -175,7 +175,7 @@
       "note": "Wildcard"
     },
     {
-      "team": "MIN",
+      "team": "DET",
       "conference": "NFC",
       "division": "NFC North",
       "seed": 6,
@@ -306,8 +306,8 @@
         "team": "NE",
         "rank": 2,
         "wins": 7,
-        "losses": 5,
-        "win_pct": 0.583
+        "losses": 6,
+        "win_pct": 0.538
       },
       {
         "team": "NYJ",
@@ -333,14 +333,14 @@
         "win_pct": 0.833
       },
       {
-        "team": "DET",
+        "team": "MIN",
         "rank": 2,
-        "wins": 9,
+        "wins": 10,
         "losses": 3,
-        "win_pct": 0.75
+        "win_pct": 0.769
       },
       {
-        "team": "MIN",
+        "team": "DET",
         "rank": 3,
         "wins": 9,
         "losses": 3,
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-10 12:59 UTC"
+  "current_field_updated": "2026-12-11 07:57 UTC"
 }
