@@ -175,7 +175,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Los Angeles Kings",
+      "team": "Seattle Kraken",
       "conference": "Western",
       "division": "Pacific",
       "seed": 3,
@@ -215,7 +215,7 @@
       "note": null
     },
     {
-      "team": "Seattle Kraken",
+      "team": "Los Angeles Kings",
       "conference": "Western",
       "division": "Pacific",
       "seed": null,
@@ -231,7 +231,7 @@
       "note": null
     },
     {
-      "team": "Calgary Flames",
+      "team": "San Jose Sharks",
       "conference": "Western",
       "division": "Pacific",
       "seed": null,
@@ -239,7 +239,7 @@
       "note": null
     },
     {
-      "team": "San Jose Sharks",
+      "team": "Calgary Flames",
       "conference": "Western",
       "division": "Pacific",
       "seed": null,
@@ -268,11 +268,11 @@
       {
         "team": "Carolina Hurricanes",
         "rank": 1,
-        "wins": 23,
+        "wins": 24,
         "losses": 6,
-        "win_pct": 0.793,
-        "points": 48,
-        "points_pct": 0.828
+        "win_pct": 0.8,
+        "points": 50,
+        "points_pct": 0.833
       },
       {
         "team": "New Jersey Devils",
@@ -287,10 +287,10 @@
         "team": "New York Islanders",
         "rank": 3,
         "wins": 14,
-        "losses": 16,
-        "win_pct": 0.467,
-        "points": 34,
-        "points_pct": 0.567
+        "losses": 17,
+        "win_pct": 0.452,
+        "points": 35,
+        "points_pct": 0.565
       },
       {
         "team": "Washington Capitals",
@@ -304,11 +304,11 @@
       {
         "team": "New York Rangers",
         "rank": 5,
-        "wins": 14,
+        "wins": 15,
         "losses": 14,
-        "win_pct": 0.5,
-        "points": 29,
-        "points_pct": 0.518
+        "win_pct": 0.517,
+        "points": 31,
+        "points_pct": 0.534
       },
       {
         "team": "Columbus Blue Jackets",
@@ -322,11 +322,11 @@
       {
         "team": "Philadelphia Flyers",
         "rank": 7,
-        "wins": 10,
+        "wins": 11,
         "losses": 22,
-        "win_pct": 0.312,
-        "points": 26,
-        "points_pct": 0.406
+        "win_pct": 0.333,
+        "points": 28,
+        "points_pct": 0.424
       },
       {
         "team": "Pittsburgh Penguins",
@@ -358,22 +358,22 @@
         "points_pct": 0.656
       },
       {
-        "team": "Los Angeles Kings",
-        "rank": 3,
-        "wins": 13,
-        "losses": 14,
-        "win_pct": 0.481,
-        "points": 28,
-        "points_pct": 0.519
-      },
-      {
         "team": "Seattle Kraken",
-        "rank": 4,
+        "rank": 3,
         "wins": 14,
         "losses": 16,
         "win_pct": 0.467,
         "points": 31,
         "points_pct": 0.517
+      },
+      {
+        "team": "Los Angeles Kings",
+        "rank": 4,
+        "wins": 13,
+        "losses": 15,
+        "win_pct": 0.464,
+        "points": 28,
+        "points_pct": 0.5
       },
       {
         "team": "Anaheim Ducks",
@@ -385,22 +385,22 @@
         "points_pct": 0.485
       },
       {
-        "team": "Calgary Flames",
+        "team": "San Jose Sharks",
         "rank": 6,
-        "wins": 14,
-        "losses": 18,
-        "win_pct": 0.438,
-        "points": 30,
-        "points_pct": 0.469
+        "wins": 15,
+        "losses": 21,
+        "win_pct": 0.417,
+        "points": 33,
+        "points_pct": 0.458
       },
       {
-        "team": "San Jose Sharks",
+        "team": "Calgary Flames",
         "rank": 7,
         "wins": 14,
-        "losses": 21,
-        "win_pct": 0.4,
-        "points": 31,
-        "points_pct": 0.443
+        "losses": 19,
+        "win_pct": 0.424,
+        "points": 30,
+        "points_pct": 0.455
       },
       {
         "team": "Vancouver Canucks",
@@ -554,12 +554,12 @@
         "team": "Detroit Red Wings",
         "rank": 8,
         "wins": 10,
-        "losses": 19,
-        "win_pct": 0.345,
-        "points": 22,
-        "points_pct": 0.379
+        "losses": 20,
+        "win_pct": 0.333,
+        "points": 23,
+        "points_pct": 0.383
       }
     ]
   },
-  "current_field_updated": "2026-12-12 02:37 UTC"
+  "current_field_updated": "2026-12-12 18:19 UTC"
 }
