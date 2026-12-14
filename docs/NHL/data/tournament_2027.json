@@ -268,11 +268,11 @@
       {
         "team": "Carolina Hurricanes",
         "rank": 1,
-        "wins": 24,
+        "wins": 25,
         "losses": 6,
-        "win_pct": 0.8,
-        "points": 50,
-        "points_pct": 0.833
+        "win_pct": 0.806,
+        "points": 52,
+        "points_pct": 0.839
       },
       {
         "team": "New Jersey Devils",
@@ -444,10 +444,10 @@
         "team": "Boston Bruins",
         "rank": 4,
         "wins": 17,
-        "losses": 13,
-        "win_pct": 0.567,
+        "losses": 14,
+        "win_pct": 0.548,
         "points": 35,
-        "points_pct": 0.583
+        "points_pct": 0.565
       },
       {
         "team": "Montreal Canadiens",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-13 07:48 UTC"
+  "current_field_updated": "2026-12-14 01:01 UTC"
 }

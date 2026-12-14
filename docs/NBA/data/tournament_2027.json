@@ -63,14 +63,6 @@
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
     },
     {
-      "team": "Toronto Raptors",
-      "conference": "Eastern",
-      "division": "Atlantic",
-      "seed": null,
-      "status": "play_in",
-      "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
-    },
-    {
       "team": "Chicago Bulls",
       "conference": "Eastern",
       "division": "Central",
@@ -79,7 +71,7 @@
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
     },
     {
-      "team": "Brooklyn Nets",
+      "team": "Toronto Raptors",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": null,
@@ -90,6 +82,14 @@
       "team": "Cleveland Cavaliers",
       "conference": "Eastern",
       "division": "Central",
+      "seed": null,
+      "status": "play_in",
+      "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
+    },
+    {
+      "team": "Brooklyn Nets",
+      "conference": "Eastern",
+      "division": "Atlantic",
       "seed": null,
       "status": "outside",
       "note": null
@@ -289,9 +289,9 @@
       {
         "team": "Boston Celtics",
         "rank": 1,
-        "wins": 21,
+        "wins": 22,
         "losses": 8,
-        "win_pct": 0.724
+        "win_pct": 0.733
       },
       {
         "team": "Philadelphia 76ers",
@@ -311,15 +311,15 @@
         "team": "Toronto Raptors",
         "rank": 4,
         "wins": 12,
-        "losses": 16,
-        "win_pct": 0.429
+        "losses": 17,
+        "win_pct": 0.414
       },
       {
         "team": "Brooklyn Nets",
         "rank": 5,
         "wins": 11,
-        "losses": 16,
-        "win_pct": 0.407
+        "losses": 17,
+        "win_pct": 0.393
       }
     ],
     "Northwest": [
@@ -347,9 +347,9 @@
       {
         "team": "Oklahoma City Thunder",
         "rank": 4,
-        "wins": 13,
+        "wins": 14,
         "losses": 16,
-        "win_pct": 0.448
+        "win_pct": 0.467
       },
       {
         "team": "Utah Jazz",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-13 07:48 UTC"
+  "current_field_updated": "2026-12-14 01:01 UTC"
 }
