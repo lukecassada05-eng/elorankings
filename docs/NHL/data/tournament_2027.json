@@ -304,20 +304,20 @@
       {
         "team": "New York Rangers",
         "rank": 5,
-        "wins": 15,
+        "wins": 16,
         "losses": 14,
-        "win_pct": 0.517,
-        "points": 31,
-        "points_pct": 0.534
+        "win_pct": 0.533,
+        "points": 33,
+        "points_pct": 0.55
       },
       {
         "team": "Columbus Blue Jackets",
         "rank": 6,
         "wins": 13,
-        "losses": 16,
-        "win_pct": 0.448,
+        "losses": 17,
+        "win_pct": 0.433,
         "points": 27,
-        "points_pct": 0.466
+        "points_pct": 0.45
       },
       {
         "team": "Philadelphia Flyers",
@@ -369,11 +369,11 @@
       {
         "team": "Anaheim Ducks",
         "rank": 4,
-        "wins": 15,
+        "wins": 16,
         "losses": 19,
-        "win_pct": 0.441,
-        "points": 33,
-        "points_pct": 0.485
+        "win_pct": 0.457,
+        "points": 35,
+        "points_pct": 0.5
       },
       {
         "team": "Los Angeles Kings",
@@ -434,11 +434,11 @@
       {
         "team": "Tampa Bay Lightning",
         "rank": 3,
-        "wins": 17,
+        "wins": 18,
         "losses": 14,
-        "win_pct": 0.548,
-        "points": 38,
-        "points_pct": 0.613
+        "win_pct": 0.562,
+        "points": 40,
+        "points_pct": 0.625
       },
       {
         "team": "Boston Bruins",
@@ -471,10 +471,10 @@
         "team": "Toronto Maple Leafs",
         "rank": 7,
         "wins": 11,
-        "losses": 19,
-        "win_pct": 0.367,
+        "losses": 20,
+        "win_pct": 0.355,
         "points": 27,
-        "points_pct": 0.45
+        "points_pct": 0.435
       },
       {
         "team": "Detroit Red Wings",
@@ -536,10 +536,10 @@
         "team": "St. Louis Blues",
         "rank": 6,
         "wins": 16,
-        "losses": 16,
-        "win_pct": 0.5,
+        "losses": 17,
+        "win_pct": 0.485,
         "points": 35,
-        "points_pct": 0.547
+        "points_pct": 0.53
       },
       {
         "team": "Winnipeg Jets",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-14 01:01 UTC"
+  "current_field_updated": "2026-12-14 18:51 UTC"
 }

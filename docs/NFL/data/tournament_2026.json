@@ -183,7 +183,7 @@
       "note": "Wildcard"
     },
     {
-      "team": "LA",
+      "team": "SEA",
       "conference": "NFC",
       "division": "NFC West",
       "seed": 7,
@@ -191,17 +191,17 @@
       "note": "Wildcard"
     },
     {
-      "team": "GB",
+      "team": "LA",
       "conference": "NFC",
-      "division": "NFC North",
+      "division": "NFC West",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "SEA",
+      "team": "GB",
       "conference": "NFC",
-      "division": "NFC West",
+      "division": "NFC North",
       "seed": null,
       "status": "outside",
       "note": null
@@ -268,23 +268,23 @@
       {
         "team": "SF",
         "rank": 1,
-        "wins": 11,
+        "wins": 12,
         "losses": 1,
-        "win_pct": 0.917
+        "win_pct": 0.923
       },
       {
         "team": "SEA",
         "rank": 2,
-        "wins": 7,
+        "wins": 8,
         "losses": 5,
-        "win_pct": 0.583
+        "win_pct": 0.615
       },
       {
         "team": "LA",
         "rank": 3,
         "wins": 7,
-        "losses": 5,
-        "win_pct": 0.583
+        "losses": 6,
+        "win_pct": 0.538
       },
       {
         "team": "ARI",
@@ -298,9 +298,9 @@
       {
         "team": "BUF",
         "rank": 1,
-        "wins": 10,
+        "wins": 11,
         "losses": 2,
-        "win_pct": 0.833
+        "win_pct": 0.846
       },
       {
         "team": "NE",
@@ -350,8 +350,8 @@
         "team": "GB",
         "rank": 4,
         "wins": 7,
-        "losses": 5,
-        "win_pct": 0.583
+        "losses": 6,
+        "win_pct": 0.538
       }
     ],
     "AFC West": [
@@ -479,8 +479,8 @@
         "team": "NYG",
         "rank": 1,
         "wins": 7,
-        "losses": 4,
-        "win_pct": 0.636
+        "losses": 5,
+        "win_pct": 0.583
       },
       {
         "team": "WAS",
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-14 01:01 UTC"
+  "current_field_updated": "2026-12-14 18:51 UTC"
 }
