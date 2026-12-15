@@ -23,17 +23,17 @@
       "note": "Division winner"
     },
     {
-      "team": "CIN",
+      "team": "JAX",
       "conference": "AFC",
-      "division": "AFC North",
+      "division": "AFC South",
       "seed": 3,
       "status": "division_winner",
       "note": "Division winner"
     },
     {
-      "team": "JAX",
+      "team": "CIN",
       "conference": "AFC",
-      "division": "AFC South",
+      "division": "AFC North",
       "seed": 4,
       "status": "division_winner",
       "note": "Division winner"
@@ -354,6 +354,36 @@
         "win_pct": 0.538
       }
     ],
+    "AFC South": [
+      {
+        "team": "JAX",
+        "rank": 1,
+        "wins": 9,
+        "losses": 4,
+        "win_pct": 0.692
+      },
+      {
+        "team": "HOU",
+        "rank": 2,
+        "wins": 5,
+        "losses": 8,
+        "win_pct": 0.385
+      },
+      {
+        "team": "IND",
+        "rank": 3,
+        "wins": 4,
+        "losses": 9,
+        "win_pct": 0.308
+      },
+      {
+        "team": "TEN",
+        "rank": 4,
+        "wins": 2,
+        "losses": 11,
+        "win_pct": 0.154
+      }
+    ],
     "AFC West": [
       {
         "team": "DEN",
@@ -393,14 +423,14 @@
         "win_pct": 0.692
       },
       {
-        "team": "PIT",
+        "team": "CLE",
         "rank": 2,
         "wins": 8,
-        "losses": 4,
-        "win_pct": 0.667
+        "losses": 5,
+        "win_pct": 0.615
       },
       {
-        "team": "CLE",
+        "team": "PIT",
         "rank": 3,
         "wins": 8,
         "losses": 5,
@@ -412,36 +442,6 @@
         "wins": 4,
         "losses": 9,
         "win_pct": 0.308
-      }
-    ],
-    "AFC South": [
-      {
-        "team": "JAX",
-        "rank": 1,
-        "wins": 8,
-        "losses": 4,
-        "win_pct": 0.667
-      },
-      {
-        "team": "HOU",
-        "rank": 2,
-        "wins": 5,
-        "losses": 8,
-        "win_pct": 0.385
-      },
-      {
-        "team": "IND",
-        "rank": 3,
-        "wins": 4,
-        "losses": 9,
-        "win_pct": 0.308
-      },
-      {
-        "team": "TEN",
-        "rank": 4,
-        "wins": 2,
-        "losses": 11,
-        "win_pct": 0.154
       }
     ],
     "NFC South": [
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-14 18:51 UTC"
+  "current_field_updated": "2026-12-15 15:49 UTC"
 }

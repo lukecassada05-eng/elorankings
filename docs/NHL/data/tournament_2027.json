@@ -103,17 +103,17 @@
       "note": null
     },
     {
-      "team": "Toronto Maple Leafs",
+      "team": "Philadelphia Flyers",
       "conference": "Eastern",
-      "division": "Atlantic",
+      "division": "Metropolitan",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "Philadelphia Flyers",
+      "team": "Toronto Maple Leafs",
       "conference": "Eastern",
-      "division": "Metropolitan",
+      "division": "Atlantic",
       "seed": null,
       "status": "outside",
       "note": null
@@ -322,11 +322,11 @@
       {
         "team": "Philadelphia Flyers",
         "rank": 7,
-        "wins": 11,
+        "wins": 12,
         "losses": 22,
-        "win_pct": 0.333,
-        "points": 28,
-        "points_pct": 0.424
+        "win_pct": 0.353,
+        "points": 30,
+        "points_pct": 0.441
       },
       {
         "team": "Pittsburgh Penguins",
@@ -343,10 +343,10 @@
         "team": "Edmonton Oilers",
         "rank": 1,
         "wins": 22,
-        "losses": 10,
-        "win_pct": 0.688,
+        "losses": 11,
+        "win_pct": 0.667,
         "points": 47,
-        "points_pct": 0.734
+        "points_pct": 0.712
       },
       {
         "team": "Vegas Golden Knights",
@@ -387,11 +387,11 @@
       {
         "team": "San Jose Sharks",
         "rank": 6,
-        "wins": 15,
+        "wins": 16,
         "losses": 21,
-        "win_pct": 0.417,
-        "points": 33,
-        "points_pct": 0.458
+        "win_pct": 0.432,
+        "points": 35,
+        "points_pct": 0.473
       },
       {
         "team": "Calgary Flames",
@@ -406,10 +406,10 @@
         "team": "Vancouver Canucks",
         "rank": 8,
         "wins": 6,
-        "losses": 28,
-        "win_pct": 0.176,
+        "losses": 29,
+        "win_pct": 0.171,
         "points": 14,
-        "points_pct": 0.206
+        "points_pct": 0.2
       }
     ],
     "Atlantic": [
@@ -417,19 +417,19 @@
         "team": "Ottawa Senators",
         "rank": 1,
         "wins": 22,
-        "losses": 12,
-        "win_pct": 0.647,
-        "points": 47,
-        "points_pct": 0.691
+        "losses": 13,
+        "win_pct": 0.629,
+        "points": 48,
+        "points_pct": 0.686
       },
       {
         "team": "Florida Panthers",
         "rank": 2,
         "wins": 19,
-        "losses": 13,
-        "win_pct": 0.594,
-        "points": 41,
-        "points_pct": 0.641
+        "losses": 14,
+        "win_pct": 0.576,
+        "points": 42,
+        "points_pct": 0.636
       },
       {
         "team": "Tampa Bay Lightning",
@@ -452,20 +452,20 @@
       {
         "team": "Montreal Canadiens",
         "rank": 5,
-        "wins": 14,
+        "wins": 15,
         "losses": 17,
-        "win_pct": 0.452,
-        "points": 33,
-        "points_pct": 0.532
+        "win_pct": 0.469,
+        "points": 35,
+        "points_pct": 0.547
       },
       {
         "team": "Buffalo Sabres",
         "rank": 6,
-        "wins": 14,
+        "wins": 15,
         "losses": 18,
-        "win_pct": 0.438,
-        "points": 33,
-        "points_pct": 0.516
+        "win_pct": 0.455,
+        "points": 35,
+        "points_pct": 0.53
       },
       {
         "team": "Toronto Maple Leafs",
@@ -509,10 +509,10 @@
         "team": "Colorado Avalanche",
         "rank": 3,
         "wins": 19,
-        "losses": 12,
-        "win_pct": 0.613,
-        "points": 41,
-        "points_pct": 0.661
+        "losses": 13,
+        "win_pct": 0.594,
+        "points": 42,
+        "points_pct": 0.656
       },
       {
         "team": "Nashville Predators",
@@ -526,11 +526,11 @@
       {
         "team": "Utah Mammoth",
         "rank": 5,
-        "wins": 17,
+        "wins": 18,
         "losses": 15,
-        "win_pct": 0.531,
-        "points": 36,
-        "points_pct": 0.562
+        "win_pct": 0.545,
+        "points": 38,
+        "points_pct": 0.576
       },
       {
         "team": "St. Louis Blues",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-14 18:51 UTC"
+  "current_field_updated": "2026-12-15 15:49 UTC"
 }
