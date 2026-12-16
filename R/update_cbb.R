@@ -133,6 +133,56 @@ canon_team_name <- function(nm) {
   if (nm %in% names(CBB_NAME_ALIASES)) unname(CBB_NAME_ALIASES[nm]) else nm
 }
 
+# ── Manually vacated games ─────────────────────────────────────────────
+# A vacated/forfeited game still shows up in ESPN's scoreboard with its
+# real final score -- there's no "this no longer counts" flag in the feed
+# -- so removing one from every computation (Elo, SOS, resume score,
+# conference/non-conference record, luck, momentum, volatility, etc.) has
+# to be done by hand, here, before any of that runs. Each entry names the
+# season and the two teams involved (independent of which one is listed
+# as home/away or winner/loser that day), plus the final score as a
+# safety check that the right single game gets removed and nothing else
+# with it. This is a manual, one-off list -- add an entry only when a
+# specific game is actually vacated; it does not try to detect or guess
+# at vacated games on its own.
+#
+#   - LSU vs. UL Monroe, 2026-27 season (season 2027): LSU forfeited this
+#     game (per Dec. 2026 reporting) for having played an ineligible
+#     player. Final score was LSU 79, UL Monroe 67.
+VACATED_GAMES <- list(
+  list(season = 2027L, team_a = "LSU", team_b = "UL Monroe", pts_a = 79, pts_b = 67)
+)
+
+remove_vacated_games <- function(games, season) {
+  hits <- Filter(function(v) v$season == season, VACATED_GAMES)
+  if (!length(hits)) return(games)
+  keep <- rep(TRUE, nrow(games))
+  for (v in hits) {
+    is_match <- (games$winner == v$team_a & games$loser == v$team_b &
+                   games$winner_pts == v$pts_a & games$loser_pts == v$pts_b) |
+                (games$winner == v$team_b & games$loser == v$team_a &
+                   games$winner_pts == v$pts_b & games$loser_pts == v$pts_a)
+    is_match[is.na(is_match)] <- FALSE
+    n_hit <- sum(is_match)
+    if (n_hit == 0) {
+      message("  NOTE: vacated-game entry (", v$team_a, " vs ", v$team_b,
+              ", season ", season, ") matched 0 games in this season's ",
+              "schedule -- check the team names/score against what ESPN ",
+              "is currently reporting.")
+    } else if (n_hit > 1) {
+      message("  WARNING: vacated-game entry (", v$team_a, " vs ", v$team_b,
+              ", season ", season, ") matched ", n_hit, " games -- removing ",
+              "all of them. If these two teams legitimately played twice ",
+              "this season, narrow this entry (e.g. by date) instead.")
+    } else {
+      message("  Vacated game removed: ", v$team_a, " vs ", v$team_b,
+              " (season ", season, ").")
+    }
+    keep <- keep & !is_match
+  }
+  games[keep, , drop = FALSE]
+}
+
 # ── Parse one ESPN scoreboard event ───────────────────────────────
 # Mirrors update_cfb.R's parse_event(), plus the extra fields (home/away
 # name, groups_name, conference_competition) the schedule-derived conf_map
@@ -358,6 +408,7 @@ get_cbb_season <- function(season) {
     # future change.
     games <- games[order(games$date, games$winner, games$loser), ]
     rownames(games) <- NULL
+    games <- remove_vacated_games(games, season)
 
     list(games = games, conf_map = conf_map)
   }, error = function(e) { message("  ERROR: ", e$message); NULL })
@@ -567,25 +618,87 @@ for (s in SEASONS) {
   # run_elo() params) a second time, over a games subset that stops at the
   # NCAA Tournament's start.
   #
-  # Cutoff: March 18 of the season's own spring year — the same date the
-  # frontend's own conference-tournament-champion sweep already assumes
-  # the window ends by (see fetchConfChamps() in docs/js/sport-page.js:
-  # "Round of 64 starts ~Mar 19-20"), so the two already agree on where
-  # "the regular season + conference tournaments" stops and "the NCAA
-  # Tournament" begins, rather than introducing a second, possibly
-  # inconsistent definition of the same boundary. A date-based cutoff was
-  # chosen over trying to classify individual games as NCAA-Tournament-or-
-  # not (the way write_cbb_tournament_json() below attempts to, off
-  # notes_headline/season_type) specifically because that classification
-  # is the one documented at the bottom of this file as unreliable against
-  # hoopR's schedule data for this exact purpose.
+  # Cutoff: the last date that's still safely BEFORE that season's own
+  # NCAA Tournament start -- NOT a single fixed calendar date every year.
+  # Selection Sunday (and the First Four/opening-round game right after
+  # it) doesn't fall on the same date each season: it's tied to the
+  # calendar structure of March, and the actual historical first-game
+  # dates range from March 12 to March 19 depending on the year. A single
+  # "March 18" cutoff (what this used to be) is flat-out wrong for five
+  # seasons in this site's own SEASONS range -- 2003, 2008, 2014, 2021,
+  # and 2025 all had their first real NCAA Tournament game (opening-round
+  # game or First Four) played ON March 18 itself, which a "<= March 18"
+  # cutoff would have folded straight into "pre-tournament," meaning
+  # every pre_tourney_*/momentum/luck/volatility number for those five
+  # seasons was quietly computed over real NCAA Tournament results. Worse,
+  # 2027 (the season in progress as this comment was written) has its own
+  # First Four starting March 16 -- two days EARLIER than the old fixed
+  # cutoff -- so the bug wasn't just historical, it would have
+  # contaminated THIS season's in-progress bracketology snapshot too, as
+  # soon as the tournament actually started.
   #
-  # For the CURRENT, in-progress season this cutoff hasn't been reached
-  # yet, so pre_games == res$games (nothing to exclude) and these two
-  # columns come out identical to the live elo/resume_score above — which
-  # is correct: there's no "final" season to distinguish from "pre-
+  # TOURNEY_CUTOFF_BY_SEASON below gives the real value per season (one
+  # day after that season's actual Selection Sunday, which is also always
+  # at least one full day after every conference tournament's own
+  # championship game -- those always finish on or before Selection
+  # Sunday, since every team has to know its fate by the selection show).
+  # 2020 has an entry purely for completeness; the tournament was
+  # cancelled (COVID) so no games exist past it regardless. 2027/2028 are
+  # derived from the NCAA's own officially-announced Final Four dates
+  # (Final Four Saturday minus 20 days = Selection Sunday, minus 18 days
+  # = First Four start -- a pattern that's matched the NCAA's actual
+  # schedule in every recent year checked against it, though the NCAA
+  # hasn't separately published Selection Sunday/First Four dates for
+  # those two years yet). Any season not listed (future years with no
+  # schedule announced at all yet) falls back to TOURNEY_CUTOFF_FALLBACK,
+  # a deliberately conservative generic cutoff that's never once been
+  # late enough to catch a real NCAA Tournament game across 2003-2026 --
+  # it logs a warning so a real date gets added well before that season's
+  # bracket actually matters.
+  #
+  # A date-based cutoff (rather than classifying individual games as
+  # NCAA-Tournament-or-not, the way write_cbb_tournament_json() below
+  # attempts to, off notes_headline/season_type) was kept because that
+  # per-game classification is the one documented at the bottom of this
+  # file as unreliable against hoopR's schedule data for this exact
+  # purpose -- a per-season DATE is something this file can just know,
+  # rather than something it has to infer. The frontend's own, separate
+  # conference-tournament-champion sweep (fetchConfChamps() in
+  # docs/js/sport-page.js) still uses its own simpler, intentionally
+  # approximate heuristic -- that's fine, since it's answering a
+  # different, real-time-only question ("has this live conference
+  # tournament wrapped up yet") rather than reconstructing an exact
+  # historical boundary for every past season the way this does.
+  #
+  # For the CURRENT, in-progress season this cutoff usually hasn't been
+  # reached yet, so pre_games == res$games (nothing to exclude) and these
+  # two columns come out identical to the live elo/resume_score above --
+  # which is correct: there's no "final" season to distinguish from "pre-
   # tournament" until the season actually finishes.
-  cutoff    <- as.Date(paste0(s, "-03-18"))
+  TOURNEY_CUTOFF_BY_SEASON <- c(
+    "2003" = "2003-03-17", "2004" = "2004-03-15", "2005" = "2005-03-14",
+    "2006" = "2006-03-13", "2007" = "2007-03-12", "2008" = "2008-03-17",
+    "2009" = "2009-03-16", "2010" = "2010-03-15", "2011" = "2011-03-14",
+    "2012" = "2012-03-12", "2013" = "2013-03-18", "2014" = "2014-03-17",
+    "2015" = "2015-03-16", "2016" = "2016-03-14", "2017" = "2017-03-13",
+    "2018" = "2018-03-12", "2019" = "2019-03-18", "2020" = "2020-03-16",
+    "2021" = "2021-03-17", "2022" = "2022-03-14", "2023" = "2023-03-13",
+    "2024" = "2024-03-18", "2025" = "2025-03-17", "2026" = "2026-03-16",
+    "2027" = "2027-03-15", "2028" = "2028-03-13"
+  )
+  TOURNEY_CUTOFF_FALLBACK <- "-03-12"
+  tourney_cutoff_date <- function(season) {
+    key <- as.character(season)
+    if (key %in% names(TOURNEY_CUTOFF_BY_SEASON)) {
+      return(as.Date(TOURNEY_CUTOFF_BY_SEASON[[key]]))
+    }
+    message("  NOTE: no TOURNEY_CUTOFF_BY_SEASON entry for season ", season,
+            " -- falling back to a conservative generic cutoff. Add a real ",
+            "date (one day after that season's actual Selection Sunday) ",
+            "once it's scheduled.")
+    as.Date(paste0(season, TOURNEY_CUTOFF_FALLBACK))
+  }
+  cutoff    <- tourney_cutoff_date(s)
   pre_games <- res$games[!is.na(res$games$date) & res$games$date <= cutoff, ]
 
   if (nrow(pre_games) >= 1) {
@@ -887,6 +1000,61 @@ for (s in SEASONS) {
     volatility_neg_vec <- setNames(as.numeric(volatility_neg_raw), names(volatility_neg_raw))
     out$volatility_pos <- round(ifelse(is.na(volatility_pos_vec[out$team]), NA_real_, volatility_pos_vec[out$team]), 1)
     out$volatility_neg <- round(ifelse(is.na(volatility_neg_vec[out$team]), NA_real_, volatility_neg_vec[out$team]), 1)
+
+    # ── Quality Elo / Clutch Elo / Recent Quality Elo ──────────────────
+    # Three more continuous, Elo-scale ratings aimed specifically at
+    # NCAA Tournament PREDICTION rather than season-long quality. All
+    # three reuse pre_games (so they're already scoped to regular season
+    # + conference tournaments only, same as every other pre_tourney_*/
+    # momentum/luck/volatility column above -- none of this ever sees a
+    # real NCAA Tournament game) and the same run_elo() engine as the
+    # main Elo column, just fed a FILTERED subset of games instead of
+    # the whole season, so each one lands on the same familiar 1500-
+    # centered scale and is directly comparable to pre_tourney_elo.
+    #
+    # The filtering has to be done at the GAME level, not the team
+    # level: "is this a quality/clutch game" is a property of the game
+    # itself (does it involve two decent teams? was it close?), not of
+    # one team's perspective on it, so the same reduced game table can
+    # be fed through run_elo() once and produce a consistent rating for
+    # every team in it -- exactly like the main Elo computation does for
+    # the full schedule.
+    QUALITY_ELO_FLOOR      <- 1200   # both teams' pre_tourney elo_pre must clear this
+    QUALITY_ELO_MIN_GAMES  <- 4
+    CLUTCH_MARGIN_MAX      <- 6      # final margin, in points, to count as "clutch"
+    CLUTCH_ELO_MIN_GAMES   <- 4
+    RECENT_WINDOW_DAYS     <- 35     # ~5-6 weeks, the calendar analog of Momentum's
+                                      # 12-game window -- has to be a shared calendar
+                                      # window (not "each team's own last N games")
+                                      # since the filtered table is shared across
+                                      # every team's rating at once.
+    RECENT_QUALITY_ELO_MIN_GAMES <- 4
+
+    both_quality <- !is.na(elo_pre_lup[pre_games$winner]) & !is.na(elo_pre_lup[pre_games$loser]) &
+      elo_pre_lup[pre_games$winner] >= QUALITY_ELO_FLOOR & elo_pre_lup[pre_games$loser] >= QUALITY_ELO_FLOOR
+    both_quality[is.na(both_quality)] <- FALSE
+
+    is_clutch <- (pre_games$winner_pts - pre_games$loser_pts) <= CLUTCH_MARGIN_MAX
+    is_clutch[is.na(is_clutch)] <- FALSE
+
+    is_recent <- !is.na(pre_games$date) & pre_games$date >= (cutoff - RECENT_WINDOW_DAYS)
+
+    fit_filtered_elo <- function(game_mask, min_games) {
+      sub <- pre_games[game_mask, , drop = FALSE]
+      if (nrow(sub) < 1) return(setNames(numeric(0), character(0)))
+      fit <- run_elo(sub, k = 30, iters = 10, min_games = 4)
+      n_games <- fit$games_played
+      vals <- ifelse(n_games >= min_games, fit$elo, NA_real_)
+      setNames(vals, fit$team)
+    }
+
+    quality_elo_vec        <- fit_filtered_elo(both_quality, QUALITY_ELO_MIN_GAMES)
+    clutch_elo_vec         <- fit_filtered_elo(is_clutch, CLUTCH_ELO_MIN_GAMES)
+    recent_quality_elo_vec <- fit_filtered_elo(both_quality & is_recent, RECENT_QUALITY_ELO_MIN_GAMES)
+
+    out$quality_elo        <- round(ifelse(is.na(quality_elo_vec[out$team]),        NA_real_, quality_elo_vec[out$team]), 1)
+    out$clutch_elo         <- round(ifelse(is.na(clutch_elo_vec[out$team]),         NA_real_, clutch_elo_vec[out$team]), 1)
+    out$recent_quality_elo <- round(ifelse(is.na(recent_quality_elo_vec[out$team]), NA_real_, recent_quality_elo_vec[out$team]), 1)
   } else {
     # No games at all before the cutoff (e.g. a data gap) — fall back to
     # the live numbers rather than writing NA into a brand-new column.
@@ -904,6 +1072,9 @@ for (s in SEASONS) {
     out$volatility <- NA_real_
     out$volatility_pos <- NA_real_
     out$volatility_neg <- NA_real_
+    out$quality_elo <- NA_real_
+    out$clutch_elo <- NA_real_
+    out$recent_quality_elo <- NA_real_
   }
 
   # ── Conference fallback: carry forward last season's conference ───────
