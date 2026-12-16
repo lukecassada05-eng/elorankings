@@ -127,7 +127,7 @@
       "note": null
     },
     {
-      "team": "Houston Rockets",
+      "team": "San Antonio Spurs",
       "conference": "Western",
       "division": "Southwest",
       "seed": 1,
@@ -135,7 +135,7 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "San Antonio Spurs",
+      "team": "Houston Rockets",
       "conference": "Western",
       "division": "Southwest",
       "seed": 2,
@@ -167,7 +167,7 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Portland Trail Blazers",
+      "team": "Denver Nuggets",
       "conference": "Western",
       "division": "Northwest",
       "seed": 6,
@@ -175,17 +175,17 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Golden State Warriors",
+      "team": "Portland Trail Blazers",
       "conference": "Western",
-      "division": "Pacific",
+      "division": "Northwest",
       "seed": null,
       "status": "play_in",
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
     },
     {
-      "team": "Denver Nuggets",
+      "team": "Golden State Warriors",
       "conference": "Western",
-      "division": "Northwest",
+      "division": "Pacific",
       "seed": null,
       "status": "play_in",
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
@@ -287,18 +287,18 @@
     ],
     "Southwest": [
       {
-        "team": "Houston Rockets",
+        "team": "San Antonio Spurs",
         "rank": 1,
+        "wins": 24,
+        "losses": 9,
+        "win_pct": 0.727
+      },
+      {
+        "team": "Houston Rockets",
+        "rank": 2,
         "wins": 21,
         "losses": 8,
         "win_pct": 0.724
-      },
-      {
-        "team": "San Antonio Spurs",
-        "rank": 2,
-        "wins": 23,
-        "losses": 9,
-        "win_pct": 0.719
       },
       {
         "team": "Memphis Grizzlies",
@@ -331,18 +331,18 @@
         "win_pct": 0.697
       },
       {
-        "team": "Portland Trail Blazers",
+        "team": "Denver Nuggets",
         "rank": 2,
         "wins": 17,
-        "losses": 11,
-        "win_pct": 0.607
+        "losses": 12,
+        "win_pct": 0.586
       },
       {
-        "team": "Denver Nuggets",
+        "team": "Portland Trail Blazers",
         "rank": 3,
-        "wins": 16,
+        "wins": 17,
         "losses": 12,
-        "win_pct": 0.571
+        "win_pct": 0.586
       },
       {
         "team": "Oklahoma City Thunder",
@@ -452,8 +452,8 @@
         "team": "Cleveland Cavaliers",
         "rank": 3,
         "wins": 11,
-        "losses": 17,
-        "win_pct": 0.393
+        "losses": 18,
+        "win_pct": 0.379
       },
       {
         "team": "Indiana Pacers",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-15 15:49 UTC"
+  "current_field_updated": "2026-12-16 08:21 UTC"
 }
