@@ -296,28 +296,28 @@
         "team": "New York Islanders",
         "rank": 4,
         "wins": 15,
-        "losses": 17,
-        "win_pct": 0.469,
+        "losses": 18,
+        "win_pct": 0.455,
         "points": 37,
-        "points_pct": 0.578
+        "points_pct": 0.561
       },
       {
         "team": "New York Rangers",
         "rank": 5,
         "wins": 17,
-        "losses": 14,
-        "win_pct": 0.548,
+        "losses": 15,
+        "win_pct": 0.531,
         "points": 35,
-        "points_pct": 0.565
+        "points_pct": 0.547
       },
       {
         "team": "Philadelphia Flyers",
         "rank": 6,
-        "wins": 12,
+        "wins": 13,
         "losses": 22,
-        "win_pct": 0.353,
-        "points": 30,
-        "points_pct": 0.441
+        "win_pct": 0.371,
+        "points": 32,
+        "points_pct": 0.457
       },
       {
         "team": "Pittsburgh Penguins",
@@ -352,10 +352,10 @@
         "team": "Vegas Golden Knights",
         "rank": 2,
         "wins": 18,
-        "losses": 15,
-        "win_pct": 0.545,
-        "points": 43,
-        "points_pct": 0.652
+        "losses": 16,
+        "win_pct": 0.529,
+        "points": 44,
+        "points_pct": 0.647
       },
       {
         "team": "Seattle Kraken",
@@ -369,20 +369,20 @@
       {
         "team": "Anaheim Ducks",
         "rank": 4,
-        "wins": 16,
+        "wins": 17,
         "losses": 19,
-        "win_pct": 0.457,
-        "points": 35,
-        "points_pct": 0.5
+        "win_pct": 0.472,
+        "points": 37,
+        "points_pct": 0.514
       },
       {
         "team": "San Jose Sharks",
         "rank": 5,
-        "wins": 16,
+        "wins": 17,
         "losses": 21,
-        "win_pct": 0.432,
-        "points": 35,
-        "points_pct": 0.473
+        "win_pct": 0.447,
+        "points": 37,
+        "points_pct": 0.487
       },
       {
         "team": "Los Angeles Kings",
@@ -406,10 +406,10 @@
         "team": "Vancouver Canucks",
         "rank": 8,
         "wins": 6,
-        "losses": 29,
-        "win_pct": 0.171,
+        "losses": 30,
+        "win_pct": 0.167,
         "points": 14,
-        "points_pct": 0.2
+        "points_pct": 0.194
       }
     ],
     "Central": [
@@ -425,11 +425,11 @@
       {
         "team": "Colorado Avalanche",
         "rank": 2,
-        "wins": 19,
+        "wins": 20,
         "losses": 13,
-        "win_pct": 0.594,
-        "points": 42,
-        "points_pct": 0.656
+        "win_pct": 0.606,
+        "points": 44,
+        "points_pct": 0.667
       },
       {
         "team": "Dallas Stars",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-17 02:16 UTC"
+  "current_field_updated": "2026-12-17 09:56 UTC"
 }
