@@ -111,17 +111,17 @@
       "note": null
     },
     {
-      "team": "LAC",
+      "team": "TEN",
       "conference": "AFC",
-      "division": "AFC West",
+      "division": "AFC South",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "TEN",
+      "team": "LAC",
       "conference": "AFC",
-      "division": "AFC South",
+      "division": "AFC West",
       "seed": null,
       "status": "outside",
       "note": null
@@ -268,9 +268,9 @@
       {
         "team": "SF",
         "rank": 1,
-        "wins": 12,
+        "wins": 13,
         "losses": 1,
-        "win_pct": 0.923
+        "win_pct": 0.929
       },
       {
         "team": "SEA",
@@ -410,8 +410,8 @@
         "team": "LAC",
         "rank": 4,
         "wins": 2,
-        "losses": 11,
-        "win_pct": 0.154
+        "losses": 12,
+        "win_pct": 0.143
       }
     ],
     "AFC North": [
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-18 04:01 UTC"
+  "current_field_updated": "2026-12-18 12:34 UTC"
 }
