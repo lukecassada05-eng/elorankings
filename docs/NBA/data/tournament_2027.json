@@ -71,17 +71,17 @@
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
     },
     {
-      "team": "Cleveland Cavaliers",
+      "team": "Toronto Raptors",
       "conference": "Eastern",
-      "division": "Central",
+      "division": "Atlantic",
       "seed": null,
       "status": "play_in",
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
     },
     {
-      "team": "Brooklyn Nets",
+      "team": "Cleveland Cavaliers",
       "conference": "Eastern",
-      "division": "Atlantic",
+      "division": "Central",
       "seed": null,
       "status": "play_in",
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
@@ -95,7 +95,7 @@
       "note": null
     },
     {
-      "team": "Toronto Raptors",
+      "team": "Brooklyn Nets",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": null,
@@ -252,9 +252,9 @@
       {
         "team": "Boston Celtics",
         "rank": 1,
-        "wins": 24,
+        "wins": 25,
         "losses": 8,
-        "win_pct": 0.75
+        "win_pct": 0.758
       },
       {
         "team": "Philadelphia 76ers",
@@ -267,18 +267,18 @@
         "team": "New York Knicks",
         "rank": 3,
         "wins": 16,
-        "losses": 16,
-        "win_pct": 0.5
-      },
-      {
-        "team": "Brooklyn Nets",
-        "rank": 4,
-        "wins": 12,
-        "losses": 18,
-        "win_pct": 0.4
+        "losses": 17,
+        "win_pct": 0.485
       },
       {
         "team": "Toronto Raptors",
+        "rank": 4,
+        "wins": 13,
+        "losses": 19,
+        "win_pct": 0.406
+      },
+      {
+        "team": "Brooklyn Nets",
         "rank": 5,
         "wins": 12,
         "losses": 19,
@@ -348,15 +348,15 @@
         "team": "Oklahoma City Thunder",
         "rank": 4,
         "wins": 15,
-        "losses": 16,
-        "win_pct": 0.484
+        "losses": 17,
+        "win_pct": 0.469
       },
       {
         "team": "Utah Jazz",
         "rank": 5,
         "wins": 10,
-        "losses": 22,
-        "win_pct": 0.312
+        "losses": 23,
+        "win_pct": 0.303
       }
     ],
     "Pacific": [
@@ -371,8 +371,8 @@
         "team": "Golden State Warriors",
         "rank": 2,
         "wins": 18,
-        "losses": 14,
-        "win_pct": 0.562
+        "losses": 15,
+        "win_pct": 0.545
       },
       {
         "team": "Phoenix Suns",
@@ -414,32 +414,32 @@
       {
         "team": "Orlando Magic",
         "rank": 3,
-        "wins": 16,
+        "wins": 17,
         "losses": 13,
-        "win_pct": 0.552
+        "win_pct": 0.567
       },
       {
         "team": "Washington Wizards",
         "rank": 4,
-        "wins": 11,
+        "wins": 12,
         "losses": 20,
-        "win_pct": 0.355
+        "win_pct": 0.375
       },
       {
         "team": "Charlotte Hornets",
         "rank": 5,
-        "wins": 9,
+        "wins": 10,
         "losses": 20,
-        "win_pct": 0.31
+        "win_pct": 0.333
       }
     ],
     "Central": [
       {
         "team": "Detroit Pistons",
         "rank": 1,
-        "wins": 18,
+        "wins": 19,
         "losses": 12,
-        "win_pct": 0.6
+        "win_pct": 0.613
       },
       {
         "team": "Chicago Bulls",
@@ -452,8 +452,8 @@
         "team": "Cleveland Cavaliers",
         "rank": 3,
         "wins": 12,
-        "losses": 18,
-        "win_pct": 0.4
+        "losses": 19,
+        "win_pct": 0.387
       },
       {
         "team": "Indiana Pacers",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-18 22:07 UTC"
+  "current_field_updated": "2026-12-19 03:54 UTC"
 }
