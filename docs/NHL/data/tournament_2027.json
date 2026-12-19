@@ -63,7 +63,7 @@
       "note": "Conference wildcard"
     },
     {
-      "team": "Boston Bruins",
+      "team": "Buffalo Sabres",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": 5,
@@ -71,7 +71,7 @@
       "note": "Conference wildcard"
     },
     {
-      "team": "Buffalo Sabres",
+      "team": "Montreal Canadiens",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": null,
@@ -79,7 +79,7 @@
       "note": null
     },
     {
-      "team": "Montreal Canadiens",
+      "team": "Boston Bruins",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": null,
@@ -277,11 +277,11 @@
       {
         "team": "New Jersey Devils",
         "rank": 2,
-        "wins": 26,
+        "wins": 27,
         "losses": 9,
-        "win_pct": 0.743,
-        "points": 52,
-        "points_pct": 0.743
+        "win_pct": 0.75,
+        "points": 54,
+        "points_pct": 0.75
       },
       {
         "team": "New York Islanders",
@@ -397,10 +397,10 @@
         "team": "Calgary Flames",
         "rank": 7,
         "wins": 14,
-        "losses": 21,
-        "win_pct": 0.4,
+        "losses": 22,
+        "win_pct": 0.389,
         "points": 32,
-        "points_pct": 0.457
+        "points_pct": 0.444
       },
       {
         "team": "Vancouver Canucks",
@@ -499,11 +499,11 @@
       {
         "team": "Florida Panthers",
         "rank": 2,
-        "wins": 19,
+        "wins": 20,
         "losses": 15,
-        "win_pct": 0.559,
-        "points": 43,
-        "points_pct": 0.632
+        "win_pct": 0.571,
+        "points": 45,
+        "points_pct": 0.643
       },
       {
         "team": "Tampa Bay Lightning",
@@ -515,17 +515,8 @@
         "points_pct": 0.618
       },
       {
-        "team": "Boston Bruins",
-        "rank": 4,
-        "wins": 18,
-        "losses": 15,
-        "win_pct": 0.545,
-        "points": 37,
-        "points_pct": 0.561
-      },
-      {
         "team": "Buffalo Sabres",
-        "rank": 5,
+        "rank": 4,
         "wins": 17,
         "losses": 18,
         "win_pct": 0.486,
@@ -534,12 +525,21 @@
       },
       {
         "team": "Montreal Canadiens",
-        "rank": 6,
+        "rank": 5,
         "wins": 15,
         "losses": 18,
         "win_pct": 0.455,
         "points": 36,
         "points_pct": 0.545
+      },
+      {
+        "team": "Boston Bruins",
+        "rank": 6,
+        "wins": 18,
+        "losses": 16,
+        "win_pct": 0.529,
+        "points": 37,
+        "points_pct": 0.544
       },
       {
         "team": "Toronto Maple Leafs",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-19 16:58 UTC"
+  "current_field_updated": "2026-12-19 21:25 UTC"
 }
