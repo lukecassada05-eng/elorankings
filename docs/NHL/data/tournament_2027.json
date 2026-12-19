@@ -47,7 +47,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Washington Capitals",
+      "team": "New York Islanders",
       "conference": "Eastern",
       "division": "Metropolitan",
       "seed": 3,
@@ -55,17 +55,17 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Boston Bruins",
+      "team": "Washington Capitals",
       "conference": "Eastern",
-      "division": "Atlantic",
+      "division": "Metropolitan",
       "seed": 4,
       "status": "wildcard",
       "note": "Conference wildcard"
     },
     {
-      "team": "New York Islanders",
+      "team": "Boston Bruins",
       "conference": "Eastern",
-      "division": "Metropolitan",
+      "division": "Atlantic",
       "seed": 5,
       "status": "wildcard",
       "note": "Conference wildcard"
@@ -268,11 +268,11 @@
       {
         "team": "Carolina Hurricanes",
         "rank": 1,
-        "wins": 26,
+        "wins": 27,
         "losses": 6,
-        "win_pct": 0.812,
-        "points": 54,
-        "points_pct": 0.844
+        "win_pct": 0.818,
+        "points": 56,
+        "points_pct": 0.848
       },
       {
         "team": "New Jersey Devils",
@@ -284,22 +284,22 @@
         "points_pct": 0.743
       },
       {
-        "team": "Washington Capitals",
+        "team": "New York Islanders",
         "rank": 3,
+        "wins": 16,
+        "losses": 18,
+        "win_pct": 0.471,
+        "points": 39,
+        "points_pct": 0.574
+      },
+      {
+        "team": "Washington Capitals",
+        "rank": 4,
         "wins": 18,
         "losses": 14,
         "win_pct": 0.562,
         "points": 36,
         "points_pct": 0.562
-      },
-      {
-        "team": "New York Islanders",
-        "rank": 4,
-        "wins": 15,
-        "losses": 18,
-        "win_pct": 0.455,
-        "points": 37,
-        "points_pct": 0.561
       },
       {
         "team": "New York Rangers",
@@ -352,10 +352,10 @@
         "team": "Vegas Golden Knights",
         "rank": 2,
         "wins": 18,
-        "losses": 16,
-        "win_pct": 0.529,
-        "points": 44,
-        "points_pct": 0.647
+        "losses": 17,
+        "win_pct": 0.514,
+        "points": 45,
+        "points_pct": 0.643
       },
       {
         "team": "Seattle Kraken",
@@ -370,10 +370,10 @@
         "team": "Anaheim Ducks",
         "rank": 4,
         "wins": 17,
-        "losses": 19,
-        "win_pct": 0.472,
+        "losses": 20,
+        "win_pct": 0.459,
         "points": 37,
-        "points_pct": 0.514
+        "points_pct": 0.5
       },
       {
         "team": "San Jose Sharks",
@@ -416,20 +416,20 @@
       {
         "team": "Minnesota Wild",
         "rank": 1,
-        "wins": 23,
+        "wins": 24,
         "losses": 13,
-        "win_pct": 0.639,
-        "points": 52,
-        "points_pct": 0.722
+        "win_pct": 0.649,
+        "points": 54,
+        "points_pct": 0.73
       },
       {
         "team": "Colorado Avalanche",
         "rank": 2,
         "wins": 20,
-        "losses": 13,
-        "win_pct": 0.606,
-        "points": 44,
-        "points_pct": 0.667
+        "losses": 14,
+        "win_pct": 0.588,
+        "points": 45,
+        "points_pct": 0.662
       },
       {
         "team": "Dallas Stars",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-19 03:54 UTC"
+  "current_field_updated": "2026-12-19 11:59 UTC"
 }
