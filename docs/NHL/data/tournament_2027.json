@@ -215,7 +215,7 @@
       "note": null
     },
     {
-      "team": "Anaheim Ducks",
+      "team": "San Jose Sharks",
       "conference": "Western",
       "division": "Pacific",
       "seed": null,
@@ -223,7 +223,7 @@
       "note": null
     },
     {
-      "team": "San Jose Sharks",
+      "team": "Anaheim Ducks",
       "conference": "Western",
       "division": "Pacific",
       "seed": null,
@@ -367,22 +367,22 @@
         "points_pct": 0.529
       },
       {
-        "team": "Anaheim Ducks",
+        "team": "San Jose Sharks",
         "rank": 4,
+        "wins": 18,
+        "losses": 21,
+        "win_pct": 0.462,
+        "points": 39,
+        "points_pct": 0.5
+      },
+      {
+        "team": "Anaheim Ducks",
+        "rank": 5,
         "wins": 17,
         "losses": 20,
         "win_pct": 0.459,
         "points": 37,
         "points_pct": 0.5
-      },
-      {
-        "team": "San Jose Sharks",
-        "rank": 5,
-        "wins": 17,
-        "losses": 21,
-        "win_pct": 0.447,
-        "points": 37,
-        "points_pct": 0.487
       },
       {
         "team": "Los Angeles Kings",
@@ -406,10 +406,10 @@
         "team": "Vancouver Canucks",
         "rank": 8,
         "wins": 6,
-        "losses": 30,
-        "win_pct": 0.167,
+        "losses": 31,
+        "win_pct": 0.162,
         "points": 14,
-        "points_pct": 0.194
+        "points_pct": 0.189
       }
     ],
     "Central": [
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-20 03:38 UTC"
+  "current_field_updated": "2026-12-20 12:03 UTC"
 }

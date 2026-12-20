@@ -175,6 +175,14 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
+      "team": "Dallas Mavericks",
+      "conference": "Western",
+      "division": "Southwest",
+      "seed": null,
+      "status": "play_in",
+      "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
+    },
+    {
       "team": "Denver Nuggets",
       "conference": "Western",
       "division": "Northwest",
@@ -186,14 +194,6 @@
       "team": "Golden State Warriors",
       "conference": "Western",
       "division": "Pacific",
-      "seed": null,
-      "status": "play_in",
-      "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
-    },
-    {
-      "team": "Dallas Mavericks",
-      "conference": "Western",
-      "division": "Southwest",
       "seed": null,
       "status": "play_in",
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
@@ -310,9 +310,9 @@
       {
         "team": "Dallas Mavericks",
         "rank": 4,
-        "wins": 16,
+        "wins": 17,
         "losses": 14,
-        "win_pct": 0.533
+        "win_pct": 0.548
       },
       {
         "team": "New Orleans Pelicans",
@@ -326,9 +326,9 @@
       {
         "team": "Los Angeles Lakers",
         "rank": 1,
-        "wins": 23,
+        "wins": 24,
         "losses": 9,
-        "win_pct": 0.719
+        "win_pct": 0.727
       },
       {
         "team": "Golden State Warriors",
@@ -415,8 +415,8 @@
         "team": "Denver Nuggets",
         "rank": 3,
         "wins": 17,
-        "losses": 13,
-        "win_pct": 0.567
+        "losses": 14,
+        "win_pct": 0.548
       },
       {
         "team": "Oklahoma City Thunder",
@@ -445,8 +445,8 @@
         "team": "Chicago Bulls",
         "rank": 2,
         "wins": 15,
-        "losses": 17,
-        "win_pct": 0.469
+        "losses": 18,
+        "win_pct": 0.455
       },
       {
         "team": "Cleveland Cavaliers",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-20 03:38 UTC"
+  "current_field_updated": "2026-12-20 12:03 UTC"
 }

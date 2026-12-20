@@ -298,9 +298,9 @@
       {
         "team": "BUF",
         "rank": 1,
-        "wins": 11,
+        "wins": 12,
         "losses": 2,
-        "win_pct": 0.846
+        "win_pct": 0.857
       },
       {
         "team": "NE",
@@ -329,8 +329,8 @@
         "team": "CHI",
         "rank": 1,
         "wins": 11,
-        "losses": 2,
-        "win_pct": 0.846
+        "losses": 3,
+        "win_pct": 0.786
       },
       {
         "team": "DET",
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-20 03:38 UTC"
+  "current_field_updated": "2026-12-20 12:03 UTC"
 }
