@@ -79,17 +79,17 @@
       "note": null
     },
     {
-      "team": "Boston Bruins",
+      "team": "New York Rangers",
       "conference": "Eastern",
-      "division": "Atlantic",
+      "division": "Metropolitan",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "New York Rangers",
+      "team": "Boston Bruins",
       "conference": "Eastern",
-      "division": "Metropolitan",
+      "division": "Atlantic",
       "seed": null,
       "status": "outside",
       "note": null
@@ -313,11 +313,11 @@
       {
         "team": "Philadelphia Flyers",
         "rank": 6,
-        "wins": 14,
+        "wins": 15,
         "losses": 22,
-        "win_pct": 0.389,
-        "points": 34,
-        "points_pct": 0.472
+        "win_pct": 0.405,
+        "points": 36,
+        "points_pct": 0.486
       },
       {
         "team": "Columbus Blue Jackets",
@@ -536,10 +536,10 @@
         "team": "Boston Bruins",
         "rank": 6,
         "wins": 18,
-        "losses": 16,
-        "win_pct": 0.529,
+        "losses": 17,
+        "win_pct": 0.514,
         "points": 37,
-        "points_pct": 0.544
+        "points_pct": 0.529
       },
       {
         "team": "Detroit Red Wings",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-20 17:09 UTC"
+  "current_field_updated": "2026-12-20 21:28 UTC"
 }

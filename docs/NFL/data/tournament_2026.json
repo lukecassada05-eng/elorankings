@@ -191,17 +191,17 @@
       "note": "Wildcard"
     },
     {
-      "team": "LA",
+      "team": "GB",
       "conference": "NFC",
-      "division": "NFC West",
+      "division": "NFC North",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "GB",
+      "team": "LA",
       "conference": "NFC",
-      "division": "NFC North",
+      "division": "NFC West",
       "seed": null,
       "status": "outside",
       "note": null
@@ -320,8 +320,8 @@
         "team": "MIA",
         "rank": 4,
         "wins": 1,
-        "losses": 12,
-        "win_pct": 0.077
+        "losses": 13,
+        "win_pct": 0.071
       }
     ],
     "NFC North": [
@@ -349,9 +349,9 @@
       {
         "team": "GB",
         "rank": 4,
-        "wins": 7,
+        "wins": 8,
         "losses": 6,
-        "win_pct": 0.538
+        "win_pct": 0.571
       }
     ],
     "AFC South": [
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-20 17:09 UTC"
+  "current_field_updated": "2026-12-20 21:28 UTC"
 }
