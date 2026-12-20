@@ -480,21 +480,21 @@
         "team": "Chicago Blackhawks",
         "rank": 8,
         "wins": 13,
-        "losses": 21,
-        "win_pct": 0.382,
+        "losses": 22,
+        "win_pct": 0.371,
         "points": 28,
-        "points_pct": 0.412
+        "points_pct": 0.4
       }
     ],
     "Atlantic": [
       {
         "team": "Ottawa Senators",
         "rank": 1,
-        "wins": 22,
+        "wins": 23,
         "losses": 14,
-        "win_pct": 0.611,
-        "points": 48,
-        "points_pct": 0.667
+        "win_pct": 0.622,
+        "points": 50,
+        "points_pct": 0.676
       },
       {
         "team": "Florida Panthers",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-20 12:03 UTC"
+  "current_field_updated": "2026-12-20 17:09 UTC"
 }
