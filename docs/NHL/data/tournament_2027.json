@@ -342,11 +342,11 @@
       {
         "team": "Edmonton Oilers",
         "rank": 1,
-        "wins": 23,
+        "wins": 24,
         "losses": 11,
-        "win_pct": 0.676,
-        "points": 49,
-        "points_pct": 0.721
+        "win_pct": 0.686,
+        "points": 51,
+        "points_pct": 0.729
       },
       {
         "team": "Vegas Golden Knights",
@@ -453,10 +453,10 @@
         "team": "Utah Mammoth",
         "rank": 5,
         "wins": 18,
-        "losses": 16,
-        "win_pct": 0.529,
-        "points": 39,
-        "points_pct": 0.574
+        "losses": 17,
+        "win_pct": 0.514,
+        "points": 40,
+        "points_pct": 0.571
       },
       {
         "team": "St. Louis Blues",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-19 21:25 UTC"
+  "current_field_updated": "2026-12-20 00:14 UTC"
 }
