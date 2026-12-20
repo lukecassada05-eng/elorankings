@@ -370,16 +370,16 @@
       {
         "team": "Atlanta Hawks",
         "rank": 2,
-        "wins": 20,
+        "wins": 21,
         "losses": 11,
-        "win_pct": 0.645
+        "win_pct": 0.656
       },
       {
         "team": "Orlando Magic",
         "rank": 3,
         "wins": 17,
-        "losses": 13,
-        "win_pct": 0.567
+        "losses": 14,
+        "win_pct": 0.548
       },
       {
         "team": "Washington Wizards",
@@ -392,8 +392,8 @@
         "team": "Charlotte Hornets",
         "rank": 5,
         "wins": 10,
-        "losses": 20,
-        "win_pct": 0.333
+        "losses": 21,
+        "win_pct": 0.323
       }
     ],
     "Northwest": [
@@ -407,9 +407,9 @@
       {
         "team": "Portland Trail Blazers",
         "rank": 2,
-        "wins": 18,
+        "wins": 19,
         "losses": 12,
-        "win_pct": 0.6
+        "win_pct": 0.613
       },
       {
         "team": "Denver Nuggets",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-20 00:14 UTC"
+  "current_field_updated": "2026-12-20 03:38 UTC"
 }
