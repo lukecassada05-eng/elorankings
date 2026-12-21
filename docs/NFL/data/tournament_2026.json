@@ -79,17 +79,17 @@
       "note": null
     },
     {
-      "team": "HOU",
+      "team": "NYJ",
       "conference": "AFC",
-      "division": "AFC South",
+      "division": "AFC East",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "NYJ",
+      "team": "HOU",
       "conference": "AFC",
-      "division": "AFC East",
+      "division": "AFC South",
       "seed": null,
       "status": "outside",
       "note": null
@@ -191,14 +191,6 @@
       "note": "Wildcard"
     },
     {
-      "team": "GB",
-      "conference": "NFC",
-      "division": "NFC North",
-      "seed": null,
-      "status": "outside",
-      "note": null
-    },
-    {
       "team": "LA",
       "conference": "NFC",
       "division": "NFC West",
@@ -207,15 +199,15 @@
       "note": null
     },
     {
-      "team": "WAS",
+      "team": "GB",
       "conference": "NFC",
-      "division": "NFC East",
+      "division": "NFC North",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "DAL",
+      "team": "WAS",
       "conference": "NFC",
       "division": "NFC East",
       "seed": null,
@@ -231,9 +223,9 @@
       "note": null
     },
     {
-      "team": "ARI",
+      "team": "DAL",
       "conference": "NFC",
-      "division": "NFC West",
+      "division": "NFC East",
       "seed": null,
       "status": "outside",
       "note": null
@@ -242,6 +234,14 @@
       "team": "ATL",
       "conference": "NFC",
       "division": "NFC South",
+      "seed": null,
+      "status": "outside",
+      "note": null
+    },
+    {
+      "team": "ARI",
+      "conference": "NFC",
+      "division": "NFC West",
       "seed": null,
       "status": "outside",
       "note": null
@@ -282,16 +282,16 @@
       {
         "team": "LA",
         "rank": 3,
-        "wins": 7,
+        "wins": 8,
         "losses": 6,
-        "win_pct": 0.538
+        "win_pct": 0.571
       },
       {
         "team": "ARI",
         "rank": 4,
         "wins": 4,
-        "losses": 9,
-        "win_pct": 0.308
+        "losses": 10,
+        "win_pct": 0.286
       }
     ],
     "AFC East": [
@@ -312,9 +312,9 @@
       {
         "team": "NYJ",
         "rank": 3,
-        "wins": 4,
+        "wins": 5,
         "losses": 9,
-        "win_pct": 0.308
+        "win_pct": 0.357
       },
       {
         "team": "MIA",
@@ -335,16 +335,16 @@
       {
         "team": "DET",
         "rank": 2,
-        "wins": 10,
+        "wins": 11,
         "losses": 3,
-        "win_pct": 0.769
+        "win_pct": 0.786
       },
       {
         "team": "MIN",
         "rank": 3,
         "wins": 10,
-        "losses": 3,
-        "win_pct": 0.769
+        "losses": 4,
+        "win_pct": 0.714
       },
       {
         "team": "GB",
@@ -388,9 +388,9 @@
       {
         "team": "DEN",
         "rank": 1,
-        "wins": 10,
+        "wins": 11,
         "losses": 3,
-        "win_pct": 0.769
+        "win_pct": 0.786
       },
       {
         "team": "KC",
@@ -403,8 +403,8 @@
         "team": "LV",
         "rank": 3,
         "wins": 5,
-        "losses": 8,
-        "win_pct": 0.385
+        "losses": 9,
+        "win_pct": 0.357
       },
       {
         "team": "LAC",
@@ -493,8 +493,8 @@
         "team": "DAL",
         "rank": 3,
         "wins": 5,
-        "losses": 8,
-        "win_pct": 0.385
+        "losses": 9,
+        "win_pct": 0.357
       },
       {
         "team": "PHI",
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-21 00:42 UTC"
+  "current_field_updated": "2026-12-21 10:30 UTC"
 }

@@ -55,7 +55,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Montreal Canadiens",
+      "team": "Buffalo Sabres",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": 4,
@@ -63,7 +63,7 @@
       "note": "Conference wildcard"
     },
     {
-      "team": "Buffalo Sabres",
+      "team": "Montreal Canadiens",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": 5,
@@ -278,19 +278,19 @@
         "team": "New Jersey Devils",
         "rank": 2,
         "wins": 27,
-        "losses": 9,
-        "win_pct": 0.75,
+        "losses": 10,
+        "win_pct": 0.73,
         "points": 54,
-        "points_pct": 0.75
+        "points_pct": 0.73
       },
       {
         "team": "New York Islanders",
         "rank": 3,
-        "wins": 16,
+        "wins": 17,
         "losses": 18,
-        "win_pct": 0.471,
-        "points": 39,
-        "points_pct": 0.574
+        "win_pct": 0.486,
+        "points": 41,
+        "points_pct": 0.586
       },
       {
         "team": "Washington Capitals",
@@ -305,10 +305,10 @@
         "team": "New York Rangers",
         "rank": 5,
         "wins": 17,
-        "losses": 16,
-        "win_pct": 0.515,
-        "points": 35,
-        "points_pct": 0.53
+        "losses": 17,
+        "win_pct": 0.5,
+        "points": 36,
+        "points_pct": 0.529
       },
       {
         "team": "Philadelphia Flyers",
@@ -342,11 +342,11 @@
       {
         "team": "Edmonton Oilers",
         "rank": 1,
-        "wins": 24,
+        "wins": 25,
         "losses": 11,
-        "win_pct": 0.686,
-        "points": 51,
-        "points_pct": 0.729
+        "win_pct": 0.694,
+        "points": 53,
+        "points_pct": 0.736
       },
       {
         "team": "Vegas Golden Knights",
@@ -361,9 +361,9 @@
         "team": "Seattle Kraken",
         "rank": 3,
         "wins": 15,
-        "losses": 19,
-        "win_pct": 0.441,
-        "points": 36,
+        "losses": 20,
+        "win_pct": 0.429,
+        "points": 37,
         "points_pct": 0.529
       },
       {
@@ -379,19 +379,19 @@
         "team": "Anaheim Ducks",
         "rank": 5,
         "wins": 17,
-        "losses": 20,
-        "win_pct": 0.459,
+        "losses": 21,
+        "win_pct": 0.447,
         "points": 37,
-        "points_pct": 0.5
+        "points_pct": 0.487
       },
       {
         "team": "Los Angeles Kings",
         "rank": 6,
         "wins": 14,
-        "losses": 18,
-        "win_pct": 0.438,
+        "losses": 19,
+        "win_pct": 0.424,
         "points": 31,
-        "points_pct": 0.484
+        "points_pct": 0.47
       },
       {
         "team": "Calgary Flames",
@@ -425,29 +425,29 @@
       {
         "team": "Colorado Avalanche",
         "rank": 2,
-        "wins": 20,
+        "wins": 21,
         "losses": 14,
-        "win_pct": 0.588,
-        "points": 45,
-        "points_pct": 0.662
+        "win_pct": 0.6,
+        "points": 47,
+        "points_pct": 0.671
       },
       {
         "team": "Nashville Predators",
         "rank": 3,
-        "wins": 18,
+        "wins": 19,
         "losses": 17,
-        "win_pct": 0.514,
-        "points": 43,
-        "points_pct": 0.614
+        "win_pct": 0.528,
+        "points": 45,
+        "points_pct": 0.625
       },
       {
         "team": "Dallas Stars",
         "rank": 4,
-        "wins": 19,
+        "wins": 20,
         "losses": 14,
-        "win_pct": 0.576,
-        "points": 40,
-        "points_pct": 0.606
+        "win_pct": 0.588,
+        "points": 42,
+        "points_pct": 0.618
       },
       {
         "team": "Utah Mammoth",
@@ -471,10 +471,10 @@
         "team": "Winnipeg Jets",
         "rank": 7,
         "wins": 18,
-        "losses": 19,
-        "win_pct": 0.486,
+        "losses": 20,
+        "win_pct": 0.474,
         "points": 41,
-        "points_pct": 0.554
+        "points_pct": 0.539
       },
       {
         "team": "Chicago Blackhawks",
@@ -509,28 +509,28 @@
         "team": "Tampa Bay Lightning",
         "rank": 3,
         "wins": 20,
-        "losses": 15,
-        "win_pct": 0.571,
+        "losses": 16,
+        "win_pct": 0.556,
         "points": 44,
-        "points_pct": 0.629
+        "points_pct": 0.611
+      },
+      {
+        "team": "Buffalo Sabres",
+        "rank": 4,
+        "wins": 18,
+        "losses": 18,
+        "win_pct": 0.5,
+        "points": 41,
+        "points_pct": 0.569
       },
       {
         "team": "Montreal Canadiens",
-        "rank": 4,
+        "rank": 5,
         "wins": 16,
         "losses": 18,
         "win_pct": 0.471,
         "points": 38,
         "points_pct": 0.559
-      },
-      {
-        "team": "Buffalo Sabres",
-        "rank": 5,
-        "wins": 17,
-        "losses": 18,
-        "win_pct": 0.486,
-        "points": 39,
-        "points_pct": 0.557
       },
       {
         "team": "Boston Bruins",
@@ -544,11 +544,11 @@
       {
         "team": "Detroit Red Wings",
         "rank": 7,
-        "wins": 12,
+        "wins": 13,
         "losses": 22,
-        "win_pct": 0.353,
-        "points": 28,
-        "points_pct": 0.412
+        "win_pct": 0.371,
+        "points": 30,
+        "points_pct": 0.429
       },
       {
         "team": "Toronto Maple Leafs",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-21 00:42 UTC"
+  "current_field_updated": "2026-12-21 10:30 UTC"
 }
