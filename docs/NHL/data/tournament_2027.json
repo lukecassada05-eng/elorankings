@@ -191,7 +191,7 @@
       "note": "Conference wildcard"
     },
     {
-      "team": "Utah Mammoth",
+      "team": "St. Louis Blues",
       "conference": "Western",
       "division": "Central",
       "seed": 5,
@@ -199,7 +199,7 @@
       "note": "Conference wildcard"
     },
     {
-      "team": "St. Louis Blues",
+      "team": "Utah Mammoth",
       "conference": "Western",
       "division": "Central",
       "seed": null,
@@ -269,10 +269,10 @@
         "team": "Carolina Hurricanes",
         "rank": 1,
         "wins": 27,
-        "losses": 6,
-        "win_pct": 0.818,
+        "losses": 7,
+        "win_pct": 0.794,
         "points": 56,
-        "points_pct": 0.848
+        "points_pct": 0.824
       },
       {
         "team": "New Jersey Devils",
@@ -351,11 +351,11 @@
       {
         "team": "Vegas Golden Knights",
         "rank": 2,
-        "wins": 18,
+        "wins": 19,
         "losses": 17,
-        "win_pct": 0.514,
-        "points": 45,
-        "points_pct": 0.643
+        "win_pct": 0.528,
+        "points": 47,
+        "points_pct": 0.653
       },
       {
         "team": "Seattle Kraken",
@@ -405,11 +405,11 @@
       {
         "team": "Vancouver Canucks",
         "rank": 8,
-        "wins": 6,
+        "wins": 7,
         "losses": 31,
-        "win_pct": 0.162,
-        "points": 14,
-        "points_pct": 0.189
+        "win_pct": 0.184,
+        "points": 16,
+        "points_pct": 0.211
       }
     ],
     "Central": [
@@ -450,16 +450,16 @@
         "points_pct": 0.618
       },
       {
-        "team": "Utah Mammoth",
+        "team": "St. Louis Blues",
         "rank": 5,
-        "wins": 18,
-        "losses": 17,
+        "wins": 19,
+        "losses": 18,
         "win_pct": 0.514,
-        "points": 40,
-        "points_pct": 0.571
+        "points": 42,
+        "points_pct": 0.568
       },
       {
-        "team": "St. Louis Blues",
+        "team": "Utah Mammoth",
         "rank": 6,
         "wins": 18,
         "losses": 18,
@@ -500,10 +500,10 @@
         "team": "Florida Panthers",
         "rank": 2,
         "wins": 20,
-        "losses": 15,
-        "win_pct": 0.571,
+        "losses": 16,
+        "win_pct": 0.556,
         "points": 45,
-        "points_pct": 0.643
+        "points_pct": 0.625
       },
       {
         "team": "Tampa Bay Lightning",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-22 02:59 UTC"
+  "current_field_updated": "2026-12-22 10:29 UTC"
 }
