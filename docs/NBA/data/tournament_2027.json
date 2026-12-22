@@ -71,17 +71,17 @@
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
     },
     {
-      "team": "Toronto Raptors",
+      "team": "Cleveland Cavaliers",
       "conference": "Eastern",
-      "division": "Atlantic",
+      "division": "Central",
       "seed": null,
       "status": "play_in",
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
     },
     {
-      "team": "Cleveland Cavaliers",
+      "team": "Toronto Raptors",
       "conference": "Eastern",
-      "division": "Central",
+      "division": "Atlantic",
       "seed": null,
       "status": "play_in",
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
@@ -260,15 +260,15 @@
         "team": "Philadelphia 76ers",
         "rank": 2,
         "wins": 20,
-        "losses": 12,
-        "win_pct": 0.625
+        "losses": 13,
+        "win_pct": 0.606
       },
       {
         "team": "New York Knicks",
         "rank": 3,
         "wins": 16,
-        "losses": 17,
-        "win_pct": 0.485
+        "losses": 18,
+        "win_pct": 0.471
       },
       {
         "team": "Toronto Raptors",
@@ -318,8 +318,8 @@
         "team": "Sacramento Kings",
         "rank": 5,
         "wins": 4,
-        "losses": 28,
-        "win_pct": 0.125
+        "losses": 29,
+        "win_pct": 0.121
       }
     ],
     "Southwest": [
@@ -377,9 +377,9 @@
       {
         "team": "Orlando Magic",
         "rank": 3,
-        "wins": 17,
+        "wins": 18,
         "losses": 14,
-        "win_pct": 0.548
+        "win_pct": 0.562
       },
       {
         "team": "Washington Wizards",
@@ -391,9 +391,9 @@
       {
         "team": "Charlotte Hornets",
         "rank": 5,
-        "wins": 10,
+        "wins": 11,
         "losses": 21,
-        "win_pct": 0.323
+        "win_pct": 0.344
       }
     ],
     "Northwest": [
@@ -451,9 +451,9 @@
       {
         "team": "Cleveland Cavaliers",
         "rank": 3,
-        "wins": 13,
+        "wins": 14,
         "losses": 19,
-        "win_pct": 0.406
+        "win_pct": 0.424
       },
       {
         "team": "Indiana Pacers",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-21 21:20 UTC"
+  "current_field_updated": "2026-12-22 02:59 UTC"
 }

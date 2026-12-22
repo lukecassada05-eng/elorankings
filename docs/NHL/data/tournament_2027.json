@@ -63,17 +63,17 @@
       "note": "Conference wildcard"
     },
     {
-      "team": "Montreal Canadiens",
+      "team": "Washington Capitals",
       "conference": "Eastern",
-      "division": "Atlantic",
+      "division": "Metropolitan",
       "seed": 5,
       "status": "wildcard",
       "note": "Conference wildcard"
     },
     {
-      "team": "Washington Capitals",
+      "team": "Montreal Canadiens",
       "conference": "Eastern",
-      "division": "Metropolitan",
+      "division": "Atlantic",
       "seed": null,
       "status": "outside",
       "note": null
@@ -295,11 +295,11 @@
       {
         "team": "Washington Capitals",
         "rank": 4,
-        "wins": 18,
+        "wins": 19,
         "losses": 15,
-        "win_pct": 0.545,
-        "points": 36,
-        "points_pct": 0.545
+        "win_pct": 0.559,
+        "points": 38,
+        "points_pct": 0.559
       },
       {
         "team": "New York Rangers",
@@ -314,19 +314,19 @@
         "team": "Philadelphia Flyers",
         "rank": 6,
         "wins": 15,
-        "losses": 22,
-        "win_pct": 0.405,
-        "points": 36,
-        "points_pct": 0.486
+        "losses": 23,
+        "win_pct": 0.395,
+        "points": 37,
+        "points_pct": 0.487
       },
       {
         "team": "Columbus Blue Jackets",
         "rank": 7,
-        "wins": 15,
+        "wins": 16,
         "losses": 18,
-        "win_pct": 0.455,
-        "points": 31,
-        "points_pct": 0.47
+        "win_pct": 0.471,
+        "points": 33,
+        "points_pct": 0.485
       },
       {
         "team": "Pittsburgh Penguins",
@@ -554,12 +554,12 @@
         "team": "Toronto Maple Leafs",
         "rank": 8,
         "wins": 11,
-        "losses": 23,
-        "win_pct": 0.324,
+        "losses": 24,
+        "win_pct": 0.314,
         "points": 28,
-        "points_pct": 0.412
+        "points_pct": 0.4
       }
     ]
   },
-  "current_field_updated": "2026-12-21 21:20 UTC"
+  "current_field_updated": "2026-12-22 02:59 UTC"
 }
