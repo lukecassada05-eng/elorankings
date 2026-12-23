@@ -31,17 +31,17 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Philadelphia 76ers",
+      "team": "Detroit Pistons",
       "conference": "Eastern",
-      "division": "Atlantic",
+      "division": "Central",
       "seed": 4,
       "status": "clinched_top6",
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Detroit Pistons",
+      "team": "Philadelphia 76ers",
       "conference": "Eastern",
-      "division": "Central",
+      "division": "Atlantic",
       "seed": 5,
       "status": "clinched_top6",
       "note": "Top 6 — direct playoff seed"
@@ -79,7 +79,7 @@
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
     },
     {
-      "team": "Toronto Raptors",
+      "team": "Brooklyn Nets",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": null,
@@ -87,7 +87,7 @@
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
     },
     {
-      "team": "Brooklyn Nets",
+      "team": "Toronto Raptors",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": null,
@@ -175,6 +175,14 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
+      "team": "Dallas Mavericks",
+      "conference": "Western",
+      "division": "Southwest",
+      "seed": null,
+      "status": "play_in",
+      "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
+    },
+    {
       "team": "Denver Nuggets",
       "conference": "Western",
       "division": "Northwest",
@@ -186,14 +194,6 @@
       "team": "Golden State Warriors",
       "conference": "Western",
       "division": "Pacific",
-      "seed": null,
-      "status": "play_in",
-      "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
-    },
-    {
-      "team": "Dallas Mavericks",
-      "conference": "Western",
-      "division": "Southwest",
       "seed": null,
       "status": "play_in",
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
@@ -271,18 +271,18 @@
         "win_pct": 0.471
       },
       {
-        "team": "Toronto Raptors",
+        "team": "Brooklyn Nets",
         "rank": 4,
         "wins": 14,
         "losses": 19,
         "win_pct": 0.424
       },
       {
-        "team": "Brooklyn Nets",
+        "team": "Toronto Raptors",
         "rank": 5,
         "wins": 14,
-        "losses": 19,
-        "win_pct": 0.424
+        "losses": 20,
+        "win_pct": 0.412
       }
     ],
     "Pacific": [
@@ -297,8 +297,8 @@
         "team": "Golden State Warriors",
         "rank": 2,
         "wins": 19,
-        "losses": 15,
-        "win_pct": 0.559
+        "losses": 16,
+        "win_pct": 0.543
       },
       {
         "team": "Phoenix Suns",
@@ -347,9 +347,9 @@
       {
         "team": "Dallas Mavericks",
         "rank": 4,
-        "wins": 17,
+        "wins": 18,
         "losses": 14,
-        "win_pct": 0.548
+        "win_pct": 0.562
       },
       {
         "team": "New Orleans Pelicans",
@@ -384,9 +384,9 @@
       {
         "team": "Washington Wizards",
         "rank": 4,
-        "wins": 12,
+        "wins": 13,
         "losses": 21,
-        "win_pct": 0.364
+        "win_pct": 0.382
       },
       {
         "team": "Charlotte Hornets",
@@ -422,8 +422,8 @@
         "team": "Oklahoma City Thunder",
         "rank": 4,
         "wins": 16,
-        "losses": 17,
-        "win_pct": 0.485
+        "losses": 18,
+        "win_pct": 0.471
       },
       {
         "team": "Utah Jazz",
@@ -437,9 +437,9 @@
       {
         "team": "Detroit Pistons",
         "rank": 1,
-        "wins": 19,
+        "wins": 20,
         "losses": 13,
-        "win_pct": 0.594
+        "win_pct": 0.606
       },
       {
         "team": "Chicago Bulls",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-23 01:31 UTC"
+  "current_field_updated": "2026-12-23 09:58 UTC"
 }
