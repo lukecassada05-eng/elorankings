@@ -268,9 +268,9 @@
       {
         "team": "BUF",
         "rank": 1,
-        "wins": 12,
+        "wins": 13,
         "losses": 2,
-        "win_pct": 0.857
+        "win_pct": 0.867
       },
       {
         "team": "NE",
@@ -305,16 +305,16 @@
       {
         "team": "SEA",
         "rank": 2,
-        "wins": 9,
+        "wins": 10,
         "losses": 5,
-        "win_pct": 0.643
+        "win_pct": 0.667
       },
       {
         "team": "LA",
         "rank": 3,
         "wins": 8,
-        "losses": 6,
-        "win_pct": 0.571
+        "losses": 7,
+        "win_pct": 0.533
       },
       {
         "team": "ARI",
@@ -328,9 +328,9 @@
       {
         "team": "CHI",
         "rank": 1,
-        "wins": 11,
+        "wins": 12,
         "losses": 3,
-        "win_pct": 0.786
+        "win_pct": 0.8
       },
       {
         "team": "DET",
@@ -350,8 +350,8 @@
         "team": "GB",
         "rank": 4,
         "wins": 8,
-        "losses": 6,
-        "win_pct": 0.571
+        "losses": 7,
+        "win_pct": 0.533
       }
     ],
     "AFC South": [
@@ -389,8 +389,8 @@
         "team": "DEN",
         "rank": 1,
         "wins": 11,
-        "losses": 3,
-        "win_pct": 0.786
+        "losses": 4,
+        "win_pct": 0.733
       },
       {
         "team": "KC",
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-26 05:54 UTC"
+  "current_field_updated": "2026-12-26 10:54 UTC"
 }
