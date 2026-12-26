@@ -71,6 +71,14 @@
       "note": null
     },
     {
+      "team": "HOU",
+      "conference": "AFC",
+      "division": "AFC South",
+      "seed": null,
+      "status": "outside",
+      "note": null
+    },
+    {
       "team": "LV",
       "conference": "AFC",
       "division": "AFC West",
@@ -82,14 +90,6 @@
       "team": "NYJ",
       "conference": "AFC",
       "division": "AFC East",
-      "seed": null,
-      "status": "outside",
-      "note": null
-    },
-    {
-      "team": "HOU",
-      "conference": "AFC",
-      "division": "AFC South",
       "seed": null,
       "status": "outside",
       "note": null
@@ -239,17 +239,17 @@
       "note": null
     },
     {
-      "team": "ARI",
+      "team": "NO",
       "conference": "NFC",
-      "division": "NFC West",
+      "division": "NFC South",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "NO",
+      "team": "ARI",
       "conference": "NFC",
-      "division": "NFC South",
+      "division": "NFC West",
       "seed": null,
       "status": "outside",
       "note": null
@@ -365,9 +365,9 @@
       {
         "team": "HOU",
         "rank": 2,
-        "wins": 5,
+        "wins": 6,
         "losses": 9,
-        "win_pct": 0.357
+        "win_pct": 0.4
       },
       {
         "team": "IND",
@@ -500,10 +500,10 @@
         "team": "PHI",
         "rank": 4,
         "wins": 4,
-        "losses": 10,
-        "win_pct": 0.286
+        "losses": 11,
+        "win_pct": 0.267
       }
     ]
   },
-  "current_field_updated": "2026-12-25 01:38 UTC"
+  "current_field_updated": "2026-12-26 05:25 UTC"
 }
