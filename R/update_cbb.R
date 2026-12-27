@@ -75,7 +75,19 @@ Sys.setenv(TZ = "America/New_York")
 today          <- Sys.Date()
 CURRENT_SEASON <- as.integer(format(today, "%Y")) +
                   (if (as.integer(format(today, "%m")) >= 7) 1L else 0L)
-SEASONS        <- 2003:(CURRENT_SEASON + 1L)  # +1 catches next season if started
+SEASONS        <- 2002:(CURRENT_SEASON + 1L)  # +1 catches next season if started
+# 2002 (the 2001-02 season) is as far back as this goes: ESPN's site API
+# (site.api.espn.com/.../scoreboard, the only data source this file uses)
+# has a genuinely empty schedule for 2001 (2000-01) -- checked directly
+# against the live API on four separate dates spread across that whole
+# season (mid-January, mid-February, and NCAA Tournament time in March),
+# every one came back with zero events, and the response's own
+# `leagues.calendar` field (ESPN's declared index of game dates for a
+# season) is an empty list for 2000-01 versus ~138 populated dates for
+# 2001-02. That's not a few missing days, it's ESPN not carrying that
+# season in this feed at all, so there's nothing here for SEASONS to
+# start any earlier than 2002 without switching to a different data
+# source entirely.
 
 # ── Recent-seasons-only mode ─────────────────────────────────────
 # By default this processes EVERY season from 2003 through next season,
@@ -676,6 +688,7 @@ for (s in SEASONS) {
   # which is correct: there's no "final" season to distinguish from "pre-
   # tournament" until the season actually finishes.
   TOURNEY_CUTOFF_BY_SEASON <- c(
+    "2002" = "2002-03-11",
     "2003" = "2003-03-17", "2004" = "2004-03-15", "2005" = "2005-03-14",
     "2006" = "2006-03-13", "2007" = "2007-03-12", "2008" = "2008-03-17",
     "2009" = "2009-03-16", "2010" = "2010-03-15", "2011" = "2011-03-14",
