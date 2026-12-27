@@ -95,7 +95,7 @@
       "note": null
     },
     {
-      "team": "Philadelphia Flyers",
+      "team": "Columbus Blue Jackets",
       "conference": "Eastern",
       "division": "Metropolitan",
       "seed": null,
@@ -103,7 +103,7 @@
       "note": null
     },
     {
-      "team": "Columbus Blue Jackets",
+      "team": "Philadelphia Flyers",
       "conference": "Eastern",
       "division": "Metropolitan",
       "seed": null,
@@ -311,22 +311,22 @@
         "points_pct": 0.543
       },
       {
-        "team": "Philadelphia Flyers",
-        "rank": 6,
-        "wins": 15,
-        "losses": 23,
-        "win_pct": 0.395,
-        "points": 37,
-        "points_pct": 0.487
-      },
-      {
         "team": "Columbus Blue Jackets",
-        "rank": 7,
+        "rank": 6,
         "wins": 17,
         "losses": 19,
         "win_pct": 0.472,
         "points": 35,
         "points_pct": 0.486
+      },
+      {
+        "team": "Philadelphia Flyers",
+        "rank": 7,
+        "wins": 15,
+        "losses": 24,
+        "win_pct": 0.385,
+        "points": 37,
+        "points_pct": 0.474
       },
       {
         "team": "Pittsburgh Penguins",
@@ -479,11 +479,11 @@
       {
         "team": "Chicago Blackhawks",
         "rank": 8,
-        "wins": 13,
+        "wins": 14,
         "losses": 22,
-        "win_pct": 0.371,
-        "points": 28,
-        "points_pct": 0.4
+        "win_pct": 0.389,
+        "points": 30,
+        "points_pct": 0.417
       }
     ],
     "Atlantic": [
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-27 20:01 UTC"
+  "current_field_updated": "2026-12-27 23:52 UTC"
 }
