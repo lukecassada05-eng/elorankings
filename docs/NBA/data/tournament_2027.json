@@ -303,9 +303,9 @@
       {
         "team": "Memphis Grizzlies",
         "rank": 3,
-        "wins": 24,
+        "wins": 25,
         "losses": 12,
-        "win_pct": 0.667
+        "win_pct": 0.676
       },
       {
         "team": "Dallas Mavericks",
@@ -422,8 +422,8 @@
         "team": "LA Clippers",
         "rank": 4,
         "wins": 8,
-        "losses": 24,
-        "win_pct": 0.25
+        "losses": 25,
+        "win_pct": 0.242
       },
       {
         "team": "Sacramento Kings",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-27 04:45 UTC"
+  "current_field_updated": "2026-12-27 13:02 UTC"
 }

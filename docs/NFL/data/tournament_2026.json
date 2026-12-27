@@ -343,8 +343,8 @@
         "team": "MIN",
         "rank": 3,
         "wins": 10,
-        "losses": 4,
-        "win_pct": 0.714
+        "losses": 5,
+        "win_pct": 0.667
       },
       {
         "team": "GB",
@@ -485,9 +485,9 @@
       {
         "team": "WAS",
         "rank": 2,
-        "wins": 6,
+        "wins": 7,
         "losses": 7,
-        "win_pct": 0.462
+        "win_pct": 0.5
       },
       {
         "team": "DAL",
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-27 04:45 UTC"
+  "current_field_updated": "2026-12-27 13:02 UTC"
 }

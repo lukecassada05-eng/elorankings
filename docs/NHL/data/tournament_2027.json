@@ -175,7 +175,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Seattle Kraken",
+      "team": "San Jose Sharks",
       "conference": "Western",
       "division": "Pacific",
       "seed": 3,
@@ -215,7 +215,7 @@
       "note": null
     },
     {
-      "team": "San Jose Sharks",
+      "team": "Seattle Kraken",
       "conference": "Western",
       "division": "Pacific",
       "seed": null,
@@ -352,28 +352,28 @@
         "team": "Vegas Golden Knights",
         "rank": 2,
         "wins": 19,
-        "losses": 18,
-        "win_pct": 0.514,
-        "points": 47,
-        "points_pct": 0.635
+        "losses": 19,
+        "win_pct": 0.5,
+        "points": 48,
+        "points_pct": 0.632
+      },
+      {
+        "team": "San Jose Sharks",
+        "rank": 3,
+        "wins": 20,
+        "losses": 21,
+        "win_pct": 0.488,
+        "points": 43,
+        "points_pct": 0.524
       },
       {
         "team": "Seattle Kraken",
-        "rank": 3,
+        "rank": 4,
         "wins": 15,
         "losses": 21,
         "win_pct": 0.417,
         "points": 37,
         "points_pct": 0.514
-      },
-      {
-        "team": "San Jose Sharks",
-        "rank": 4,
-        "wins": 19,
-        "losses": 21,
-        "win_pct": 0.475,
-        "points": 41,
-        "points_pct": 0.512
       },
       {
         "team": "Anaheim Ducks",
@@ -387,29 +387,29 @@
       {
         "team": "Los Angeles Kings",
         "rank": 6,
-        "wins": 15,
+        "wins": 16,
         "losses": 19,
-        "win_pct": 0.441,
-        "points": 33,
-        "points_pct": 0.485
+        "win_pct": 0.457,
+        "points": 35,
+        "points_pct": 0.5
       },
       {
         "team": "Calgary Flames",
         "rank": 7,
-        "wins": 14,
+        "wins": 15,
         "losses": 23,
-        "win_pct": 0.378,
-        "points": 32,
-        "points_pct": 0.432
+        "win_pct": 0.395,
+        "points": 34,
+        "points_pct": 0.447
       },
       {
         "team": "Vancouver Canucks",
         "rank": 8,
         "wins": 7,
-        "losses": 31,
-        "win_pct": 0.184,
+        "losses": 32,
+        "win_pct": 0.179,
         "points": 16,
-        "points_pct": 0.211
+        "points_pct": 0.205
       }
     ],
     "Central": [
@@ -471,10 +471,10 @@
         "team": "Utah Mammoth",
         "rank": 7,
         "wins": 18,
-        "losses": 18,
-        "win_pct": 0.5,
+        "losses": 19,
+        "win_pct": 0.486,
         "points": 40,
-        "points_pct": 0.556
+        "points_pct": 0.541
       },
       {
         "team": "Chicago Blackhawks",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-27 04:45 UTC"
+  "current_field_updated": "2026-12-27 13:02 UTC"
 }
