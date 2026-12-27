@@ -373,8 +373,8 @@
         "team": "IND",
         "rank": 3,
         "wins": 4,
-        "losses": 10,
-        "win_pct": 0.286
+        "losses": 11,
+        "win_pct": 0.267
       },
       {
         "team": "TEN",
@@ -448,9 +448,9 @@
       {
         "team": "CIN",
         "rank": 1,
-        "wins": 9,
+        "wins": 10,
         "losses": 5,
-        "win_pct": 0.643
+        "win_pct": 0.667
       },
       {
         "team": "PIT",
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-26 21:48 UTC"
+  "current_field_updated": "2026-12-27 04:45 UTC"
 }
