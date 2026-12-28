@@ -71,6 +71,14 @@
       "note": null
     },
     {
+      "team": "LV",
+      "conference": "AFC",
+      "division": "AFC West",
+      "seed": null,
+      "status": "outside",
+      "note": null
+    },
+    {
       "team": "NYJ",
       "conference": "AFC",
       "division": "AFC East",
@@ -82,14 +90,6 @@
       "team": "HOU",
       "conference": "AFC",
       "division": "AFC South",
-      "seed": null,
-      "status": "outside",
-      "note": null
-    },
-    {
-      "team": "LV",
-      "conference": "AFC",
-      "division": "AFC West",
       "seed": null,
       "status": "outside",
       "note": null
@@ -111,17 +111,17 @@
       "note": null
     },
     {
-      "team": "TEN",
+      "team": "LAC",
       "conference": "AFC",
-      "division": "AFC South",
+      "division": "AFC West",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "LAC",
+      "team": "TEN",
       "conference": "AFC",
-      "division": "AFC West",
+      "division": "AFC South",
       "seed": null,
       "status": "outside",
       "note": null
@@ -294,36 +294,6 @@
         "win_pct": 0.067
       }
     ],
-    "NFC West": [
-      {
-        "team": "SF",
-        "rank": 1,
-        "wins": 13,
-        "losses": 1,
-        "win_pct": 0.929
-      },
-      {
-        "team": "SEA",
-        "rank": 2,
-        "wins": 10,
-        "losses": 5,
-        "win_pct": 0.667
-      },
-      {
-        "team": "LA",
-        "rank": 3,
-        "wins": 8,
-        "losses": 7,
-        "win_pct": 0.533
-      },
-      {
-        "team": "ARI",
-        "rank": 4,
-        "wins": 4,
-        "losses": 11,
-        "win_pct": 0.267
-      }
-    ],
     "NFC North": [
       {
         "team": "CHI",
@@ -354,6 +324,66 @@
         "win_pct": 0.533
       }
     ],
+    "NFC West": [
+      {
+        "team": "SF",
+        "rank": 1,
+        "wins": 13,
+        "losses": 2,
+        "win_pct": 0.867
+      },
+      {
+        "team": "SEA",
+        "rank": 2,
+        "wins": 10,
+        "losses": 5,
+        "win_pct": 0.667
+      },
+      {
+        "team": "LA",
+        "rank": 3,
+        "wins": 8,
+        "losses": 7,
+        "win_pct": 0.533
+      },
+      {
+        "team": "ARI",
+        "rank": 4,
+        "wins": 4,
+        "losses": 11,
+        "win_pct": 0.267
+      }
+    ],
+    "AFC West": [
+      {
+        "team": "DEN",
+        "rank": 1,
+        "wins": 11,
+        "losses": 4,
+        "win_pct": 0.733
+      },
+      {
+        "team": "KC",
+        "rank": 2,
+        "wins": 10,
+        "losses": 5,
+        "win_pct": 0.667
+      },
+      {
+        "team": "LV",
+        "rank": 3,
+        "wins": 6,
+        "losses": 9,
+        "win_pct": 0.4
+      },
+      {
+        "team": "LAC",
+        "rank": 4,
+        "wins": 3,
+        "losses": 12,
+        "win_pct": 0.2
+      }
+    ],
     "AFC South": [
       {
         "team": "JAX",
@@ -378,36 +408,6 @@
       },
       {
         "team": "TEN",
-        "rank": 4,
-        "wins": 3,
-        "losses": 11,
-        "win_pct": 0.214
-      }
-    ],
-    "AFC West": [
-      {
-        "team": "DEN",
-        "rank": 1,
-        "wins": 11,
-        "losses": 4,
-        "win_pct": 0.733
-      },
-      {
-        "team": "KC",
-        "rank": 2,
-        "wins": 9,
-        "losses": 5,
-        "win_pct": 0.643
-      },
-      {
-        "team": "LV",
-        "rank": 3,
-        "wins": 5,
-        "losses": 9,
-        "win_pct": 0.357
-      },
-      {
-        "team": "LAC",
         "rank": 4,
         "wins": 3,
         "losses": 12,
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-27 23:52 UTC"
+  "current_field_updated": "2026-12-28 00:59 UTC"
 }
