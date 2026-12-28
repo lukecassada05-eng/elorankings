@@ -223,17 +223,17 @@
       "note": null
     },
     {
-      "team": "DAL",
+      "team": "NO",
       "conference": "NFC",
-      "division": "NFC East",
+      "division": "NFC South",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "NO",
+      "team": "DAL",
       "conference": "NFC",
-      "division": "NFC South",
+      "division": "NFC East",
       "seed": null,
       "status": "outside",
       "note": null
@@ -388,9 +388,9 @@
       {
         "team": "JAX",
         "rank": 1,
-        "wins": 10,
+        "wins": 11,
         "losses": 4,
-        "win_pct": 0.714
+        "win_pct": 0.733
       },
       {
         "team": "HOU",
@@ -493,8 +493,8 @@
         "team": "DAL",
         "rank": 3,
         "wins": 5,
-        "losses": 9,
-        "win_pct": 0.357
+        "losses": 10,
+        "win_pct": 0.333
       },
       {
         "team": "PHI",
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-28 00:59 UTC"
+  "current_field_updated": "2026-12-28 11:18 UTC"
 }
