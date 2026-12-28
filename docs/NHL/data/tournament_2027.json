@@ -352,10 +352,10 @@
         "team": "Vegas Golden Knights",
         "rank": 2,
         "wins": 19,
-        "losses": 19,
-        "win_pct": 0.5,
-        "points": 48,
-        "points_pct": 0.632
+        "losses": 20,
+        "win_pct": 0.487,
+        "points": 49,
+        "points_pct": 0.628
       },
       {
         "team": "San Jose Sharks",
@@ -416,11 +416,11 @@
       {
         "team": "Minnesota Wild",
         "rank": 1,
-        "wins": 24,
+        "wins": 25,
         "losses": 16,
-        "win_pct": 0.6,
-        "points": 55,
-        "points_pct": 0.688
+        "win_pct": 0.61,
+        "points": 57,
+        "points_pct": 0.695
       },
       {
         "team": "Colorado Avalanche",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-28 11:18 UTC"
+  "current_field_updated": "2026-12-28 23:42 UTC"
 }
