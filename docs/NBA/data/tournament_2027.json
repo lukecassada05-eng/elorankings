@@ -167,17 +167,17 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Denver Nuggets",
+      "team": "Dallas Mavericks",
       "conference": "Western",
-      "division": "Northwest",
+      "division": "Southwest",
       "seed": 6,
       "status": "clinched_top6",
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Dallas Mavericks",
+      "team": "Denver Nuggets",
       "conference": "Western",
-      "division": "Southwest",
+      "division": "Northwest",
       "seed": null,
       "status": "play_in",
       "note": "Play-in tournament (seeds 7-10); exact 7/8/9/10 slot depends on play-in games, not modeled here"
@@ -363,16 +363,16 @@
       {
         "team": "Minnesota Timberwolves",
         "rank": 1,
-        "wins": 24,
+        "wins": 25,
         "losses": 15,
-        "win_pct": 0.615
+        "win_pct": 0.625
       },
       {
         "team": "Denver Nuggets",
         "rank": 2,
         "wins": 21,
-        "losses": 14,
-        "win_pct": 0.6
+        "losses": 15,
+        "win_pct": 0.583
       },
       {
         "team": "Portland Trail Blazers",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-29 06:06 UTC"
+  "current_field_updated": "2026-12-29 15:56 UTC"
 }
