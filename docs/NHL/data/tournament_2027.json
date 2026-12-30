@@ -23,7 +23,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Montreal Canadiens",
+      "team": "Buffalo Sabres",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": 3,
@@ -63,7 +63,7 @@
       "note": "Conference wildcard"
     },
     {
-      "team": "Buffalo Sabres",
+      "team": "Tampa Bay Lightning",
       "conference": "Eastern",
       "division": "Atlantic",
       "seed": 5,
@@ -71,17 +71,17 @@
       "note": "Conference wildcard"
     },
     {
-      "team": "Tampa Bay Lightning",
+      "team": "New York Rangers",
       "conference": "Eastern",
-      "division": "Atlantic",
+      "division": "Metropolitan",
       "seed": null,
       "status": "outside",
       "note": null
     },
     {
-      "team": "New York Rangers",
+      "team": "Montreal Canadiens",
       "conference": "Eastern",
-      "division": "Metropolitan",
+      "division": "Atlantic",
       "seed": null,
       "status": "outside",
       "note": null
@@ -268,11 +268,11 @@
       {
         "team": "Carolina Hurricanes",
         "rank": 1,
-        "wins": 29,
+        "wins": 30,
         "losses": 7,
-        "win_pct": 0.806,
-        "points": 60,
-        "points_pct": 0.833
+        "win_pct": 0.811,
+        "points": 62,
+        "points_pct": 0.838
       },
       {
         "team": "New Jersey Devils",
@@ -304,20 +304,20 @@
       {
         "team": "New York Rangers",
         "rank": 5,
-        "wins": 19,
+        "wins": 20,
         "losses": 17,
-        "win_pct": 0.528,
-        "points": 40,
-        "points_pct": 0.556
+        "win_pct": 0.541,
+        "points": 42,
+        "points_pct": 0.568
       },
       {
         "team": "Columbus Blue Jackets",
         "rank": 6,
-        "wins": 17,
+        "wins": 18,
         "losses": 20,
-        "win_pct": 0.459,
-        "points": 36,
-        "points_pct": 0.486
+        "win_pct": 0.474,
+        "points": 38,
+        "points_pct": 0.5
       },
       {
         "team": "Philadelphia Flyers",
@@ -332,10 +332,10 @@
         "team": "Pittsburgh Penguins",
         "rank": 8,
         "wins": 14,
-        "losses": 22,
-        "win_pct": 0.389,
+        "losses": 23,
+        "win_pct": 0.378,
         "points": 31,
-        "points_pct": 0.431
+        "points_pct": 0.419
       }
     ],
     "Pacific": [
@@ -351,20 +351,20 @@
       {
         "team": "Vegas Golden Knights",
         "rank": 2,
-        "wins": 19,
+        "wins": 20,
         "losses": 20,
-        "win_pct": 0.487,
-        "points": 49,
-        "points_pct": 0.628
+        "win_pct": 0.5,
+        "points": 51,
+        "points_pct": 0.637
       },
       {
         "team": "San Jose Sharks",
         "rank": 3,
         "wins": 21,
-        "losses": 21,
-        "win_pct": 0.5,
+        "losses": 22,
+        "win_pct": 0.488,
         "points": 45,
-        "points_pct": 0.536
+        "points_pct": 0.523
       },
       {
         "team": "Los Angeles Kings",
@@ -396,11 +396,11 @@
       {
         "team": "Calgary Flames",
         "rank": 7,
-        "wins": 15,
+        "wins": 16,
         "losses": 23,
-        "win_pct": 0.395,
-        "points": 34,
-        "points_pct": 0.447
+        "win_pct": 0.41,
+        "points": 36,
+        "points_pct": 0.462
       },
       {
         "team": "Vancouver Canucks",
@@ -434,20 +434,20 @@
       {
         "team": "Nashville Predators",
         "rank": 3,
-        "wins": 20,
+        "wins": 21,
         "losses": 19,
-        "win_pct": 0.513,
-        "points": 49,
-        "points_pct": 0.628
+        "win_pct": 0.525,
+        "points": 51,
+        "points_pct": 0.637
       },
       {
         "team": "Dallas Stars",
         "rank": 4,
         "wins": 21,
-        "losses": 15,
-        "win_pct": 0.583,
+        "losses": 16,
+        "win_pct": 0.568,
         "points": 45,
-        "points_pct": 0.625
+        "points_pct": 0.608
       },
       {
         "team": "St. Louis Blues",
@@ -480,21 +480,21 @@
         "team": "Chicago Blackhawks",
         "rank": 8,
         "wins": 14,
-        "losses": 22,
-        "win_pct": 0.389,
+        "losses": 23,
+        "win_pct": 0.378,
         "points": 30,
-        "points_pct": 0.417
+        "points_pct": 0.405
       }
     ],
     "Atlantic": [
       {
         "team": "Ottawa Senators",
         "rank": 1,
-        "wins": 23,
+        "wins": 24,
         "losses": 15,
-        "win_pct": 0.605,
-        "points": 50,
-        "points_pct": 0.658
+        "win_pct": 0.615,
+        "points": 52,
+        "points_pct": 0.667
       },
       {
         "team": "Florida Panthers",
@@ -506,17 +506,8 @@
         "points_pct": 0.645
       },
       {
-        "team": "Montreal Canadiens",
-        "rank": 3,
-        "wins": 18,
-        "losses": 19,
-        "win_pct": 0.486,
-        "points": 43,
-        "points_pct": 0.581
-      },
-      {
         "team": "Buffalo Sabres",
-        "rank": 4,
+        "rank": 3,
         "wins": 20,
         "losses": 19,
         "win_pct": 0.513,
@@ -525,12 +516,21 @@
       },
       {
         "team": "Tampa Bay Lightning",
-        "rank": 5,
+        "rank": 4,
         "wins": 20,
-        "losses": 19,
-        "win_pct": 0.513,
-        "points": 45,
-        "points_pct": 0.577
+        "losses": 20,
+        "win_pct": 0.5,
+        "points": 46,
+        "points_pct": 0.575
+      },
+      {
+        "team": "Montreal Canadiens",
+        "rank": 5,
+        "wins": 18,
+        "losses": 20,
+        "win_pct": 0.474,
+        "points": 43,
+        "points_pct": 0.566
       },
       {
         "team": "Boston Bruins",
@@ -545,10 +545,10 @@
         "team": "Detroit Red Wings",
         "rank": 7,
         "wins": 15,
-        "losses": 23,
-        "win_pct": 0.395,
+        "losses": 24,
+        "win_pct": 0.385,
         "points": 34,
-        "points_pct": 0.447
+        "points_pct": 0.436
       },
       {
         "team": "Toronto Maple Leafs",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-29 23:06 UTC"
+  "current_field_updated": "2026-12-30 05:03 UTC"
 }
