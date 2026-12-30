@@ -175,7 +175,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "San Jose Sharks",
+      "team": "Seattle Kraken",
       "conference": "Western",
       "division": "Pacific",
       "seed": 3,
@@ -191,12 +191,20 @@
       "note": "Conference wildcard"
     },
     {
-      "team": "St. Louis Blues",
+      "team": "Utah Mammoth",
       "conference": "Western",
       "division": "Central",
       "seed": 5,
       "status": "wildcard",
       "note": "Conference wildcard"
+    },
+    {
+      "team": "St. Louis Blues",
+      "conference": "Western",
+      "division": "Central",
+      "seed": null,
+      "status": "outside",
+      "note": null
     },
     {
       "team": "Winnipeg Jets",
@@ -207,15 +215,7 @@
       "note": null
     },
     {
-      "team": "Utah Mammoth",
-      "conference": "Western",
-      "division": "Central",
-      "seed": null,
-      "status": "outside",
-      "note": null
-    },
-    {
-      "team": "Los Angeles Kings",
+      "team": "San Jose Sharks",
       "conference": "Western",
       "division": "Pacific",
       "seed": null,
@@ -223,7 +223,7 @@
       "note": null
     },
     {
-      "team": "Seattle Kraken",
+      "team": "Los Angeles Kings",
       "conference": "Western",
       "division": "Pacific",
       "seed": null,
@@ -278,10 +278,10 @@
         "team": "New Jersey Devils",
         "rank": 2,
         "wins": 27,
-        "losses": 13,
-        "win_pct": 0.675,
+        "losses": 14,
+        "win_pct": 0.659,
         "points": 54,
-        "points_pct": 0.675
+        "points_pct": 0.659
       },
       {
         "team": "New York Islanders",
@@ -323,10 +323,10 @@
         "team": "Philadelphia Flyers",
         "rank": 7,
         "wins": 15,
-        "losses": 24,
-        "win_pct": 0.385,
+        "losses": 25,
+        "win_pct": 0.375,
         "points": 37,
-        "points_pct": 0.474
+        "points_pct": 0.462
       },
       {
         "team": "Pittsburgh Penguins",
@@ -358,8 +358,17 @@
         "points_pct": 0.637
       },
       {
-        "team": "San Jose Sharks",
+        "team": "Seattle Kraken",
         "rank": 3,
+        "wins": 16,
+        "losses": 21,
+        "win_pct": 0.432,
+        "points": 39,
+        "points_pct": 0.527
+      },
+      {
+        "team": "San Jose Sharks",
+        "rank": 4,
         "wins": 21,
         "losses": 22,
         "win_pct": 0.488,
@@ -368,7 +377,7 @@
       },
       {
         "team": "Los Angeles Kings",
-        "rank": 4,
+        "rank": 5,
         "wins": 17,
         "losses": 19,
         "win_pct": 0.472,
@@ -376,22 +385,13 @@
         "points_pct": 0.514
       },
       {
-        "team": "Seattle Kraken",
-        "rank": 5,
-        "wins": 15,
-        "losses": 21,
-        "win_pct": 0.417,
-        "points": 37,
-        "points_pct": 0.514
-      },
-      {
         "team": "Anaheim Ducks",
         "rank": 6,
         "wins": 19,
-        "losses": 21,
-        "win_pct": 0.475,
+        "losses": 22,
+        "win_pct": 0.463,
         "points": 41,
-        "points_pct": 0.512
+        "points_pct": 0.5
       },
       {
         "team": "Calgary Flames",
@@ -425,11 +425,11 @@
       {
         "team": "Colorado Avalanche",
         "rank": 2,
-        "wins": 21,
+        "wins": 22,
         "losses": 15,
-        "win_pct": 0.583,
-        "points": 47,
-        "points_pct": 0.653
+        "win_pct": 0.595,
+        "points": 49,
+        "points_pct": 0.662
       },
       {
         "team": "Nashville Predators",
@@ -450,31 +450,31 @@
         "points_pct": 0.608
       },
       {
-        "team": "St. Louis Blues",
+        "team": "Utah Mammoth",
         "rank": 5,
-        "wins": 20,
+        "wins": 19,
         "losses": 19,
-        "win_pct": 0.513,
+        "win_pct": 0.5,
+        "points": 42,
+        "points_pct": 0.553
+      },
+      {
+        "team": "St. Louis Blues",
+        "rank": 6,
+        "wins": 20,
+        "losses": 20,
+        "win_pct": 0.5,
         "points": 44,
-        "points_pct": 0.564
+        "points_pct": 0.55
       },
       {
         "team": "Winnipeg Jets",
-        "rank": 6,
+        "rank": 7,
         "wins": 20,
         "losses": 21,
         "win_pct": 0.488,
         "points": 45,
         "points_pct": 0.549
-      },
-      {
-        "team": "Utah Mammoth",
-        "rank": 7,
-        "wins": 18,
-        "losses": 19,
-        "win_pct": 0.486,
-        "points": 40,
-        "points_pct": 0.541
       },
       {
         "team": "Chicago Blackhawks",
@@ -553,13 +553,13 @@
       {
         "team": "Toronto Maple Leafs",
         "rank": 8,
-        "wins": 11,
+        "wins": 12,
         "losses": 26,
-        "win_pct": 0.297,
-        "points": 29,
-        "points_pct": 0.392
+        "win_pct": 0.316,
+        "points": 31,
+        "points_pct": 0.408
       }
     ]
   },
-  "current_field_updated": "2026-12-30 05:03 UTC"
+  "current_field_updated": "2026-12-30 14:07 UTC"
 }
