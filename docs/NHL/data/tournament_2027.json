@@ -47,7 +47,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "New York Islanders",
+      "team": "Washington Capitals",
       "conference": "Eastern",
       "division": "Metropolitan",
       "seed": 3,
@@ -55,7 +55,7 @@
       "note": "Top 3 in division"
     },
     {
-      "team": "Washington Capitals",
+      "team": "New York Islanders",
       "conference": "Eastern",
       "division": "Metropolitan",
       "seed": 4,
@@ -284,22 +284,22 @@
         "points_pct": 0.659
       },
       {
-        "team": "New York Islanders",
+        "team": "Washington Capitals",
         "rank": 3,
-        "wins": 19,
-        "losses": 19,
-        "win_pct": 0.5,
-        "points": 45,
-        "points_pct": 0.592
+        "wins": 22,
+        "losses": 15,
+        "win_pct": 0.595,
+        "points": 44,
+        "points_pct": 0.595
       },
       {
-        "team": "Washington Capitals",
+        "team": "New York Islanders",
         "rank": 4,
-        "wins": 21,
-        "losses": 15,
-        "win_pct": 0.583,
-        "points": 42,
-        "points_pct": 0.583
+        "wins": 19,
+        "losses": 20,
+        "win_pct": 0.487,
+        "points": 45,
+        "points_pct": 0.577
       },
       {
         "team": "New York Rangers",
@@ -561,5 +561,5 @@
       }
     ]
   },
-  "current_field_updated": "2026-12-30 21:35 UTC"
+  "current_field_updated": "2026-12-31 02:10 UTC"
 }
