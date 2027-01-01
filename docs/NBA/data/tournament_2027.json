@@ -267,8 +267,8 @@
         "team": "New York Knicks",
         "rank": 3,
         "wins": 18,
-        "losses": 20,
-        "win_pct": 0.474
+        "losses": 21,
+        "win_pct": 0.462
       },
       {
         "team": "Toronto Raptors",
@@ -318,17 +318,17 @@
         "team": "New Orleans Pelicans",
         "rank": 5,
         "wins": 11,
-        "losses": 28,
-        "win_pct": 0.282
+        "losses": 29,
+        "win_pct": 0.275
       }
     ],
     "Pacific": [
       {
         "team": "Los Angeles Lakers",
         "rank": 1,
-        "wins": 27,
+        "wins": 28,
         "losses": 11,
-        "win_pct": 0.711
+        "win_pct": 0.718
       },
       {
         "team": "Golden State Warriors",
@@ -340,9 +340,9 @@
       {
         "team": "Phoenix Suns",
         "rank": 3,
-        "wins": 18,
+        "wins": 19,
         "losses": 20,
-        "win_pct": 0.474
+        "win_pct": 0.487
       },
       {
         "team": "LA Clippers",
@@ -384,9 +384,9 @@
       {
         "team": "Oklahoma City Thunder",
         "rank": 4,
-        "wins": 20,
+        "wins": 21,
         "losses": 18,
-        "win_pct": 0.526
+        "win_pct": 0.538
       },
       {
         "team": "Utah Jazz",
@@ -445,8 +445,8 @@
         "team": "Miami Heat",
         "rank": 2,
         "wins": 23,
-        "losses": 15,
-        "win_pct": 0.605
+        "losses": 16,
+        "win_pct": 0.59
       },
       {
         "team": "Orlando Magic",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2027-01-01 02:21 UTC"
+  "current_field_updated": "2027-01-01 11:04 UTC"
 }

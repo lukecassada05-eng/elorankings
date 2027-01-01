@@ -448,9 +448,9 @@
       {
         "team": "CIN",
         "rank": 1,
-        "wins": 10,
+        "wins": 11,
         "losses": 5,
-        "win_pct": 0.667
+        "win_pct": 0.688
       },
       {
         "team": "PIT",
@@ -470,8 +470,8 @@
         "team": "BAL",
         "rank": 4,
         "wins": 5,
-        "losses": 9,
-        "win_pct": 0.357
+        "losses": 10,
+        "win_pct": 0.333
       }
     ],
     "NFC East": [
@@ -505,5 +505,5 @@
       }
     ]
   },
-  "current_field_updated": "2027-01-01 02:21 UTC"
+  "current_field_updated": "2027-01-01 11:04 UTC"
 }
