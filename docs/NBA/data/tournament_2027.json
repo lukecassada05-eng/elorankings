@@ -159,17 +159,17 @@
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Minnesota Timberwolves",
+      "team": "Dallas Mavericks",
       "conference": "Western",
-      "division": "Northwest",
+      "division": "Southwest",
       "seed": 5,
       "status": "clinched_top6",
       "note": "Top 6 — direct playoff seed"
     },
     {
-      "team": "Dallas Mavericks",
+      "team": "Minnesota Timberwolves",
       "conference": "Western",
-      "division": "Southwest",
+      "division": "Northwest",
       "seed": 6,
       "status": "clinched_top6",
       "note": "Top 6 — direct playoff seed"
@@ -252,16 +252,16 @@
       {
         "team": "Boston Celtics",
         "rank": 1,
-        "wins": 30,
+        "wins": 31,
         "losses": 8,
-        "win_pct": 0.789
+        "win_pct": 0.795
       },
       {
         "team": "Philadelphia 76ers",
         "rank": 2,
-        "wins": 23,
+        "wins": 24,
         "losses": 15,
-        "win_pct": 0.605
+        "win_pct": 0.615
       },
       {
         "team": "New York Knicks",
@@ -273,9 +273,9 @@
       {
         "team": "Toronto Raptors",
         "rank": 4,
-        "wins": 16,
+        "wins": 17,
         "losses": 22,
-        "win_pct": 0.421
+        "win_pct": 0.436
       },
       {
         "team": "Brooklyn Nets",
@@ -297,8 +297,8 @@
         "team": "Houston Rockets",
         "rank": 2,
         "wins": 24,
-        "losses": 12,
-        "win_pct": 0.667
+        "losses": 13,
+        "win_pct": 0.649
       },
       {
         "team": "Memphis Grizzlies",
@@ -310,9 +310,9 @@
       {
         "team": "Dallas Mavericks",
         "rank": 4,
-        "wins": 21,
+        "wins": 22,
         "losses": 14,
-        "win_pct": 0.6
+        "win_pct": 0.611
       },
       {
         "team": "New Orleans Pelicans",
@@ -348,8 +348,8 @@
         "team": "LA Clippers",
         "rank": 4,
         "wins": 8,
-        "losses": 28,
-        "win_pct": 0.222
+        "losses": 29,
+        "win_pct": 0.216
       },
       {
         "team": "Sacramento Kings",
@@ -357,6 +357,43 @@
         "wins": 4,
         "losses": 33,
         "win_pct": 0.108
+      }
+    ],
+    "Central": [
+      {
+        "team": "Detroit Pistons",
+        "rank": 1,
+        "wins": 24,
+        "losses": 14,
+        "win_pct": 0.632
+      },
+      {
+        "team": "Cleveland Cavaliers",
+        "rank": 2,
+        "wins": 17,
+        "losses": 20,
+        "win_pct": 0.459
+      },
+      {
+        "team": "Chicago Bulls",
+        "rank": 3,
+        "wins": 16,
+        "losses": 22,
+        "win_pct": 0.421
+      },
+      {
+        "team": "Indiana Pacers",
+        "rank": 4,
+        "wins": 16,
+        "losses": 22,
+        "win_pct": 0.421
+      },
+      {
+        "team": "Milwaukee Bucks",
+        "rank": 5,
+        "wins": 7,
+        "losses": 34,
+        "win_pct": 0.171
       }
     ],
     "Northwest": [
@@ -392,45 +429,8 @@
         "team": "Utah Jazz",
         "rank": 5,
         "wins": 12,
-        "losses": 26,
-        "win_pct": 0.316
-      }
-    ],
-    "Central": [
-      {
-        "team": "Detroit Pistons",
-        "rank": 1,
-        "wins": 23,
-        "losses": 14,
-        "win_pct": 0.622
-      },
-      {
-        "team": "Cleveland Cavaliers",
-        "rank": 2,
-        "wins": 17,
-        "losses": 20,
-        "win_pct": 0.459
-      },
-      {
-        "team": "Chicago Bulls",
-        "rank": 3,
-        "wins": 16,
-        "losses": 22,
-        "win_pct": 0.421
-      },
-      {
-        "team": "Indiana Pacers",
-        "rank": 4,
-        "wins": 16,
-        "losses": 22,
-        "win_pct": 0.421
-      },
-      {
-        "team": "Milwaukee Bucks",
-        "rank": 5,
-        "wins": 7,
-        "losses": 33,
-        "win_pct": 0.175
+        "losses": 27,
+        "win_pct": 0.308
       }
     ],
     "Southeast": [
@@ -452,8 +452,8 @@
         "team": "Orlando Magic",
         "rank": 3,
         "wins": 21,
-        "losses": 16,
-        "win_pct": 0.568
+        "losses": 17,
+        "win_pct": 0.553
       },
       {
         "team": "Charlotte Hornets",
@@ -471,5 +471,5 @@
       }
     ]
   },
-  "current_field_updated": "2027-01-02 02:25 UTC"
+  "current_field_updated": "2027-01-02 10:36 UTC"
 }
